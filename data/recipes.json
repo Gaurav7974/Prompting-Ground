@@ -1,0 +1,120 @@
+[
+  {
+    "name": "second look",
+    "id": "second-look",
+    "lesson": "Verify",
+    "blurb": "A draft, a reason to doubt it and a way to check it.",
+    "ingredients": [
+      "self-critical",
+      "falsifiable"
+    ],
+    "brief": "I need to catch a flaw before sharing this with my team. Focus on the assumption most likely to change the result."
+  },
+  {
+    "name": "small steps",
+    "id": "small-steps",
+    "lesson": "Decompose",
+    "blurb": "A sequence with a clear finish and a next action.",
+    "ingredients": [
+      "stepwise",
+      "actionable",
+      "checklist"
+    ],
+    "brief": "This is my first attempt. Use observable outcomes like a matching total or a visible confirmation message where relevant."
+  },
+  {
+    "name": "two paths",
+    "id": "two-paths",
+    "lesson": "Compare",
+    "blurb": "Weigh alternatives and make the cost of the choice visible.",
+    "ingredients": [
+      "comparative",
+      "trade-off",
+      "memo"
+    ],
+    "brief": "I need to choose a direction. In the memo, compare the options on effort and likely benefit. Label assumptions about either one."
+  },
+  {
+    "name": "failure rehearsal",
+    "id": "failure-rehearsal",
+    "lesson": "Verify",
+    "blurb": "Spot an early warning and plan a safe recovery.",
+    "ingredients": [
+      "pre-mortem",
+      "defensive",
+      "operator-ready"
+    ],
+    "brief": "I need a rehearsal before relying on this. Use a hypothetical failure and separate the warning sign, response and recovery check."
+  },
+  {
+    "name": "first encounter",
+    "id": "first-encounter",
+    "lesson": "Specify",
+    "blurb": "A familiar comparison for a young reader.",
+    "ingredients": [
+      "analogical",
+      "child-friendly"
+    ],
+    "brief": "A child will hear this aloud. Use a game they know as the example and finish with one short question to check understanding."
+  },
+  {
+    "name": "decision brief",
+    "id": "decision-brief",
+    "lesson": "Specify",
+    "blurb": "A recommendation with a confidence rating for a busy reader.",
+    "ingredients": [
+      "calibrated",
+      "executive-brief",
+      "concise"
+    ],
+    "brief": "I need a quick decision. Lead with the recommendation and flag the one missing fact most likely to change it."
+  },
+  {
+    "name": "field guide",
+    "id": "field-guide",
+    "lesson": "Specify",
+    "blurb": "A compact reference with definitions and recurring fields.",
+    "ingredients": [
+      "definition-first",
+      "tabular",
+      "atomic"
+    ],
+    "brief": "I need a reference I can skim. Put definitions in the opening rows and use the column headings Point and Why it matters."
+  },
+  {
+    "name": "change of scale",
+    "id": "change-of-scale",
+    "lesson": "Compare",
+    "blurb": "A starting point, a growth limit and a way to respond.",
+    "ingredients": [
+      "baseline-based",
+      "scalable",
+      "actionable"
+    ],
+    "brief": "I need to spot a bottleneck before demand grows. Name what increases tenfold and make the proposed adjustment testable."
+  },
+  {
+    "name": "handoff",
+    "id": "handoff",
+    "lesson": "Decompose",
+    "blurb": "Dependencies and responsibilities for the next team.",
+    "ingredients": [
+      "modular",
+      "team-ready",
+      "roadmap"
+    ],
+    "brief": "Two people will share this work. At the handoff, name what changes hands and how the receiver can check it."
+  },
+  {
+    "name": "open questions",
+    "id": "open-questions",
+    "lesson": "Ground",
+    "blurb": "What the evidence supports and what remains uncertain.",
+    "ingredients": [
+      "evidence-led",
+      "uncertainty-led",
+      "faq"
+    ],
+    "brief": "I need to know what I can rely on. Use the questions 'What is supported?', 'What is uncertain?' and 'What should we check next?' Answer each from the available facts."
+  }
+]

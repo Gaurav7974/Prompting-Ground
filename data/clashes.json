@@ -1,0 +1,518 @@
+[
+  {
+    "a": "adversarial",
+    "b": "neutral",
+    "tension": "A strong rebuttal favors one side, while a neutral account gives both equal space.",
+    "reconcile": "Present both positions fairly, then test the leading one against its strongest objection in a separate note."
+  },
+  {
+    "a": "least-to-most",
+    "b": "minimal",
+    "tension": "Building up from a simple case adds an example that a bare answer might omit.",
+    "reconcile": "Show the smallest working case and add only the change needed for the harder case."
+  },
+  {
+    "a": "least-to-most",
+    "b": "schema-first",
+    "tension": "The easiest case and the field definitions both want the opening line.",
+    "reconcile": "Use the simplest case as a filled example of the fields, then reuse those labels for the harder case."
+  },
+  {
+    "a": "least-to-most",
+    "b": "summary-first",
+    "tension": "The simple case usually comes before the result that a summary would lead with.",
+    "reconcile": "Give the result in one line, then illustrate it with an easy case and one harder variation."
+  },
+  {
+    "a": "step-back",
+    "b": "summary-first",
+    "tension": "A general principle and a specific conclusion compete for the first sentence.",
+    "reconcile": "State the conclusion as an application of one general rule, then explain how the rule applies."
+  },
+  {
+    "a": "few-shot",
+    "b": "minimal",
+    "tension": "Two examples can take more room than the result itself.",
+    "reconcile": "Use supplied examples silently or show one tiny labeled hypothetical example before the shortest usable result."
+  },
+  {
+    "a": "few-shot",
+    "b": "template",
+    "tension": "Examples supply a pattern, while a blank form leaves that pattern unfinished.",
+    "reconcile": "Derive a blank form from supplied examples or a labeled hypothetical pair and show one sample field separately."
+  },
+  {
+    "a": "backward",
+    "b": "chronological",
+    "tension": "Working back from the goal reverses the order of a timeline.",
+    "reconcile": "Name the goal, identify its prerequisites in reverse and present the resulting timeline in forward order."
+  },
+  {
+    "a": "backward",
+    "b": "schema-first",
+    "tension": "The final state and the field list both need to come first.",
+    "reconcile": "Make the desired outcome the first field and use the remaining fields to trace its prerequisites."
+  },
+  {
+    "a": "backward",
+    "b": "summary-first",
+    "tension": "A backward plan opens with a target, which may differ from the main conclusion.",
+    "reconcile": "Open with a verdict on the goal, then trace the steps back from the desired outcome."
+  },
+  {
+    "a": "comparative",
+    "b": "minimal",
+    "tension": "Comparing two options can crowd out the smallest usable answer.",
+    "reconcile": "Recommend one option and give a single condition under which the alternative wins."
+  },
+  {
+    "a": "comparative",
+    "b": "ranked",
+    "tension": "A comparison needs two options while the ranking asks for three.",
+    "reconcile": "Rank three options briefly and compare the top two against the same two criteria."
+  },
+  {
+    "a": "comparative",
+    "b": "matrix",
+    "tension": "The comparison calls for a choice that a grid of scores can leave implicit.",
+    "reconcile": "Compare two options in a two-column grid of criteria and add a short choice rule beneath it."
+  },
+  {
+    "a": "constraint-led",
+    "b": "realistic",
+    "tension": "Both moves test practical limits and can repeat the same check.",
+    "reconcile": "Design around the tightest known limit, then identify the one part still at risk of exceeding it."
+  },
+  {
+    "a": "iterative",
+    "b": "minimal",
+    "tension": "Showing an early version and a refinement adds material a minimal answer would drop.",
+    "reconcile": "Show only the refined result and explain which edit should reduce effort and why."
+  },
+  {
+    "a": "bottom-up",
+    "b": "summary-first",
+    "tension": "Building from details delays the conclusion a summary would put first.",
+    "reconcile": "Give the takeaway in one line, then rebuild it from two concrete details."
+  },
+  {
+    "a": "bottom-up",
+    "b": "schema-first",
+    "tension": "Starting with details delays the definition of the fields that organize them.",
+    "reconcile": "Introduce two labeled details as the first record and reuse their labels to build the wider explanation."
+  },
+  {
+    "a": "analogical",
+    "b": "concrete",
+    "tension": "An everyday example can look like literal evidence when it is only a comparison.",
+    "reconcile": "Give a labeled example of the real idea, then use a short analogy and state where it fails."
+  },
+  {
+    "a": "analogical",
+    "b": "novice-safe",
+    "tension": "A newcomer may take a familiar comparison too literally.",
+    "reconcile": "Introduce one familiar object, compare it with the idea in plain words and point out a difference."
+  },
+  {
+    "a": "diagnostic",
+    "b": "paired",
+    "tension": "A symptom with two possible causes does not yet have a single matching remedy.",
+    "reconcile": "Pair each possible cause with a remedy and give one observation that distinguishes the causes."
+  },
+  {
+    "a": "priority-first",
+    "b": "ranked",
+    "tension": "The first action by benefit may differ from the best overall outcome.",
+    "reconcile": "Rank three outcomes by benefit and name the first practical action toward the winner."
+  },
+  {
+    "a": "experimental",
+    "b": "falsifiable",
+    "tension": "The control case and the observation that would disprove a prediction can overlap.",
+    "reconcile": "Design a small controlled trial around one prediction and name the observation that would overturn it."
+  },
+  {
+    "a": "experimental",
+    "b": "measurable",
+    "tension": "An open trial looks for an effect while a target fixes success in advance.",
+    "reconcile": "Propose a trial with a comparison case and a provisional threshold, leaving the actual outcome open."
+  },
+  {
+    "a": "dependency-led",
+    "b": "team-ready",
+    "tension": "Independent work can be stalled by a handoff between roles.",
+    "reconcile": "Give two roles separate starting tasks and require a handoff only where one needs the other's result."
+  },
+  {
+    "a": "grounded",
+    "b": "ranked",
+    "tension": "A three-way ranking may need more options than the request supplies.",
+    "reconcile": "Rank up to three supplied choices on a stated criterion and flag missing choices or evidence."
+  },
+  {
+    "a": "grounded",
+    "b": "measurable",
+    "tension": "A success threshold may require a number the request never gives.",
+    "reconcile": "Identify a measure from the request and leave its target explicitly unset unless a value is supplied."
+  },
+  {
+    "a": "grounded",
+    "b": "template",
+    "tension": "A filled sample can introduce facts outside the request.",
+    "reconcile": "Build a form from the supplied details, filling only known fields and marking all others unknown."
+  },
+  {
+    "a": "grounded",
+    "b": "narrative",
+    "tension": "Fiction needs details that a supplied-facts rule excludes.",
+    "reconcile": "Retell only the supplied events as a short scene and mark any gaps instead of adding plot details."
+  },
+  {
+    "a": "grounded",
+    "b": "tester-friendly",
+    "tension": "A test case often needs an initial state or expected outcome that is missing.",
+    "reconcile": "Draft a test using only stated conditions and leave missing actions or expected results visibly blank."
+  },
+  {
+    "a": "grounded",
+    "b": "teacher-ready",
+    "tension": "A classroom demonstration can require materials the request does not mention.",
+    "reconcile": "Sketch a demonstration using only named materials and ask a question whose answer is supported or explicitly unknown."
+  },
+  {
+    "a": "grounded",
+    "b": "novice-safe",
+    "tension": "A familiar object may introduce an analogy outside the supplied facts.",
+    "reconcile": "Explain the given details in everyday words, using an object from the request only if one fits."
+  },
+  {
+    "a": "grounded",
+    "b": "matrix",
+    "tension": "Two options and two criteria may exceed what is known.",
+    "reconcile": "Set up a comparison grid using the supplied choices and criteria, with unknown cells clearly marked."
+  },
+  {
+    "a": "grounded",
+    "b": "rubric",
+    "tension": "A grading scale adds judgments beyond the facts in the request.",
+    "reconcile": "Use stated criteria to sketch rating levels and mark any unsupported distinctions as undecided."
+  },
+  {
+    "a": "grounded",
+    "b": "one-page",
+    "tension": "A full reference section can invite padding when little information is available.",
+    "reconcile": "Keep the overview and fact list within a page, leaving gaps labeled rather than filling the space."
+  },
+  {
+    "a": "grounded",
+    "b": "roadmap",
+    "tension": "A roadmap can imply dates and commitments that were never supplied.",
+    "reconcile": "Place known goals in a rough sequence and mark missing milestones or dates as open."
+  },
+  {
+    "a": "grounded",
+    "b": "scalable",
+    "tension": "A tenfold increase is hypothetical and may lack a starting value.",
+    "reconcile": "Identify the supplied baseline if present and list what would need measuring before projecting growth."
+  },
+  {
+    "a": "cited",
+    "b": "narrative",
+    "tension": "Source labels can blur the line between a factual claim and an imagined scene.",
+    "reconcile": "Separate a labeled fictional scene from factual notes, flagging unsupported claims without inventing citations or links."
+  },
+  {
+    "a": "assumption-led",
+    "b": "transparent",
+    "tension": "Starting assumptions and value judgments can be mistaken for each other.",
+    "reconcile": "Label assumed conditions separately from preferences and show how one of each affects the choice."
+  },
+  {
+    "a": "definition-first",
+    "b": "summary-first",
+    "tension": "A glossary can delay the main result.",
+    "reconcile": "Open with a plain-language verdict, then define technical terms before using them in the details."
+  },
+  {
+    "a": "definition-first",
+    "b": "expert",
+    "tension": "Basic definitions can slow a specialist who needs a precise distinction.",
+    "reconcile": "Skip familiar basics and define only the term whose exact meaning changes the technical conclusion."
+  },
+  {
+    "a": "definition-first",
+    "b": "schema-first",
+    "tension": "Both a glossary and a field list claim the opening lines.",
+    "reconcile": "Use field names as glossary entries, defining each once before the first filled record."
+  },
+  {
+    "a": "observable",
+    "b": "transparent",
+    "tension": "Inferences about observations can be confused with personal preferences.",
+    "reconcile": "Separate observations, interpretations and preferences, naming the value behind the recommendation."
+  },
+  {
+    "a": "data-driven",
+    "b": "measurable",
+    "tension": "A measurement describes what exists while a target says what should count as success.",
+    "reconcile": "Name the measure and unit, distinguish any known reading from a proposed threshold and flag missing data."
+  },
+  {
+    "a": "assumption-free",
+    "b": "narrative",
+    "tension": "An imagined story fills gaps that an assumption-free reading keeps open.",
+    "reconcile": "Describe alternative readings as separate conditional scenes without treating any imagined detail as fact."
+  },
+  {
+    "a": "precise",
+    "b": "unit-aware",
+    "tension": "Converting units can make a rounded value look more precise than its source.",
+    "reconcile": "Keep original figures and units, label rounded conversions as estimates and flag missing values."
+  },
+  {
+    "a": "minimal",
+    "b": "swarm",
+    "tension": "Three simulated voices can bury a short result.",
+    "reconcile": "Summarize the shared conclusion of three imagined reviewers and include only a disagreement that affects the result."
+  },
+  {
+    "a": "minimal",
+    "b": "modular",
+    "tension": "Listing every component and its job can outweigh a simple solution.",
+    "reconcile": "Name only the essential parts and give one line on how they connect."
+  },
+  {
+    "a": "minimal",
+    "b": "recursive",
+    "tension": "Nested questions expand a reply that should stay small.",
+    "reconcile": "Split only the hardest point into two small questions and give their combined answer in one line."
+  },
+  {
+    "a": "minimal",
+    "b": "self-critical",
+    "tension": "Showing the draft and critique leaves less space for the final answer.",
+    "reconcile": "Show the revised answer and briefly identify the single flaw it corrected."
+  },
+  {
+    "a": "minimal",
+    "b": "self-consistent",
+    "tension": "Showing two routes repeats work that a short answer would omit.",
+    "reconcile": "Check the result by two routes and report only the conclusion and any material disagreement."
+  },
+  {
+    "a": "minimal",
+    "b": "verified",
+    "tension": "A separate check and its answer add detail to a minimal reply.",
+    "reconcile": "Give the shortest useful result and one compact question with its confirming or qualifying answer."
+  },
+  {
+    "a": "minimal",
+    "b": "scenario-based",
+    "tension": "A second scenario adds detail beyond the common case.",
+    "reconcile": "Give the usual response and a single conditional change for an unusual case."
+  },
+  {
+    "a": "exhaustive",
+    "b": "grounded",
+    "tension": "Full coverage can require facts outside the request.",
+    "reconcile": "Cover every case supported by the supplied facts and list unanswered areas without guessing."
+  },
+  {
+    "a": "exhaustive",
+    "b": "minimal",
+    "tension": "Full coverage includes details the smallest usable answer would omit.",
+    "reconcile": "Lead with the minimum usable result and add a separate list of the most consequential exceptions."
+  },
+  {
+    "a": "auditable",
+    "b": "traceable",
+    "tension": "A detail from the request can support a choice without explaining the rule behind it.",
+    "reconcile": "For each major choice, pair the relevant request detail with the rule used to judge it and flag missing support."
+  },
+  {
+    "a": "auditable",
+    "b": "requirements-led",
+    "tension": "Checking requirements and documenting decisions can duplicate the same review.",
+    "reconcile": "List each stated requirement once alongside its decision rule and a short pass or gap note."
+  },
+  {
+    "a": "defensive",
+    "b": "reversible",
+    "tension": "Recovering from bad input and undoing a valid change require different recovery paths.",
+    "reconcile": "Give a safe fallback for invalid input and a separate way to reverse an accepted change."
+  },
+  {
+    "a": "concise",
+    "b": "swarm",
+    "tension": "Three perspectives and their disagreements compete for a short word budget.",
+    "reconcile": "Give three imagined specialists one line each and add a combined verdict, keeping the entire reply under eighty words."
+  },
+  {
+    "a": "concise",
+    "b": "recursive",
+    "tension": "Nested questions leave little room for answers under a word cap.",
+    "reconcile": "Fit two questions, one nested follow-up and a combined answer into a reply of fewer than eighty words."
+  },
+  {
+    "a": "concise",
+    "b": "self-critical",
+    "tension": "A draft, critique and revision can exceed the word limit.",
+    "reconcile": "Fit a one-line draft, one correction and the revised answer into fewer than eighty words."
+  },
+  {
+    "a": "concise",
+    "b": "few-shot",
+    "tension": "Two examples leave less room for the answer itself.",
+    "reconcile": "Follow supplied examples or use two tiny labeled illustrations, keeping the full reply under eighty words."
+  },
+  {
+    "a": "concise",
+    "b": "exhaustive",
+    "tension": "A short word limit may hide exceptions important to full coverage.",
+    "reconcile": "Use fewer than eighty words for the main case, the most important exception and an explicit list of omissions."
+  },
+  {
+    "a": "concrete",
+    "b": "risk-first",
+    "tension": "A vivid example can draw attention away from a less familiar but greater risk.",
+    "reconcile": "Rank two risks by impact before illustrating the greater one with a labeled example."
+  },
+  {
+    "a": "concrete",
+    "b": "grounded",
+    "tension": "An invented example goes beyond the facts supplied.",
+    "reconcile": "Use a specific detail from my request as the illustration or say what example is missing."
+  },
+  {
+    "a": "durable",
+    "b": "grounded",
+    "tension": "Predicting future usefulness can require assumptions outside the request.",
+    "reconcile": "Identify which stated facts have time limits and flag missing evidence about how long the rest will hold."
+  },
+  {
+    "a": "edge-aware",
+    "b": "grounded",
+    "tension": "Cases on either side of a limit may require values the request does not supply.",
+    "reconcile": "Use any stated boundary to organize known cases and mark missing cases on either side as unknown."
+  },
+  {
+    "a": "schema-first",
+    "b": "step-back",
+    "tension": "A general rule and a field list both ask to introduce the answer.",
+    "reconcile": "Name the governing principle as the first field and define the remaining fields around its application."
+  },
+  {
+    "a": "chronological",
+    "b": "stepwise",
+    "tension": "The order of actions can differ from the order of events being described.",
+    "reconcile": "Arrange events by time and label each action with the result it produces and any dependency."
+  },
+  {
+    "a": "branching",
+    "b": "decision-led",
+    "tension": "A single decision can get lost in a tree of possible outcomes.",
+    "reconcile": "Make the central choice the root question and show the condition that sends each branch to a different result."
+  },
+  {
+    "a": "dialogue",
+    "b": "swarm",
+    "tension": "A two-speaker exchange cannot give three specialists equal speaking roles.",
+    "reconcile": "Have two imagined speakers discuss the findings of a simulated third reviewer and close with a shared summary."
+  },
+  {
+    "a": "dialogue",
+    "b": "role-based",
+    "tension": "Two speakers can dilute the single professional viewpoint requested.",
+    "reconcile": "Use a short interview in which one imagined practitioner answers a second speaker's questions."
+  },
+  {
+    "a": "before-after",
+    "b": "self-critical",
+    "tension": "Two snapshots leave no separate space for a critique.",
+    "reconcile": "Show the draft and revision as two snapshots with a brief note on the flaw corrected between them."
+  },
+  {
+    "a": "before-after",
+    "b": "iterative",
+    "tension": "A refinement and a before-and-after comparison can repeat the same change.",
+    "reconcile": "Contrast the basic and refined versions and explain how the edit could reduce effort."
+  },
+  {
+    "a": "before-after",
+    "b": "grounded",
+    "tension": "A missing starting state would have to be invented to show a change.",
+    "reconcile": "Set known starting details beside stated outcomes and mark anything missing on either side as unknown."
+  },
+  {
+    "a": "pros-cons",
+    "b": "trade-off",
+    "tension": "Two lists of benefits and costs can leave the actual compromise unstated.",
+    "reconcile": "Pair each benefit with its cost and end with a compromise naming the sacrifice."
+  },
+  {
+    "a": "narrative",
+    "b": "self-critical",
+    "tension": "A visible critique can interrupt the flow of a story.",
+    "reconcile": "Present a short fictional scene, note one weakness and rewrite only the affected passage."
+  },
+  {
+    "a": "narrative",
+    "b": "scenario-based",
+    "tension": "Two hypothetical cases can split a single narrative into unrelated stories.",
+    "reconcile": "Tell one fictional story in which a typical situation takes an unusual turn and the response changes."
+  },
+  {
+    "a": "narrative",
+    "b": "pre-mortem",
+    "tension": "Imagining a failure first can give away the ending of a story.",
+    "reconcile": "Open a fictional scene with a failed outcome, then trace the missed warning sign through a flashback."
+  },
+  {
+    "a": "flashcard",
+    "b": "grounded",
+    "tension": "Three complete cards may need answers beyond the supplied facts.",
+    "reconcile": "Make up to three cue cards from the request, marking any answer the supplied details do not support."
+  },
+  {
+    "a": "child-friendly",
+    "b": "grounded",
+    "tension": "An example from play may add information outside the request.",
+    "reconcile": "Use short familiar words and draw a play example only from supplied details, leaving unsupported parts open."
+  },
+  {
+    "a": "developer",
+    "b": "grounded",
+    "tension": "A developer example often needs inputs and edge cases absent from the request.",
+    "reconcile": "Describe the stated inputs and expected result, leaving labeled blanks for missing values and an unspecified invalid case."
+  },
+  {
+    "a": "customer-facing",
+    "b": "user-first",
+    "tension": "A guessed user goal can sound like a fact when addressed directly to a customer.",
+    "reconcile": "Address the reader with a conditional goal and explain what changes for them if the goal applies."
+  },
+  {
+    "a": "international",
+    "b": "local",
+    "tension": "Local advice can lose meaning for readers elsewhere.",
+    "reconcile": "Use internationally clear wording and put location-specific details in a labeled conditional note."
+  },
+  {
+    "a": "audio-friendly",
+    "b": "swarm",
+    "tension": "Three specialist voices can be hard to follow without visual labels.",
+    "reconcile": "Introduce three simulated roles aloud, give each one short finding and repeat the combined takeaway at the end."
+  },
+  {
+    "a": "audio-friendly",
+    "b": "tabular",
+    "tension": "A listener cannot scan a table or look back at its column headings.",
+    "reconcile": "Read each row as a short pair of point and significance, repeating the labels and ending with a spoken recap."
+  },
+  {
+    "a": "audio-friendly",
+    "b": "visual",
+    "tension": "A diagram relies on spatial relationships that a listener cannot see.",
+    "reconcile": "Describe the diagram as a spoken walk through named points, explaining each connection and recapping the path."
+  }
+]

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "plan-a-pull-request-review",
+    "text": "plan a pull request review"
+  },
+  {
+    "id": "plan-a-database-migration",
+    "text": "plan a database migration"
+  },
+  {
+    "id": "explain-how-dns-works",
+    "text": "explain how DNS works"
+  },
+  {
+    "id": "plan-a-login-flow-audit",
+    "text": "plan a login flow audit"
+  },
+  {
+    "id": "design-a-search-index",
+    "text": "design a search index"
+  },
+  {
+    "id": "outline-a-backup-plan",
+    "text": "outline a backup plan"
+  },
+  {
+    "id": "compare-two-cache-designs",
+    "text": "compare two cache designs"
+  },
+  {
+    "id": "map-an-api-lifecycle",
+    "text": "map an API lifecycle"
+  },
+  {
+    "id": "explain-event-queues",
+    "text": "explain event queues"
+  },
+  {
+    "id": "design-a-data-dashboard",
+    "text": "design a data dashboard"
+  },
+  {
+    "id": "design-a-retry-policy",
+    "text": "design a retry policy"
+  },
+  {
+    "id": "explain-model-drift",
+    "text": "explain model drift"
+  },
+  {
+    "id": "outline-a-test-suite",
+    "text": "outline a test suite"
+  },
+  {
+    "id": "plan-a-feature-rollout",
+    "text": "plan a feature rollout"
+  },
+  {
+    "id": "describe-a-browser-cache",
+    "text": "describe a browser cache"
+  },
+  {
+    "id": "design-a-logging-system",
+    "text": "design a logging system"
+  },
+  {
+    "id": "explain-vector-search",
+    "text": "explain vector search"
+  },
+  {
+    "id": "plan-a-schema-change",
+    "text": "plan a schema change"
+  },
+  {
+    "id": "model-a-checkout-flow",
+    "text": "model a checkout flow"
+  },
+  {
+    "id": "design-a-file-uploader",
+    "text": "design a file uploader"
+  },
+  {
+    "id": "explain-token-limits",
+    "text": "explain token limits"
+  },
+  {
+    "id": "plan-a-server-upgrade",
+    "text": "plan a server upgrade"
+  },
+  {
+    "id": "outline-a-chatbot-demo",
+    "text": "outline a chatbot demo"
+  },
+  {
+    "id": "explain-a-race-condition",
+    "text": "explain a race condition"
+  },
+  {
+    "id": "design-a-bug-report-form",
+    "text": "design a bug report form"
+  },
+  {
+    "id": "design-a-settings-page",
+    "text": "design a settings page"
+  },
+  {
+    "id": "plan-a-release-checklist",
+    "text": "plan a release checklist"
+  },
+  {
+    "id": "explain-load-balancing",
+    "text": "explain load balancing"
+  },
+  {
+    "id": "map-a-data-pipeline",
+    "text": "map a data pipeline"
+  },
+  {
+    "id": "plan-a-weekend-trip",
+    "text": "plan a weekend trip"
+  },
+  {
+    "id": "organize-a-book-swap",
+    "text": "organize a book swap"
+  },
+  {
+    "id": "design-a-kitchen-garden",
+    "text": "design a kitchen garden"
+  },
+  {
+    "id": "explain-how-tides-work",
+    "text": "explain how tides work"
+  },
+  {
+    "id": "plan-a-picnic-for-six",
+    "text": "plan a picnic for six"
+  },
+  {
+    "id": "plan-a-walking-tour",
+    "text": "plan a walking tour"
+  },
+  {
+    "id": "design-a-party-invitation",
+    "text": "design a party invitation"
+  },
+  {
+    "id": "explain-how-bread-rises",
+    "text": "explain how bread rises"
+  },
+  {
+    "id": "organize-a-tool-shelf",
+    "text": "organize a tool shelf"
+  },
+  {
+    "id": "plan-a-photo-exhibition",
+    "text": "plan a photo exhibition"
+  },
+  {
+    "id": "outline-a-radio-show",
+    "text": "outline a radio show"
+  },
+  {
+    "id": "explain-ocean-currents",
+    "text": "explain ocean currents"
+  },
+  {
+    "id": "design-a-reading-nook",
+    "text": "design a reading nook"
+  },
+  {
+    "id": "plan-a-neighborhood-fair",
+    "text": "plan a neighborhood fair"
+  },
+  {
+    "id": "design-a-library-poster",
+    "text": "design a library poster"
+  },
+  {
+    "id": "organize-a-shared-pantry",
+    "text": "organize a shared pantry"
+  },
+  {
+    "id": "plan-a-rainy-afternoon",
+    "text": "plan a rainy afternoon"
+  },
+  {
+    "id": "explain-how-gears-work",
+    "text": "explain how gears work"
+  },
+  {
+    "id": "plan-a-museum-visit",
+    "text": "plan a museum visit"
+  }
+]

@@ -1,0 +1,200 @@
+[
+  {
+    "text": "\"Why is the cake leaning?\"\n\"Too much icing on one side.\"\n\"So we eat that side first?\"",
+    "options": [
+      "checklist",
+      "dialogue",
+      "summary-first"
+    ],
+    "answer": "dialogue",
+    "clue": "\"Too much icing on one side.\"",
+    "why": "Two voices build the answer together, one line at a time."
+  },
+  {
+    "text": "A browser tab is like a bookmark in a book. Both keep your place, but a bookmark never starts playing music.",
+    "options": [
+      "analogical",
+      "chronological",
+      "diagnostic"
+    ],
+    "answer": "analogical",
+    "clue": "like a bookmark",
+    "why": "A bookmark makes the idea familiar. The joke shows where the comparison breaks down."
+  },
+  {
+    "text": "Imagine our rooftop movie night flopped. Nobody could hear the film. The giveaway was having to shout during the sound check.",
+    "options": [
+      "definition-first",
+      "ranked",
+      "pre-mortem"
+    ],
+    "answer": "pre-mortem",
+    "clue": "Imagine our rooftop movie night flopped.",
+    "why": "The event fails in our imagination first. That makes the early warning easier to spot."
+  },
+  {
+    "text": "Turn a bedsheet into a projector screen with two clothespins. It costs almost nothing, though the breeze might give your film a few extra waves.",
+    "options": [
+      "calibrated",
+      "low-cost",
+      "diagnostic"
+    ],
+    "answer": "low-cost",
+    "clue": "costs almost nothing",
+    "why": "The cheap fix comes with a catch. The fabric moves in the wind."
+  },
+  {
+    "text": "For hot pizza at eight, pull it out at 7:55. That means it goes in at 7:40, so start heating the oven at 7:20.",
+    "options": [
+      "chronological",
+      "template",
+      "backward"
+    ],
+    "answer": "backward",
+    "clue": "at 7:55",
+    "why": "Dinner is the starting point. Each earlier step is worked out in reverse."
+  },
+  {
+    "text": "My guess is a raccoon. Confidence is medium. The tiny handprints fit, but the camera only caught a tail.",
+    "options": [
+      "calibrated",
+      "precise",
+      "branching"
+    ],
+    "answer": "calibrated",
+    "clue": "Confidence is medium.",
+    "why": "The guess comes with a degree of certainty and a reason for holding back."
+  },
+  {
+    "text": "First draft: Great coffee nearby.\nToo vague. Nearby to whom?\nRevision: Fresh espresso, two doors down from the station.",
+    "options": [
+      "self-critical",
+      "ranked",
+      "minimal"
+    ],
+    "answer": "self-critical",
+    "clue": "Too vague. Nearby to whom?",
+    "why": "The writer spots a weakness in the draft and fixes that exact problem."
+  },
+  {
+    "text": "Is the ferry running?\nYes -> take the scenic route.\nNo -> catch the bus across the bridge.",
+    "options": [
+      "checklist",
+      "narrative",
+      "branching"
+    ],
+    "answer": "branching",
+    "clue": "Is the ferry running?",
+    "why": "One yes-or-no question splits the route into two possible paths."
+  },
+  {
+    "text": "Try the new wall color on a large piece of cardboard. Hang it behind the sofa. If you hate it tomorrow, take it down.",
+    "options": [
+      "time-aware",
+      "reversible",
+      "definition-first"
+    ],
+    "answer": "reversible",
+    "clue": "take it down",
+    "why": "The whole experiment is designed to be easy to undo."
+  },
+  {
+    "text": "The radiator warms the air inside the balloon. The air expands, pushing the rubber outward. That's why the balloon gets bigger.",
+    "options": [
+      "causal",
+      "comparative",
+      "dialogue"
+    ],
+    "answer": "causal",
+    "clue": "pushing the rubber outward",
+    "why": "Each change leads to the next, connecting the heat to a visible effect."
+  },
+  {
+    "text": "For a quiet first date, my picks are a bookshop, a park, then a concert. The bookshop wins because even the awkward silences fit in.",
+    "options": [
+      "faq",
+      "ranked",
+      "chronological"
+    ],
+    "answer": "ranked",
+    "clue": "The bookshop wins",
+    "why": "Three choices appear in order of preference, with a reason for the top pick."
+  },
+  {
+    "text": "Lost: [item] near [place]. If found, please contact [name].\nExample for [item]: one left roller skate.",
+    "options": [
+      "narrative",
+      "numbered",
+      "template"
+    ],
+    "answer": "template",
+    "clue": "[item] near [place]",
+    "why": "The blanks make this reusable. One example shows what belongs in a slot."
+  },
+  {
+    "text": "The desk lamp is dark. Is it the bulb or the socket? Try a working bulb. If that lights up, the original bulb was the problem.",
+    "options": [
+      "ranked",
+      "analogical",
+      "diagnostic"
+    ],
+    "answer": "diagnostic",
+    "clue": "Try a working bulb.",
+    "why": "One test separates two possible causes of the same symptom."
+  },
+  {
+    "text": "I'm assuming four guests, so I'd set four places. I'm also assuming a tiny table, so I'd serve the food from the counter.",
+    "options": [
+      "assumption-led",
+      "assumption-free",
+      "faq"
+    ],
+    "answer": "assumption-led",
+    "clue": "assuming four guests",
+    "why": "Each choice follows from a detail the writer has taken for granted."
+  },
+  {
+    "text": "I predict the cat will always pick the smaller box. One visit to the bigger box while both are empty would prove me wrong.",
+    "options": [
+      "time-aware",
+      "falsifiable",
+      "trade-off"
+    ],
+    "answer": "falsifiable",
+    "clue": "would prove me wrong",
+    "why": "The prediction comes with a specific observation that could overturn it."
+  },
+  {
+    "text": "A cameo is a tiny part played by someone famous. In our film, the director makes a cameo as a sleepy bus driver.",
+    "options": [
+      "dialogue",
+      "backward",
+      "definition-first"
+    ],
+    "answer": "definition-first",
+    "clue": "A cameo is a tiny part",
+    "why": "The unfamiliar term gets a plain meaning before it appears in the example."
+  },
+  {
+    "text": "We want a lake view and a quiet campsite. Pitch the tent one row back. We lose some of the view but escape the noisy boardwalk.",
+    "options": [
+      "chronological",
+      "trade-off",
+      "flashcard"
+    ],
+    "answer": "trade-off",
+    "clue": "lose some of the view",
+    "why": "The compromise gives up a little of one goal to protect the other."
+  },
+  {
+    "text": "Once, a ghost was afraid of the dark. One night a firefly moved in. Now they run the tiniest lighthouse in town.",
+    "options": [
+      "narrative",
+      "dialogue",
+      "precise"
+    ],
+    "answer": "narrative",
+    "clue": "One night a firefly moved in.",
+    "why": "A fictional character faces a problem, meets a turning point and gets an ending."
+  }
+]

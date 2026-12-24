@@ -1,0 +1,315 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createSound, soundKey } from "@/lib/sound";
+import { useGroq, useAnswers, useMeaning } from "@/components/use-groq";
+import { Icon } from "@/components/icon";
+import { Recipes } from "@/components/recipes";
+import { Daily, useEditions } from "@/components/daily";
+import { Meaning } from "@/components/reveal";
+import { Reel } from "@/components/reel";
+import { Panel, Copy, WordNote } from "@/components/panel";
+import { Lexicon, useLexicon } from "@/components/lexicon";
+import { GuessWord } from "@/components/guess-word";
+import { opening, catalogWith, tasks } from "@/lib/words";
+import { taskText, wordPrompt } from "@/lib/compose";
+import type { Anchor, Spin } from "@/lib/types";
+
+function pick<T>(items: T[]) {
+  return items[Math.floor(Math.random() * items.length)];
+}
+
+function newWheel(anchor: Anchor, anchors: Anchor[]) {
+  const others = anchors.filter(a => a !== anchor);
+  const words = Array.from({ length: 4 }, () => others.splice(Math.floor(Math.random() * others.length), 1)[0].word);
+  words.splice(2, 0, anchor.word);
+  return words;
+}
+
+const first: Spin = {
+  id: "opening", taskId: opening.taskId, task: taskText(opening.taskId),
+  reels: [{ surface: "dialogue", anchorId: "dialogue" }],
+  wheel: ["concise", "narrative", "dialogue", "checklist", "ranked"],
+};
+
+export function Playground({ initialWords, checked }: { initialWords: Anchor[]; checked: string }) {
+  const editions = useEditions();
+  const [current, setCurrent] = useState(first);
+  const [motion, setMotion] = useState<string[] | "reading">();
+  const strip = Array.isArray(motion) ? motion : undefined;
+  const [panel, setPanel] = useState<"word" | "history" | null>(null);
+  const [undo, setUndo] = useState<Spin>();
+  const [history, setHistory] = useState<Spin[]>([]);
+  const [sound] = useState(createSound);
+  const [enabled, setEnabled] = useState(false);
+  const [more, setMore] = useState(false);
+  const disclosure = useRef<HTMLButtonElement>(null);
+  const reduced = useRef(false);
+  const groq = useGroq();
+  const [live, setLive] = useState(true);
+  const [discovered, setDiscovered] = useState(initialWords);
+  const refreshed = useRef(checked);
+  const catalog = useMemo(() => catalogWith(discovered), [discovered]);
+  const { words: anchors, byId: anchorById, groups: byRole } = catalog;
+  const date = editions.date;
+  useEffect(() => {
+    if (!date || !live || refreshed.current === date) return;
+    const controller = new AbortController();
+    fetch("/api/play", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "discover" }),
+      signal: AbortSignal.any([controller.signal, AbortSignal.timeout(21000)]),
+    }).then(async response => {
+      if (!response.ok) return;
+      const { words } = await response.json();
+      if (!controller.signal.aborted && Array.isArray(words)) {
+        refreshed.current = date;
+        setDiscovered(old => {
+          const known = new Set(old.map(a => a.id));
+          const fresh = words.filter(a => !known.has(a.id));
+          return fresh.length ? [...fresh, ...old] : old;
+        });
+      }
+    }).catch(() => {}); // Keep the persisted catalog when the guides are offline.
+    return () => controller.abort();
+  }, [date, live]);
+  const [open, setOpen] = useState(false);
+  const spinning = !!strip || groq.preparing;
+  const { book, fresh, isNew, recall } = useLexicon(current, !spinning, catalog);
+  const anchor = anchorById.get(current.reels[0].anchorId)!;
+  const meaning = useMeaning(anchor, live);
+  const prompt = wordPrompt(current.task, anchor.word);
+  const { pair, error, retry } = useAnswers(current, open && live && !spinning);
+  const answers = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (open) answers.current?.scrollIntoView({ block: "nearest", behavior: reduced.current ? "instant" : "smooth" });
+  }, [open]);
+
+  const land = useCallback(() => setMotion("reading"), []);
+
+  useEffect(() => {
+    if (motion !== "reading") return;
+    const timer = setTimeout(() => setMotion(undefined), 1400);
+    return () => clearTimeout(timer);
+  }, [motion]);
+
+  useEffect(() => {
+    try {
+      setEnabled(localStorage.getItem(soundKey) === "on");
+    } catch {}
+    return sound.close;
+  }, [sound]);
+
+  function toggleSound() {
+    if (enabled) sound.stop();
+    else sound.prepare();
+    setEnabled(!enabled);
+    try {
+      localStorage.setItem(soundKey, enabled ? "off" : "on");
+    } catch {}
+  }
+
+  useEffect(() => {
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    reduced.current = media.matches;
+    function update() {
+      reduced.current = media.matches;
+      if (media.matches || document.hidden) {
+        sound.stop();
+        setMotion(undefined);
+      }
+    }
+    media.addEventListener("change", update);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      media.removeEventListener("change", update);
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, [sound]);
+
+  function spin(replacement?: Anchor) {
+    if (spinning) return;
+    groq.cancel();
+    const unseen = discovered.filter(a => a !== anchor && !book.has(a.id));
+    const feature = unseen.length && (current === first || Math.random() < 0.25);
+    const target = replacement ?? pick(feature ? unseen.slice(0, 3) : anchors.filter(a => a !== anchor));
+    const wheel = newWheel(target, anchors);
+    setPanel(null);
+    setUndo(replacement ? current : undefined);
+    setCurrent({ ...current, id: Math.random().toString(36), wheel,
+      reels: [{ surface: target.word, anchorId: target.id }] });
+    if (!reduced.current && !document.hidden && !replacement) {
+      const between = newWheel(pick(anchors), anchors);
+      setMotion([...current.wheel, ...between, ...wheel]);
+      if (enabled) sound.start();
+    } else setMotion(undefined);
+  }
+
+  async function newTask() {
+    if (spinning) return;
+    const taskId = pick(tasks.filter(t => t.id !== current.taskId && taskText(t.id) !== current.task)).id;
+    const local = { ...current, id: Math.random().toString(36), taskId, task: taskText(taskId), ticket: undefined };
+    setUndo(undefined);
+    groq.cancel();
+    const next = live ? await groq.prepare(local) : local;
+    if (next) setCurrent(next.task === current.task ? local : next);
+  }
+
+  function restore(item: Spin) {
+    setPanel(null);
+    sound.stop();
+    groq.cancel();
+    setMotion(undefined);
+    setCurrent(item);
+    setUndo(undefined);
+  }
+
+  useEffect(() => {
+    if (spinning) return;
+    setHistory(old => old.includes(current) ? old :
+      [current, ...old.filter(item => wordPrompt(item.task, item.reels[0].surface) !== prompt)].slice(0, 12));
+  }, [current, prompt, spinning]);
+
+  useEffect(() => {
+    function key(event: KeyboardEvent) {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      if (document.getElementById("reels")!.getBoundingClientRect().bottom < window.innerHeight / 2) return;
+      if (event.defaultPrevented || more || event.repeat || event.isComposing || event.shiftKey || event.altKey || event.ctrlKey || event.metaKey || panel || spinning) return;
+      if ((event.target as HTMLElement)?.closest?.("button,a,input,select,textarea,summary,[contenteditable],.chapter")) return;
+      event.preventDefault();
+      spin();
+    }
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  });
+
+  useEffect(() => {
+    if (!more || panel) return;
+    function outside(event: Event) {
+      if (!(event.target as Element)?.closest?.(".tools, dialog")) setMore(false);
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      setMore(false);
+      disclosure.current?.focus();
+    }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [more, panel]);
+
+  const closePanel = useCallback(() => setPanel(null), []);
+
+  return (
+    <main onKeyDown={event => {
+      if (event.repeat && event.key === "Enter" && event.target instanceof HTMLButtonElement) event.preventDefault();
+    }}>
+      <div className="page" id="reels" tabIndex={-1}>
+        <header className="top">
+          <h1>Prompting Ground</h1>
+          <button className="recent" aria-label="History" aria-haspopup="dialog" onClick={() => setPanel("history")}>
+            <Icon name="history" /><span>History</span>
+          </button>
+          <a id="collection-link" href="#lexicon" aria-label={"Lexicon " + book.size}>
+            <Icon name="book" /><span key={fresh.join()} className={fresh.length ? "stamp" : ""}>Lexicon <b>{book.size}</b></span>
+          </a>
+          <div className="tools">
+            <button ref={disclosure} className="more" aria-expanded={more} aria-controls="secondary"
+              onClick={() => setMore(!more)} aria-label="more" title="settings and links"><Icon name="settings" /></button>
+            <div id="secondary" className="secondary" data-open={more}>
+              <button className="sound" aria-label="sound" aria-pressed={enabled} onClick={toggleSound}>
+                <Icon name={enabled ? "audio" : "muted"} />Sound {enabled ? "on" : "off"}
+              </button>
+              <button className="live-toggle" title="use AI for meanings, examples and answers" disabled={spinning} aria-pressed={live} onClick={() => { setLive(!live); setOpen(false); }}>
+                live {live ? "on" : "off"}
+              </button>
+              <a href="#today" onClick={() => setMore(false)}>Word of the day ↓</a>
+              <a href="#guess" onClick={() => setMore(false)}>Guess the word ↓</a>
+              <a href="#recipes" onClick={() => setMore(false)}>Recipes ↓</a>
+            </div>
+          </div>
+          <span className="sr-only" aria-live="polite" aria-atomic="true">lexicon {book.size} of {anchors.length}</span>
+        </header>
+        <section className="stage" tabIndex={0} aria-label="prompt">
+          <div className="workbench">
+            <div className="brief">
+              <h2 className="question">What changes<br />with <em>one word?</em></h2>
+              <div className="controls">
+                <button className="primary" onClick={() => spin()} disabled={spinning}>
+                  <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5">
+                    <path d="M15 8a6 6 0 1 0 -1 5M15 2v6H9" />
+                  </svg>Spin word
+                </button>
+                <button disabled={spinning && !open} aria-controls="answers" aria-expanded={open}
+                  onClick={() => { setLive(true); setOpen(!open); }}>
+                  {open ? "Hide comparison" : live ? "See the difference" : "Enable AI"}
+                  <span aria-hidden="true">{open ? "↑" : "↓"}</span>
+                </button>
+              </div>
+            </div>
+            <div className="selection">
+              <button className="word" data-landed={motion === "reading"} aria-haspopup="dialog" title="Explore or replace this word" disabled={spinning}
+                onClick={event => { event.currentTarget.focus(); setPanel("word"); }}>
+                <span className="sr-only">{strip ? "Spinning" : anchor.word}</span>
+                <Reel words={strip ?? current.wheel} moving={!!strip} land={land} sync={sound.sync} />
+              </button>
+              <Meaning word={anchor.word} text={meaning} visible={!motion}>
+                {undo && <button disabled={spinning} onClick={() => restore(undo)}>Undo swap</button>}
+              </Meaning>
+            </div>
+          </div>
+          <div id="answers" ref={answers} hidden={!open} aria-live="polite">
+            {open && (
+              <div className="answer-prompt">
+                <p>{current.task} {!strip && <em>{anchor.word}.</em>}</p>
+                <button disabled={spinning} onClick={newTask}><Icon name="shuffle" />New example</button>
+                <Copy label="copy prompt" disabled={spinning} text={prompt} />
+                <div className="spin-status">
+                  <small role="status">{groq.preparing ? "Writing a new example…" : groq.message}</small>
+                  {groq.preparing && <button onClick={groq.useLocal}>use local now</button>}
+                </div>
+              </div>
+            )}
+            {open && (spinning || !pair && !error ? <small>{spinning ? "Waiting for the prompt…" : "Writing both answers…"}</small>
+              : error ? <p>{error} <button onClick={retry}>Retry</button></p>
+              : pair && <>
+                <div className="answer-grid">
+                  <article><h3>Original prompt</h3><p>{pair.before}</p></article>
+                  <article><h3>With <em>{anchor.word}</em></h3><p>{pair.after}</p></article>
+                </div>
+                {pair.before === pair.after && <small>Same answer this time.</small>}
+              </>)}
+          </div>
+        </section>
+      </div>
+      <Daily live={live} editions={editions} />
+      <GuessWord key={editions.yesterday?.date} onCorrect={recall} yesterday={editions.yesterday} save={editions.save} />
+      <Recipes taskId={current.taskId} task={current.task} />
+      <Lexicon catalog={catalog} deal={current} saved={editions.saved} book={book} task={current.task} recall={recall} />
+      {panel === "history" && (
+        <Panel title="History" close={closePanel}>
+          <div className="history">
+            {history.map(item => (
+              <button key={item.id} aria-current={item === current ? "true" : undefined} onClick={() => restore(item)}>
+                <em>{item.reels[0].surface}</em><span>{item.task}</span>
+              </button>
+            ))}
+          </div>
+        </Panel>
+      )}
+      {panel === "word" && (
+        <Panel title={anchor.word} close={closePanel}>
+          {isNew && fresh.includes(anchor.id) && <small className="new">new</small>}
+          <WordNote anchor={anchor} meaning={meaning}
+            options={byRole.get(anchor.role)!.filter(a => a !== anchor).slice(0, 6)}
+            replace={id => spin(anchorById.get(id)!)} />
+        </Panel>
+      )}
+    </main>
+  );
+}

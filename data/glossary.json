@@ -1,0 +1,72 @@
+[
+  {
+    "term": "system prompt",
+    "kind": "api",
+    "text": "Standing instructions that frame every reply in an app. In chat, this is the role and rules set once at the top."
+  },
+  {
+    "term": "developer prompt",
+    "kind": "api",
+    "text": "Instructions from the app builder that outrank the user message. In consumer chat tools this layer is usually hidden from you."
+  },
+  {
+    "term": "zero-shot",
+    "kind": "term",
+    "text": "Asking with no examples at all. The contrast to few-shot; try it first when the task is simple."
+  },
+  {
+    "term": "retrieval-augmented generation",
+    "kind": "term",
+    "text": "RAG: a system retrieves documents first, then answers from them. Grounded here is only the prompt half of that pattern."
+  },
+  {
+    "term": "structured outputs",
+    "kind": "api",
+    "text": "An API guarantee that a reply matches a supplied JSON Schema exactly. Stronger than asking nicely for JSON in the prompt."
+  },
+  {
+    "term": "tool use",
+    "kind": "api",
+    "text": "The model calls outside functions such as search or code execution, then reasons over what they return. Also called function calling."
+  },
+  {
+    "term": "agent",
+    "kind": "term",
+    "text": "A loop where the model plans, uses tools, checks results, and continues across steps without a fresh prompt for each step."
+  },
+  {
+    "term": "react",
+    "kind": "term",
+    "text": "Reason and act in turns: think one step, take an action or tool call, read the result, then repeat."
+  },
+  {
+    "term": "tree of thoughts",
+    "kind": "term",
+    "text": "Try several reasoning paths, judge them, and keep the promising branches. A branching answer layout is not the same thing."
+  },
+  {
+    "term": "temperature",
+    "kind": "setting",
+    "text": "Randomness dial for word choice. Lower is steadier, higher is wilder; some newer models ignore it."
+  },
+  {
+    "term": "top-p",
+    "kind": "setting",
+    "text": "A sampling cut-off, like top-k, that limits which next words the model can pick. A setting, not a prompt word."
+  },
+  {
+    "term": "reasoning effort",
+    "kind": "setting",
+    "text": "How much internal thinking happens before answering, also called thinking or effort. More helps hard problems and costs time."
+  },
+  {
+    "term": "max output tokens",
+    "kind": "setting",
+    "text": "A hard cap on reply length. Hitting it cuts the answer off mid-way, a common surprise."
+  },
+  {
+    "term": "rubric",
+    "kind": "term",
+    "text": "Judging sense: scoring criteria written before grading. The rubric anchor here writes a scoring guide as the answer."
+  }
+]

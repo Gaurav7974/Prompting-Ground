@@ -1,0 +1,1994 @@
+[
+  {
+    "word": "panel-based",
+    "anchorId": "swarm"
+  },
+  {
+    "word": "multi-expert",
+    "anchorId": "swarm"
+  },
+  {
+    "word": "roundtable",
+    "anchorId": "swarm"
+  },
+  {
+    "word": "expert-panel",
+    "anchorId": "swarm"
+  },
+  {
+    "word": "panel-led",
+    "anchorId": "swarm"
+  },
+  {
+    "word": "skeptical",
+    "anchorId": "adversarial"
+  },
+  {
+    "word": "critical",
+    "anchorId": "adversarial"
+  },
+  {
+    "word": "challenging",
+    "anchorId": "adversarial"
+  },
+  {
+    "word": "challenge-first",
+    "anchorId": "adversarial"
+  },
+  {
+    "word": "decomposed",
+    "anchorId": "modular"
+  },
+  {
+    "word": "component-based",
+    "anchorId": "modular"
+  },
+  {
+    "word": "divide-and-conquer",
+    "anchorId": "modular"
+  },
+  {
+    "word": "segmented",
+    "anchorId": "modular"
+  },
+  {
+    "word": "part-by-part",
+    "anchorId": "modular"
+  },
+  {
+    "word": "sequential",
+    "anchorId": "stepwise"
+  },
+  {
+    "word": "step-by-step",
+    "anchorId": "stepwise"
+  },
+  {
+    "word": "staged",
+    "anchorId": "stepwise"
+  },
+  {
+    "word": "step-oriented",
+    "anchorId": "stepwise"
+  },
+  {
+    "word": "procedural",
+    "anchorId": "stepwise"
+  },
+  {
+    "word": "progressive",
+    "anchorId": "least-to-most"
+  },
+  {
+    "word": "easy-first",
+    "anchorId": "least-to-most"
+  },
+  {
+    "word": "simple-to-complex",
+    "anchorId": "least-to-most"
+  },
+  {
+    "word": "nested",
+    "anchorId": "recursive"
+  },
+  {
+    "word": "layered",
+    "anchorId": "recursive"
+  },
+  {
+    "word": "top-down",
+    "anchorId": "recursive"
+  },
+  {
+    "word": "multi-level",
+    "anchorId": "recursive"
+  },
+  {
+    "word": "reflective",
+    "anchorId": "self-critical"
+  },
+  {
+    "word": "self-reviewing",
+    "anchorId": "self-critical"
+  },
+  {
+    "word": "self-editing",
+    "anchorId": "self-critical"
+  },
+  {
+    "word": "self-correcting",
+    "anchorId": "self-critical"
+  },
+  {
+    "word": "cross-checked",
+    "anchorId": "self-consistent"
+  },
+  {
+    "word": "multi-path",
+    "anchorId": "self-consistent"
+  },
+  {
+    "word": "consensus-based",
+    "anchorId": "self-consistent"
+  },
+  {
+    "word": "principles-first",
+    "anchorId": "step-back"
+  },
+  {
+    "word": "big-picture",
+    "anchorId": "step-back"
+  },
+  {
+    "word": "zoomed-out",
+    "anchorId": "step-back"
+  },
+  {
+    "word": "high-level",
+    "anchorId": "step-back"
+  },
+  {
+    "word": "role-driven",
+    "anchorId": "role-based"
+  },
+  {
+    "word": "persona-based",
+    "anchorId": "role-based"
+  },
+  {
+    "word": "role-specific",
+    "anchorId": "role-based"
+  },
+  {
+    "word": "role-playing",
+    "anchorId": "role-based"
+  },
+  {
+    "word": "example-led",
+    "anchorId": "few-shot"
+  },
+  {
+    "word": "example-based",
+    "anchorId": "few-shot"
+  },
+  {
+    "word": "example-driven",
+    "anchorId": "few-shot"
+  },
+  {
+    "word": "self-checking",
+    "anchorId": "verified"
+  },
+  {
+    "word": "verification-led",
+    "anchorId": "verified"
+  },
+  {
+    "word": "verification-first",
+    "anchorId": "verified"
+  },
+  {
+    "word": "double-checked",
+    "anchorId": "verified"
+  },
+  {
+    "word": "reverse",
+    "anchorId": "backward"
+  },
+  {
+    "word": "goal-first",
+    "anchorId": "backward"
+  },
+  {
+    "word": "outcome-first",
+    "anchorId": "backward"
+  },
+  {
+    "word": "reverse-order",
+    "anchorId": "backward"
+  },
+  {
+    "word": "cause-and-effect",
+    "anchorId": "causal"
+  },
+  {
+    "word": "cause-driven",
+    "anchorId": "causal"
+  },
+  {
+    "word": "cause-first",
+    "anchorId": "causal"
+  },
+  {
+    "word": "causal-chain",
+    "anchorId": "causal"
+  },
+  {
+    "word": "side-by-side",
+    "anchorId": "comparative"
+  },
+  {
+    "word": "contrastive",
+    "anchorId": "comparative"
+  },
+  {
+    "word": "comparison-based",
+    "anchorId": "comparative"
+  },
+  {
+    "word": "comparison-led",
+    "anchorId": "comparative"
+  },
+  {
+    "word": "constraint-first",
+    "anchorId": "constraint-led"
+  },
+  {
+    "word": "restricted",
+    "anchorId": "constraint-led"
+  },
+  {
+    "word": "limits-first",
+    "anchorId": "constraint-led"
+  },
+  {
+    "word": "constraint-driven",
+    "anchorId": "constraint-led"
+  },
+  {
+    "word": "risk-led",
+    "anchorId": "risk-first"
+  },
+  {
+    "word": "risk-based",
+    "anchorId": "risk-first"
+  },
+  {
+    "word": "risk-focused",
+    "anchorId": "risk-first"
+  },
+  {
+    "word": "risk-driven",
+    "anchorId": "risk-first"
+  },
+  {
+    "word": "multi-pass",
+    "anchorId": "iterative"
+  },
+  {
+    "word": "refined",
+    "anchorId": "iterative"
+  },
+  {
+    "word": "refinement-based",
+    "anchorId": "iterative"
+  },
+  {
+    "word": "successive",
+    "anchorId": "iterative"
+  },
+  {
+    "word": "what-if",
+    "anchorId": "counterfactual"
+  },
+  {
+    "word": "alternate-scenario",
+    "anchorId": "counterfactual"
+  },
+  {
+    "word": "hypothetical",
+    "anchorId": "counterfactual"
+  },
+  {
+    "word": "detail-first",
+    "anchorId": "bottom-up"
+  },
+  {
+    "word": "component-first",
+    "anchorId": "bottom-up"
+  },
+  {
+    "word": "small-to-large",
+    "anchorId": "bottom-up"
+  },
+  {
+    "word": "detail-led",
+    "anchorId": "bottom-up"
+  },
+  {
+    "word": "analogy-based",
+    "anchorId": "analogical"
+  },
+  {
+    "word": "metaphorical",
+    "anchorId": "analogical"
+  },
+  {
+    "word": "analogy-led",
+    "anchorId": "analogical"
+  },
+  {
+    "word": "troubleshooting",
+    "anchorId": "diagnostic"
+  },
+  {
+    "word": "root-cause",
+    "anchorId": "diagnostic"
+  },
+  {
+    "word": "fault-finding",
+    "anchorId": "diagnostic"
+  },
+  {
+    "word": "symptom-led",
+    "anchorId": "diagnostic"
+  },
+  {
+    "word": "prioritized",
+    "anchorId": "priority-first"
+  },
+  {
+    "word": "priority-led",
+    "anchorId": "priority-first"
+  },
+  {
+    "word": "impact-first",
+    "anchorId": "priority-first"
+  },
+  {
+    "word": "priority-driven",
+    "anchorId": "priority-first"
+  },
+  {
+    "word": "trial-based",
+    "anchorId": "experimental"
+  },
+  {
+    "word": "pilot-style",
+    "anchorId": "experimental"
+  },
+  {
+    "word": "experiment-led",
+    "anchorId": "experimental"
+  },
+  {
+    "word": "situational",
+    "anchorId": "scenario-based"
+  },
+  {
+    "word": "case-based",
+    "anchorId": "scenario-based"
+  },
+  {
+    "word": "scenario-led",
+    "anchorId": "scenario-based"
+  },
+  {
+    "word": "scenario-driven",
+    "anchorId": "scenario-based"
+  },
+  {
+    "word": "dependency-first",
+    "anchorId": "dependency-led"
+  },
+  {
+    "word": "prerequisite-first",
+    "anchorId": "dependency-led"
+  },
+  {
+    "word": "dependency-aware",
+    "anchorId": "dependency-led"
+  },
+  {
+    "word": "prerequisites-led",
+    "anchorId": "dependency-led"
+  },
+  {
+    "word": "balanced",
+    "anchorId": "trade-off"
+  },
+  {
+    "word": "compromise-based",
+    "anchorId": "trade-off"
+  },
+  {
+    "word": "give-and-take",
+    "anchorId": "trade-off"
+  },
+  {
+    "word": "failure-first",
+    "anchorId": "pre-mortem"
+  },
+  {
+    "word": "failure-led",
+    "anchorId": "pre-mortem"
+  },
+  {
+    "word": "failure-focused",
+    "anchorId": "pre-mortem"
+  },
+  {
+    "word": "reversal-friendly",
+    "anchorId": "reversible"
+  },
+  {
+    "word": "rollback-ready",
+    "anchorId": "reversible"
+  },
+  {
+    "word": "rollback-based",
+    "anchorId": "reversible"
+  },
+  {
+    "word": "rollback-friendly",
+    "anchorId": "reversible"
+  },
+  {
+    "word": "user-centered",
+    "anchorId": "user-first"
+  },
+  {
+    "word": "human-centered",
+    "anchorId": "user-first"
+  },
+  {
+    "word": "people-first",
+    "anchorId": "user-first"
+  },
+  {
+    "word": "user-driven",
+    "anchorId": "user-first"
+  },
+  {
+    "word": "holistic",
+    "anchorId": "systems-level"
+  },
+  {
+    "word": "system-wide",
+    "anchorId": "systems-level"
+  },
+  {
+    "word": "interconnected",
+    "anchorId": "systems-level"
+  },
+  {
+    "word": "whole-system",
+    "anchorId": "systems-level"
+  },
+  {
+    "word": "choice-driven",
+    "anchorId": "decision-led"
+  },
+  {
+    "word": "decision-first",
+    "anchorId": "decision-led"
+  },
+  {
+    "word": "decision-oriented",
+    "anchorId": "decision-led"
+  },
+  {
+    "word": "decision-focused",
+    "anchorId": "decision-led"
+  },
+  {
+    "word": "context-only",
+    "anchorId": "grounded"
+  },
+  {
+    "word": "input-only",
+    "anchorId": "grounded"
+  },
+  {
+    "word": "source-bound",
+    "anchorId": "grounded"
+  },
+  {
+    "word": "supplied-only",
+    "anchorId": "grounded"
+  },
+  {
+    "word": "context-bound",
+    "anchorId": "grounded"
+  },
+  {
+    "word": "referenced",
+    "anchorId": "cited"
+  },
+  {
+    "word": "sourced",
+    "anchorId": "cited"
+  },
+  {
+    "word": "citation-based",
+    "anchorId": "cited"
+  },
+  {
+    "word": "source-backed",
+    "anchorId": "cited"
+  },
+  {
+    "word": "assumption-first",
+    "anchorId": "assumption-led"
+  },
+  {
+    "word": "explicit-assumptions",
+    "anchorId": "assumption-led"
+  },
+  {
+    "word": "assumption-aware",
+    "anchorId": "assumption-led"
+  },
+  {
+    "word": "assumption-based",
+    "anchorId": "assumption-led"
+  },
+  {
+    "word": "confidence-rated",
+    "anchorId": "calibrated"
+  },
+  {
+    "word": "confidence-aware",
+    "anchorId": "calibrated"
+  },
+  {
+    "word": "confidence-labeled",
+    "anchorId": "calibrated"
+  },
+  {
+    "word": "confidence-tagged",
+    "anchorId": "calibrated"
+  },
+  {
+    "word": "source-linked",
+    "anchorId": "traceable"
+  },
+  {
+    "word": "evidence-linked",
+    "anchorId": "traceable"
+  },
+  {
+    "word": "source-mapped",
+    "anchorId": "traceable"
+  },
+  {
+    "word": "evidence-traced",
+    "anchorId": "traceable"
+  },
+  {
+    "word": "scoped",
+    "anchorId": "bounded"
+  },
+  {
+    "word": "limited-scope",
+    "anchorId": "bounded"
+  },
+  {
+    "word": "scope-first",
+    "anchorId": "bounded"
+  },
+  {
+    "word": "scope-limited",
+    "anchorId": "bounded"
+  },
+  {
+    "word": "date-aware",
+    "anchorId": "time-aware"
+  },
+  {
+    "word": "time-bound",
+    "anchorId": "time-aware"
+  },
+  {
+    "word": "time-sensitive",
+    "anchorId": "time-aware"
+  },
+  {
+    "word": "date-sensitive",
+    "anchorId": "time-aware"
+  },
+  {
+    "word": "unit-consistent",
+    "anchorId": "unit-aware"
+  },
+  {
+    "word": "unit-conscious",
+    "anchorId": "unit-aware"
+  },
+  {
+    "word": "unit-based",
+    "anchorId": "unit-aware"
+  },
+  {
+    "word": "units-first",
+    "anchorId": "unit-aware"
+  },
+  {
+    "word": "context-aware",
+    "anchorId": "contextual"
+  },
+  {
+    "word": "tailored",
+    "anchorId": "contextual"
+  },
+  {
+    "word": "situation-specific",
+    "anchorId": "contextual"
+  },
+  {
+    "word": "context-specific",
+    "anchorId": "contextual"
+  },
+  {
+    "word": "baseline-first",
+    "anchorId": "baseline-based"
+  },
+  {
+    "word": "baseline-relative",
+    "anchorId": "baseline-based"
+  },
+  {
+    "word": "benchmarked",
+    "anchorId": "baseline-based"
+  },
+  {
+    "word": "evidence-based",
+    "anchorId": "evidence-led"
+  },
+  {
+    "word": "evidence-first",
+    "anchorId": "evidence-led"
+  },
+  {
+    "word": "evidence-driven",
+    "anchorId": "evidence-led"
+  },
+  {
+    "word": "evidence-focused",
+    "anchorId": "evidence-led"
+  },
+  {
+    "word": "glossary-led",
+    "anchorId": "definition-first"
+  },
+  {
+    "word": "terms-first",
+    "anchorId": "definition-first"
+  },
+  {
+    "word": "definition-led",
+    "anchorId": "definition-first"
+  },
+  {
+    "word": "terminology-first",
+    "anchorId": "definition-first"
+  },
+  {
+    "word": "uncertainty-sensitive",
+    "anchorId": "uncertainty-led"
+  },
+  {
+    "word": "uncertainty-aware",
+    "anchorId": "uncertainty-led"
+  },
+  {
+    "word": "uncertainty-focused",
+    "anchorId": "uncertainty-led"
+  },
+  {
+    "word": "uncertainty-centered",
+    "anchorId": "uncertainty-led"
+  },
+  {
+    "word": "observation-led",
+    "anchorId": "observable"
+  },
+  {
+    "word": "observation-based",
+    "anchorId": "observable"
+  },
+  {
+    "word": "directly-observed",
+    "anchorId": "observable"
+  },
+  {
+    "word": "region-specific",
+    "anchorId": "local"
+  },
+  {
+    "word": "location-aware",
+    "anchorId": "local"
+  },
+  {
+    "word": "place-specific",
+    "anchorId": "local"
+  },
+  {
+    "word": "location-specific",
+    "anchorId": "local"
+  },
+  {
+    "word": "resource-based",
+    "anchorId": "resource-aware"
+  },
+  {
+    "word": "resource-conscious",
+    "anchorId": "resource-aware"
+  },
+  {
+    "word": "resource-limited",
+    "anchorId": "resource-aware"
+  },
+  {
+    "word": "resource-sensitive",
+    "anchorId": "resource-aware"
+  },
+  {
+    "word": "data-led",
+    "anchorId": "data-driven"
+  },
+  {
+    "word": "data-based",
+    "anchorId": "data-driven"
+  },
+  {
+    "word": "measurement-led",
+    "anchorId": "data-driven"
+  },
+  {
+    "word": "measurement-based",
+    "anchorId": "data-driven"
+  },
+  {
+    "word": "guess-free",
+    "anchorId": "assumption-free"
+  },
+  {
+    "word": "no-assumptions",
+    "anchorId": "assumption-free"
+  },
+  {
+    "word": "no-guesswork",
+    "anchorId": "assumption-free"
+  },
+  {
+    "word": "historical-context",
+    "anchorId": "historical"
+  },
+  {
+    "word": "history-based",
+    "anchorId": "historical"
+  },
+  {
+    "word": "origin-focused",
+    "anchorId": "historical"
+  },
+  {
+    "word": "spec-driven",
+    "anchorId": "requirements-led"
+  },
+  {
+    "word": "specification-led",
+    "anchorId": "requirements-led"
+  },
+  {
+    "word": "requirements-first",
+    "anchorId": "requirements-led"
+  },
+  {
+    "word": "requirements-based",
+    "anchorId": "requirements-led"
+  },
+  {
+    "word": "rigorous",
+    "anchorId": "precise"
+  },
+  {
+    "word": "meticulous",
+    "anchorId": "precise"
+  },
+  {
+    "word": "exact",
+    "anchorId": "precise"
+  },
+  {
+    "word": "pinpoint",
+    "anchorId": "precise"
+  },
+  {
+    "word": "exacting",
+    "anchorId": "precise"
+  },
+  {
+    "word": "bare-bones",
+    "anchorId": "minimal"
+  },
+  {
+    "word": "stripped-down",
+    "anchorId": "minimal"
+  },
+  {
+    "word": "lean",
+    "anchorId": "minimal"
+  },
+  {
+    "word": "essential",
+    "anchorId": "minimal"
+  },
+  {
+    "word": "no-frills",
+    "anchorId": "minimal"
+  },
+  {
+    "word": "comprehensive",
+    "anchorId": "exhaustive"
+  },
+  {
+    "word": "thorough",
+    "anchorId": "exhaustive"
+  },
+  {
+    "word": "complete",
+    "anchorId": "exhaustive"
+  },
+  {
+    "word": "full-scope",
+    "anchorId": "exhaustive"
+  },
+  {
+    "word": "all-inclusive",
+    "anchorId": "exhaustive"
+  },
+  {
+    "word": "refutable",
+    "anchorId": "falsifiable"
+  },
+  {
+    "word": "disprovable",
+    "anchorId": "falsifiable"
+  },
+  {
+    "word": "falsification-based",
+    "anchorId": "falsifiable"
+  },
+  {
+    "word": "single-purpose",
+    "anchorId": "atomic"
+  },
+  {
+    "word": "fine-grained",
+    "anchorId": "atomic"
+  },
+  {
+    "word": "granular",
+    "anchorId": "atomic"
+  },
+  {
+    "word": "reviewable",
+    "anchorId": "auditable"
+  },
+  {
+    "word": "inspectable",
+    "anchorId": "auditable"
+  },
+  {
+    "word": "audit-ready",
+    "anchorId": "auditable"
+  },
+  {
+    "word": "audit-friendly",
+    "anchorId": "auditable"
+  },
+  {
+    "word": "robust",
+    "anchorId": "defensive"
+  },
+  {
+    "word": "fault-tolerant",
+    "anchorId": "defensive"
+  },
+  {
+    "word": "resilient",
+    "anchorId": "defensive"
+  },
+  {
+    "word": "non-overlapping",
+    "anchorId": "orthogonal"
+  },
+  {
+    "word": "mutually-exclusive",
+    "anchorId": "orthogonal"
+  },
+  {
+    "word": "overlap-free",
+    "anchorId": "orthogonal"
+  },
+  {
+    "word": "disjoint",
+    "anchorId": "orthogonal"
+  },
+  {
+    "word": "standardized",
+    "anchorId": "canonical"
+  },
+  {
+    "word": "normalized",
+    "anchorId": "canonical"
+  },
+  {
+    "word": "uniform",
+    "anchorId": "canonical"
+  },
+  {
+    "word": "practical",
+    "anchorId": "actionable"
+  },
+  {
+    "word": "hands-on",
+    "anchorId": "actionable"
+  },
+  {
+    "word": "executable",
+    "anchorId": "actionable"
+  },
+  {
+    "word": "action-oriented",
+    "anchorId": "actionable"
+  },
+  {
+    "word": "inclusive",
+    "anchorId": "accessible"
+  },
+  {
+    "word": "accessibility-led",
+    "anchorId": "accessible"
+  },
+  {
+    "word": "barrier-free",
+    "anchorId": "accessible"
+  },
+  {
+    "word": "adaptable",
+    "anchorId": "portable"
+  },
+  {
+    "word": "reusable",
+    "anchorId": "portable"
+  },
+  {
+    "word": "transferable",
+    "anchorId": "portable"
+  },
+  {
+    "word": "update-friendly",
+    "anchorId": "maintainable"
+  },
+  {
+    "word": "easy-to-update",
+    "anchorId": "maintainable"
+  },
+  {
+    "word": "easy-to-maintain",
+    "anchorId": "maintainable"
+  },
+  {
+    "word": "maintenance-friendly",
+    "anchorId": "maintainable"
+  },
+  {
+    "word": "scale-ready",
+    "anchorId": "scalable"
+  },
+  {
+    "word": "scale-aware",
+    "anchorId": "scalable"
+  },
+  {
+    "word": "growth-ready",
+    "anchorId": "scalable"
+  },
+  {
+    "word": "scale-friendly",
+    "anchorId": "scalable"
+  },
+  {
+    "word": "coherent",
+    "anchorId": "consistent"
+  },
+  {
+    "word": "contradiction-free",
+    "anchorId": "consistent"
+  },
+  {
+    "word": "internally-aligned",
+    "anchorId": "consistent"
+  },
+  {
+    "word": "internally-consistent",
+    "anchorId": "consistent"
+  },
+  {
+    "word": "safety-first",
+    "anchorId": "safe"
+  },
+  {
+    "word": "cautious",
+    "anchorId": "safe"
+  },
+  {
+    "word": "safety-conscious",
+    "anchorId": "safe"
+  },
+  {
+    "word": "precautionary",
+    "anchorId": "safe"
+  },
+  {
+    "word": "streamlined",
+    "anchorId": "efficient"
+  },
+  {
+    "word": "optimized",
+    "anchorId": "efficient"
+  },
+  {
+    "word": "efficiency-first",
+    "anchorId": "efficient"
+  },
+  {
+    "word": "resource-efficient",
+    "anchorId": "efficient"
+  },
+  {
+    "word": "feasible",
+    "anchorId": "realistic"
+  },
+  {
+    "word": "achievable",
+    "anchorId": "realistic"
+  },
+  {
+    "word": "doable",
+    "anchorId": "realistic"
+  },
+  {
+    "word": "explicit",
+    "anchorId": "transparent"
+  },
+  {
+    "word": "opinion-labeled",
+    "anchorId": "transparent"
+  },
+  {
+    "word": "candid",
+    "anchorId": "transparent"
+  },
+  {
+    "word": "brief",
+    "anchorId": "concise"
+  },
+  {
+    "word": "compact",
+    "anchorId": "concise"
+  },
+  {
+    "word": "short",
+    "anchorId": "concise"
+  },
+  {
+    "word": "succinct",
+    "anchorId": "concise"
+  },
+  {
+    "word": "trimmed-down",
+    "anchorId": "concise"
+  },
+  {
+    "word": "example-rich",
+    "anchorId": "concrete"
+  },
+  {
+    "word": "tangible",
+    "anchorId": "concrete"
+  },
+  {
+    "word": "illustrative",
+    "anchorId": "concrete"
+  },
+  {
+    "word": "impartial",
+    "anchorId": "neutral"
+  },
+  {
+    "word": "even-handed",
+    "anchorId": "neutral"
+  },
+  {
+    "word": "unbiased",
+    "anchorId": "neutral"
+  },
+  {
+    "word": "nonpartisan",
+    "anchorId": "neutral"
+  },
+  {
+    "word": "top-three",
+    "anchorId": "ranked"
+  },
+  {
+    "word": "merit-based",
+    "anchorId": "ranked"
+  },
+  {
+    "word": "best-first",
+    "anchorId": "ranked"
+  },
+  {
+    "word": "ranking-based",
+    "anchorId": "ranked"
+  },
+  {
+    "word": "quantifiable",
+    "anchorId": "measurable"
+  },
+  {
+    "word": "metric-based",
+    "anchorId": "measurable"
+  },
+  {
+    "word": "target-driven",
+    "anchorId": "measurable"
+  },
+  {
+    "word": "metrics-driven",
+    "anchorId": "measurable"
+  },
+  {
+    "word": "private",
+    "anchorId": "privacy-first"
+  },
+  {
+    "word": "privacy-aware",
+    "anchorId": "privacy-first"
+  },
+  {
+    "word": "privacy-conscious",
+    "anchorId": "privacy-first"
+  },
+  {
+    "word": "budget-friendly",
+    "anchorId": "low-cost"
+  },
+  {
+    "word": "economical",
+    "anchorId": "low-cost"
+  },
+  {
+    "word": "frugal",
+    "anchorId": "low-cost"
+  },
+  {
+    "word": "cost-conscious",
+    "anchorId": "low-cost"
+  },
+  {
+    "word": "future-proof",
+    "anchorId": "durable"
+  },
+  {
+    "word": "lasting",
+    "anchorId": "durable"
+  },
+  {
+    "word": "long-term",
+    "anchorId": "durable"
+  },
+  {
+    "word": "long-lasting",
+    "anchorId": "durable"
+  },
+  {
+    "word": "edge-case-ready",
+    "anchorId": "edge-aware"
+  },
+  {
+    "word": "boundary-aware",
+    "anchorId": "edge-aware"
+  },
+  {
+    "word": "edge-focused",
+    "anchorId": "edge-aware"
+  },
+  {
+    "word": "boundary-focused",
+    "anchorId": "edge-aware"
+  },
+  {
+    "word": "reproducible",
+    "anchorId": "repeatable"
+  },
+  {
+    "word": "replicable",
+    "anchorId": "repeatable"
+  },
+  {
+    "word": "reproducibility-first",
+    "anchorId": "repeatable"
+  },
+  {
+    "word": "clear-cut",
+    "anchorId": "unambiguous"
+  },
+  {
+    "word": "ambiguity-free",
+    "anchorId": "unambiguous"
+  },
+  {
+    "word": "clear",
+    "anchorId": "unambiguous"
+  },
+  {
+    "word": "well-defined",
+    "anchorId": "unambiguous"
+  },
+  {
+    "word": "table-based",
+    "anchorId": "tabular"
+  },
+  {
+    "word": "grid-style",
+    "anchorId": "tabular"
+  },
+  {
+    "word": "spreadsheet-style",
+    "anchorId": "tabular"
+  },
+  {
+    "word": "row-by-row",
+    "anchorId": "tabular"
+  },
+  {
+    "word": "table-format",
+    "anchorId": "tabular"
+  },
+  {
+    "word": "checklist-based",
+    "anchorId": "checklist"
+  },
+  {
+    "word": "tick-box",
+    "anchorId": "checklist"
+  },
+  {
+    "word": "tick-list",
+    "anchorId": "checklist"
+  },
+  {
+    "word": "task-list",
+    "anchorId": "checklist"
+  },
+  {
+    "word": "structured",
+    "anchorId": "schema-first"
+  },
+  {
+    "word": "schema-based",
+    "anchorId": "schema-first"
+  },
+  {
+    "word": "field-based",
+    "anchorId": "schema-first"
+  },
+  {
+    "word": "schema-led",
+    "anchorId": "schema-first"
+  },
+  {
+    "word": "time-ordered",
+    "anchorId": "chronological"
+  },
+  {
+    "word": "timeline",
+    "anchorId": "chronological"
+  },
+  {
+    "word": "timeline-style",
+    "anchorId": "chronological"
+  },
+  {
+    "word": "time-sequenced",
+    "anchorId": "chronological"
+  },
+  {
+    "word": "decision-tree",
+    "anchorId": "branching"
+  },
+  {
+    "word": "tree-based",
+    "anchorId": "branching"
+  },
+  {
+    "word": "conditional",
+    "anchorId": "branching"
+  },
+  {
+    "word": "branching-path",
+    "anchorId": "branching"
+  },
+  {
+    "word": "conversational",
+    "anchorId": "dialogue"
+  },
+  {
+    "word": "back-and-forth",
+    "anchorId": "dialogue"
+  },
+  {
+    "word": "dialogue-based",
+    "anchorId": "dialogue"
+  },
+  {
+    "word": "question-led",
+    "anchorId": "faq"
+  },
+  {
+    "word": "question-answer",
+    "anchorId": "faq"
+  },
+  {
+    "word": "faq-style",
+    "anchorId": "faq"
+  },
+  {
+    "word": "q-and-a",
+    "anchorId": "faq"
+  },
+  {
+    "word": "hierarchical",
+    "anchorId": "outline"
+  },
+  {
+    "word": "outline-style",
+    "anchorId": "outline"
+  },
+  {
+    "word": "tiered",
+    "anchorId": "outline"
+  },
+  {
+    "word": "nested-outline",
+    "anchorId": "outline"
+  },
+  {
+    "word": "headline-first",
+    "anchorId": "summary-first"
+  },
+  {
+    "word": "answer-first",
+    "anchorId": "summary-first"
+  },
+  {
+    "word": "conclusion-first",
+    "anchorId": "summary-first"
+  },
+  {
+    "word": "result-first",
+    "anchorId": "summary-first"
+  },
+  {
+    "word": "before-and-after",
+    "anchorId": "before-after"
+  },
+  {
+    "word": "change-focused",
+    "anchorId": "before-after"
+  },
+  {
+    "word": "transformation-focused",
+    "anchorId": "before-after"
+  },
+  {
+    "word": "pros-and-cons",
+    "anchorId": "pros-cons"
+  },
+  {
+    "word": "plus-minus",
+    "anchorId": "pros-cons"
+  },
+  {
+    "word": "two-sided",
+    "anchorId": "pros-cons"
+  },
+  {
+    "word": "fillable",
+    "anchorId": "template"
+  },
+  {
+    "word": "fill-in",
+    "anchorId": "template"
+  },
+  {
+    "word": "template-based",
+    "anchorId": "template"
+  },
+  {
+    "word": "form-based",
+    "anchorId": "template"
+  },
+  {
+    "word": "story-based",
+    "anchorId": "narrative"
+  },
+  {
+    "word": "story-driven",
+    "anchorId": "narrative"
+  },
+  {
+    "word": "storytelling",
+    "anchorId": "narrative"
+  },
+  {
+    "word": "story-like",
+    "anchorId": "narrative"
+  },
+  {
+    "word": "commented",
+    "anchorId": "annotated"
+  },
+  {
+    "word": "note-based",
+    "anchorId": "annotated"
+  },
+  {
+    "word": "note-rich",
+    "anchorId": "annotated"
+  },
+  {
+    "word": "enumerated",
+    "anchorId": "numbered"
+  },
+  {
+    "word": "numbered-list",
+    "anchorId": "numbered"
+  },
+  {
+    "word": "list-based",
+    "anchorId": "numbered"
+  },
+  {
+    "word": "cross-tab",
+    "anchorId": "matrix"
+  },
+  {
+    "word": "two-axis",
+    "anchorId": "matrix"
+  },
+  {
+    "word": "matrix-style",
+    "anchorId": "matrix"
+  },
+  {
+    "word": "memo-style",
+    "anchorId": "memo"
+  },
+  {
+    "word": "briefing-note",
+    "anchorId": "memo"
+  },
+  {
+    "word": "internal-memo",
+    "anchorId": "memo"
+  },
+  {
+    "word": "recipe-style",
+    "anchorId": "recipe"
+  },
+  {
+    "word": "cookbook",
+    "anchorId": "recipe"
+  },
+  {
+    "word": "ingredient-based",
+    "anchorId": "recipe"
+  },
+  {
+    "word": "recipe-based",
+    "anchorId": "recipe"
+  },
+  {
+    "word": "milestone-based",
+    "anchorId": "roadmap"
+  },
+  {
+    "word": "milestone-led",
+    "anchorId": "roadmap"
+  },
+  {
+    "word": "roadmap-style",
+    "anchorId": "roadmap"
+  },
+  {
+    "word": "milestone-driven",
+    "anchorId": "roadmap"
+  },
+  {
+    "word": "diagrammatic",
+    "anchorId": "visual"
+  },
+  {
+    "word": "diagram-based",
+    "anchorId": "visual"
+  },
+  {
+    "word": "text-diagram",
+    "anchorId": "visual"
+  },
+  {
+    "word": "schematic",
+    "anchorId": "visual"
+  },
+  {
+    "word": "scorecard",
+    "anchorId": "rubric"
+  },
+  {
+    "word": "scoring",
+    "anchorId": "rubric"
+  },
+  {
+    "word": "criteria-based",
+    "anchorId": "rubric"
+  },
+  {
+    "word": "rating-based",
+    "anchorId": "rubric"
+  },
+  {
+    "word": "paired-list",
+    "anchorId": "paired"
+  },
+  {
+    "word": "pairwise",
+    "anchorId": "paired"
+  },
+  {
+    "word": "matched-pairs",
+    "anchorId": "paired"
+  },
+  {
+    "word": "flashcard-style",
+    "anchorId": "flashcard"
+  },
+  {
+    "word": "study-card",
+    "anchorId": "flashcard"
+  },
+  {
+    "word": "card-based",
+    "anchorId": "flashcard"
+  },
+  {
+    "word": "single-page",
+    "anchorId": "one-page"
+  },
+  {
+    "word": "one-pager",
+    "anchorId": "one-page"
+  },
+  {
+    "word": "page-length",
+    "anchorId": "one-page"
+  },
+  {
+    "word": "one-sheet",
+    "anchorId": "one-page"
+  },
+  {
+    "word": "beginner-friendly",
+    "anchorId": "novice-safe"
+  },
+  {
+    "word": "introductory",
+    "anchorId": "novice-safe"
+  },
+  {
+    "word": "entry-level",
+    "anchorId": "novice-safe"
+  },
+  {
+    "word": "beginner",
+    "anchorId": "novice-safe"
+  },
+  {
+    "word": "executive",
+    "anchorId": "executive-brief"
+  },
+  {
+    "word": "board-level",
+    "anchorId": "executive-brief"
+  },
+  {
+    "word": "leadership",
+    "anchorId": "executive-brief"
+  },
+  {
+    "word": "management-level",
+    "anchorId": "executive-brief"
+  },
+  {
+    "word": "advanced",
+    "anchorId": "expert"
+  },
+  {
+    "word": "specialist-level",
+    "anchorId": "expert"
+  },
+  {
+    "word": "advanced-level",
+    "anchorId": "expert"
+  },
+  {
+    "word": "expert-level",
+    "anchorId": "expert"
+  },
+  {
+    "word": "kid-friendly",
+    "anchorId": "child-friendly"
+  },
+  {
+    "word": "child-level",
+    "anchorId": "child-friendly"
+  },
+  {
+    "word": "child-oriented",
+    "anchorId": "child-friendly"
+  },
+  {
+    "word": "kid-level",
+    "anchorId": "child-friendly"
+  },
+  {
+    "word": "developer-ready",
+    "anchorId": "developer"
+  },
+  {
+    "word": "programmer-friendly",
+    "anchorId": "developer"
+  },
+  {
+    "word": "engineer-facing",
+    "anchorId": "developer"
+  },
+  {
+    "word": "coder-friendly",
+    "anchorId": "developer"
+  },
+  {
+    "word": "qa-focused",
+    "anchorId": "tester-friendly"
+  },
+  {
+    "word": "tester-facing",
+    "anchorId": "tester-friendly"
+  },
+  {
+    "word": "qa-ready",
+    "anchorId": "tester-friendly"
+  },
+  {
+    "word": "operator-focused",
+    "anchorId": "operator-ready"
+  },
+  {
+    "word": "operations-focused",
+    "anchorId": "operator-ready"
+  },
+  {
+    "word": "operator-facing",
+    "anchorId": "operator-ready"
+  },
+  {
+    "word": "operations-facing",
+    "anchorId": "operator-ready"
+  },
+  {
+    "word": "peer-facing",
+    "anchorId": "peer-review"
+  },
+  {
+    "word": "colleague-friendly",
+    "anchorId": "peer-review"
+  },
+  {
+    "word": "peer-to-peer",
+    "anchorId": "peer-review"
+  },
+  {
+    "word": "peer-review-style",
+    "anchorId": "peer-review"
+  },
+  {
+    "word": "client-facing",
+    "anchorId": "customer-facing"
+  },
+  {
+    "word": "customer-friendly",
+    "anchorId": "customer-facing"
+  },
+  {
+    "word": "client-ready",
+    "anchorId": "customer-facing"
+  },
+  {
+    "word": "customer-ready",
+    "anchorId": "customer-facing"
+  },
+  {
+    "word": "classroom-ready",
+    "anchorId": "teacher-ready"
+  },
+  {
+    "word": "teacher-facing",
+    "anchorId": "teacher-ready"
+  },
+  {
+    "word": "educator-friendly",
+    "anchorId": "teacher-ready"
+  },
+  {
+    "word": "classroom-friendly",
+    "anchorId": "teacher-ready"
+  },
+  {
+    "word": "team-oriented",
+    "anchorId": "team-ready"
+  },
+  {
+    "word": "team-facing",
+    "anchorId": "team-ready"
+  },
+  {
+    "word": "team-friendly",
+    "anchorId": "team-ready"
+  },
+  {
+    "word": "team-based",
+    "anchorId": "team-ready"
+  },
+  {
+    "word": "global",
+    "anchorId": "international"
+  },
+  {
+    "word": "worldwide",
+    "anchorId": "international"
+  },
+  {
+    "word": "cross-cultural",
+    "anchorId": "international"
+  },
+  {
+    "word": "spoken",
+    "anchorId": "audio-friendly"
+  },
+  {
+    "word": "read-aloud",
+    "anchorId": "audio-friendly"
+  },
+  {
+    "word": "listener-friendly",
+    "anchorId": "audio-friendly"
+  },
+  {
+    "word": "busy-reader",
+    "anchorId": "time-pressed"
+  },
+  {
+    "word": "quick-read",
+    "anchorId": "time-pressed"
+  },
+  {
+    "word": "skimmable",
+    "anchorId": "time-pressed"
+  },
+  {
+    "word": "cot",
+    "anchorId": "chain-of-thought"
+  },
+  {
+    "word": "think-step-by-step",
+    "anchorId": "chain-of-thought"
+  },
+  {
+    "word": "show-your-working",
+    "anchorId": "chain-of-thought"
+  },
+  {
+    "word": "delimiters",
+    "anchorId": "delimited"
+  },
+  {
+    "word": "xml-tags",
+    "anchorId": "delimited"
+  },
+  {
+    "word": "markdown-structure",
+    "anchorId": "delimited"
+  },
+  {
+    "word": "prompt-chaining",
+    "anchorId": "chained"
+  },
+  {
+    "word": "prompt-chain",
+    "anchorId": "chained"
+  },
+  {
+    "word": "prompt-sequence",
+    "anchorId": "chained"
+  },
+  {
+    "word": "aggregate",
+    "anchorId": "aggregation"
+  },
+  {
+    "word": "parallel-merge",
+    "anchorId": "aggregation"
+  },
+  {
+    "word": "split-and-merge",
+    "anchorId": "aggregation"
+  },
+  {
+    "word": "decomposition",
+    "anchorId": "modular"
+  },
+  {
+    "word": "sub-tasks",
+    "anchorId": "modular"
+  },
+  {
+    "word": "plan-and-solve",
+    "anchorId": "stepwise"
+  },
+  {
+    "word": "in-context-learning",
+    "anchorId": "few-shot"
+  },
+  {
+    "word": "multishot",
+    "anchorId": "few-shot"
+  },
+  {
+    "word": "exemplars",
+    "anchorId": "few-shot"
+  },
+  {
+    "word": "persona",
+    "anchorId": "role-based"
+  },
+  {
+    "word": "role-prompting",
+    "anchorId": "role-based"
+  },
+  {
+    "word": "self-refine",
+    "anchorId": "self-critical"
+  },
+  {
+    "word": "self-critique",
+    "anchorId": "self-critical"
+  },
+  {
+    "word": "self-check",
+    "anchorId": "verified"
+  },
+  {
+    "word": "self-verification",
+    "anchorId": "verified"
+  },
+  {
+    "word": "chain-of-verification",
+    "anchorId": "verified"
+  },
+  {
+    "word": "self-consistency",
+    "anchorId": "self-consistent"
+  },
+  {
+    "word": "ensembling",
+    "anchorId": "self-consistent"
+  },
+  {
+    "word": "grounding",
+    "anchorId": "grounded"
+  },
+  {
+    "word": "say-i-dont-know",
+    "anchorId": "grounded"
+  },
+  {
+    "word": "inline-citations",
+    "anchorId": "cited"
+  },
+  {
+    "word": "self-calibration",
+    "anchorId": "calibrated"
+  },
+  {
+    "word": "context",
+    "anchorId": "contextual"
+  },
+  {
+    "word": "constraints",
+    "anchorId": "constraint-led"
+  },
+  {
+    "word": "guardrails",
+    "anchorId": "constraint-led"
+  },
+  {
+    "word": "success-criteria",
+    "anchorId": "measurable"
+  },
+  {
+    "word": "evals",
+    "anchorId": "measurable"
+  },
+  {
+    "word": "evaluation",
+    "anchorId": "measurable"
+  },
+  {
+    "word": "test-cases",
+    "anchorId": "requirements-led"
+  },
+  {
+    "word": "recap",
+    "anchorId": "requirements-led"
+  },
+  {
+    "word": "output-format",
+    "anchorId": "schema-first"
+  },
+  {
+    "word": "response-format",
+    "anchorId": "schema-first"
+  },
+  {
+    "word": "prompt-template",
+    "anchorId": "template"
+  },
+  {
+    "word": "clarifying-questions",
+    "anchorId": "assumption-free"
+  },
+  {
+    "word": "clarify-first",
+    "anchorId": "assumption-free"
+  },
+  {
+    "word": "edge-cases",
+    "anchorId": "exhaustive"
+  }
+]
