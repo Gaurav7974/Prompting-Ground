@@ -60,6 +60,7 @@ for (const a of anchors) {
   surface(word, id);
   assert(Object.hasOwn(minima, a.role) && typeof a.tech === "boolean");
   line(a.meaning, 1, 90);
+  assert.doesNotMatch(a.meaning, /\bthe (AI|assistant|chatbot|model)\b/i, id);
   if (a.why !== undefined) line(a.why, 1, 110);
   line(clause, 30, 150);
   assert.match(clause, /^[A-Z][^.!?]*\.( [A-Z][^.!?]*\.)?$/);

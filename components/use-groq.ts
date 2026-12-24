@@ -1,25 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import { failure, hasText, play } from "./play";
 import type { Anchor, Spin } from "@/lib/types";
 
 type Pair = { before: string; after: string; model: string };
-
-async function play(body: object, signal: AbortSignal) {
-  const response = await fetch("/api/play", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]),
-    body: JSON.stringify(body),
-  });
-  if (response.status === 429) throw new Error("Groq is busy. Try again in " + (Number(response.headers.get("retry-after")) || 10) + "s.");
-  if (response.status === 503) throw new Error("Live answers need a server key.");
-  if (response.status === 400) throw new Error("This task expired. Pick a new example.");
-  if (!response.ok) throw new Error("Groq is unavailable.");
-  return response.json();
-}
-
-function failure(error: unknown) {
-  return error instanceof Error && /^(Groq |Live answers |This task )/.test(error.message) ? error.message : "Connection interrupted.";
-}
 
 export function useGroq() {
   const request = useRef<AbortController | null>(null);
@@ -41,11 +24,13 @@ export function useGroq() {
     request.current = controller;
     setPreparing(true);
     try {
-      const { task, ticket } = await play({ action: "task", taskId: local.taskId }, controller.signal);
-      if (request.current === controller) return { ...local, task, ticket };
-    } catch (error) {
+      const { task, ticket } = await play({ action: "task", taskId: local.taskId },
+        AbortSignal.any([controller.signal, AbortSignal.timeout(6000)]));
+      if (!hasText(task, 100) || !hasText(ticket, 2048)) throw new Error();
+      if (request.current === controller) return controller.signal.aborted ? local : { ...local, task, ticket };
+    } catch {
       if (request.current !== controller) return;
-      setMessage(controller.signal.aborted ? "" : failure(error) + " Using a local example.");
+      setMessage(controller.signal.aborted ? "" : "Using a prompt from the collection.");
       return local;
     } finally {
       if (request.current === controller) setPreparing(false);
@@ -74,9 +59,10 @@ export function useMeaning(anchor: Anchor, live: boolean) {
     const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(5000)]);
     play({ action: "meaning", id }, signal)
       .then(({ text }) => {
-        if (typeof text !== "string" || !text.trim() || text.length > 340) throw new Error();
+        if (!hasText(text, 340)) throw new Error();
         if (controller.signal.aborted) return;
         cache.current.set(id, text);
+        if (cache.current.size > 128) cache.current.delete(cache.current.keys().next().value!);
         setNote({ id, text });
       })
       .catch(() => {
@@ -105,9 +91,11 @@ export function useAnswers(spin: Spin, active: boolean) {
       return;
     }
     const controller = new AbortController();
-    play({ action: "word", taskId: spin.taskId, ticket: spin.ticket, id }, controller.signal)
+    play({ action: "word", taskId: spin.taskId, ticket: spin.ticket, id },
+      AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]))
       .then((answer: Pair) => {
         if (controller.signal.aborted) return;
+        if (!hasText(answer?.before, 700) || !hasText(answer?.after, 700)) throw new Error();
         cache.current.set(key, answer);
         if (cache.current.size > 48) cache.current.delete(cache.current.keys().next().value!);
         setResult({ spin, pair: answer });

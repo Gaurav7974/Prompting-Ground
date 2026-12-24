@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { guides, validEdition, type Edition } from "@/lib/daily";
+import { anchors } from "@/lib/words";
+import { failure, play } from "./play";
 import { Explain, useCoach } from "./coach";
 import { Copy } from "./panel";
 
@@ -80,24 +82,12 @@ export function Daily({ live, editions }: { live: boolean; editions: ReturnType<
     setError("");
     async function load() {
       const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(21000)]);
-      const request = () => fetch("/api/play", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "daily" }),
-        signal,
-      });
-      let response = await request();
-      if (response.status === 502 && !signal.aborted) response = await request();
-      if (response.status === 503 && !controller.signal.aborted) {
-        setError("Daily words need a Groq key. The guessing game works offline.");
-        return;
-      }
-      if (!response.ok) throw new Error();
-      const item = await response.json();
+      const item = await play({ action: "daily" }, signal);
       if (!validEdition(item) || item.date !== date) throw new Error();
       if (!controller.signal.aborted) remember(item);
     }
-    load().catch(() => {
-      if (!controller.signal.aborted) setError("Today’s word is unavailable. The guessing game works offline.");
+    load().catch(error => {
+      if (!controller.signal.aborted) setError(failure(error));
     });
     return () => controller.abort();
   }, [date, !!entry, enabled, attempt]);
@@ -106,10 +96,31 @@ export function Daily({ live, editions }: { live: boolean; editions: ReturnType<
     <section className="chapter daily" id="today" tabIndex={-1} aria-labelledby="daily-title">
       <header><h2 id="daily-title"><span className="folio" aria-hidden="true">01</span>Word of the day</h2><a href="#guess">guess ↓</a></header>
       {entry ? <Article key={date} entry={entry} saved={saved.some(e => e.word === entry.word)} save={() => save(entry)} /> :
-        <div className="daily-load" role="status">
-          {enabled && !error ? "reading the guides…" : <>{error} <button onClick={() => retry(n => ({ date, id: n.id + 1 }))}>{error ? "try again" : "get today’s word · AI"}</button></>}
-        </div>}
+        !date || (enabled && !error) ? <div className="daily-load" role="status">reading the guides…</div> :
+        <LocalWord date={date} error={enabled ? error : ""} retry={() => retry(n => ({ date, id: n.id + 1 }))} />}
     </section>
+  );
+}
+
+function LocalWord({ date, error, retry }: { date: string; error: string; retry: () => void }) {
+  const word = anchors[Math.floor(Date.parse(date) / 86400000) % anchors.length];
+  return (
+    <div className="spread">
+      <div>
+        <small>from the collection</small>
+        <h3>{word.word}</h3>
+        <p>{word.meaning}</p>
+      </div>
+      <div>
+        <small>try saying</small>
+        <p>{word.clause}</p>
+        <div className="daily-tools">
+          <Copy label="copy instruction" context={word.word} text={word.clause} />
+          <button onClick={retry}>{error ? "retry live word" : "get live word"}</button>
+        </div>
+        <div role="status">{error}</div>
+      </div>
+    </div>
   );
 }
 

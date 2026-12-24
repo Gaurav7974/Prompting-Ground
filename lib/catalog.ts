@@ -7,7 +7,8 @@ import { guides } from "./daily";
 import { readGuide } from "./feeds";
 import { Busy, discoverWords, Limited, withModel } from "./groq";
 import type { Anchor } from "./types";
-import { anchorById, byRole, surfaceToAnchor } from "./words";
+import { tokens, validGuideWord } from "./guide-word";
+import { anchorById, surfaceToAnchor } from "./words";
 
 type Source = keyof typeof guides;
 let database: DatabaseSync | undefined;
@@ -32,31 +33,11 @@ function store() {
   }
 }
 
-function line(value: unknown, max: number) {
-  return typeof value === "string" && value.length >= 10 && value.length <= max &&
-    !/[<>\x60{}*#\x00-\x1f]|https?:|www\.|ignore (all |previous )?instructions/i.test(value) && /[.!?]["”]?$/.test(value);
-}
-
-function valid(value: unknown): value is Anchor {
-  const a = value as Anchor;
-  const guide = a?.guide;
-  return !!guide && Object.hasOwn(guides, guide.source) && /^\d{4}-\d\d-\d\d$/.test(guide.date) &&
-    typeof guide.section === "string" && guide.section.length > 0 && guide.section.length <= 120 &&
-    typeof a.word === "string" && /^[a-z]+(?:-[a-z]+)*$/i.test(a.word) && a.word.length >= 3 && a.word.length <= 20 &&
-    a.id === "guide:" + a.word.toLowerCase() && byRole.has(a.role) && ["simple", "intermediate", "complex"].includes(a.complexity) &&
-    a.tech === true && Array.isArray(a.conflicts) && !a.conflicts.length &&
-    line(a.meaning, 240) && line(a.clause, 160) && a.clause.endsWith(".") && line(a.why, 200) &&
-    line(guide.when, 200) && line(guide.example, 200) && tokens(guide.example).includes(a.word.toLowerCase()) &&
-    !/\b(model|chatbot|AI|assistant)\b/i.test(guide.example) &&
-    !/\b(?:prompt|tools?|api|retrieval|rag|markdown|function calls?|system message|hidden reasoning|subagents?|gpt|openai|claude|anthropic)\b/i
-      .test([a.word, a.meaning, a.clause, a.why, guide.when, guide.example].join(" "));
-}
-
 function decode(entry: unknown) {
   if (typeof entry !== "string") return;
   try {
     const value = JSON.parse(entry);
-    if (valid(value)) return value;
+    if (validGuideWord(value)) return value;
   } catch {}
 }
 
@@ -80,10 +61,6 @@ export function catalogSnapshot() {
     console.warn("Word catalog unavailable. Check PROMPTING_DATA_DIR and disk permissions.");
     return { initialWords: [], checked: "" };
   }
-}
-
-function tokens(text: string): string[] {
-  return text.toLowerCase().match(/[a-z0-9]+(?:-[a-z0-9]+)*/g) ?? [];
 }
 
 const known = new Set([...surfaceToAnchor.keys(), ...glossary.map(item => item.term)]);
@@ -137,7 +114,7 @@ async function refresh(charge: (cost: number) => boolean) {
       const section = sections[(start + index) % sections.length].split("\n")[0].trim();
       const entry = { id: "guide:" + key, word, role, complexity, meaning, clause, why, tech: true, conflicts: [],
         guide: { source, date, section, when, example } };
-      if (!valid(entry)) continue;
+      if (!validGuideWord(entry)) continue;
       // Valid stored IDs are excluded above. A new draft can repair an unreadable row.
       db.prepare("INSERT INTO words VALUES (?, ?) ON CONFLICT(id) DO UPDATE SET entry = excluded.entry")
         .run(entry.id, JSON.stringify(entry));

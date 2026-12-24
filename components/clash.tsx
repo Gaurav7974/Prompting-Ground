@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { memo, useState } from "react";
 import clashes from "@/data/clashes.json";
 import type { Catalog } from "@/lib/words";
 import { findClash } from "@/lib/clash";
@@ -38,7 +38,7 @@ function WordPicker({ catalog, label, value, other, onChange }: {
   );
 }
 
-export function Clash({ catalog, deal }: { catalog: Catalog; deal: Spin }) {
+export const Clash = memo(function Clash({ catalog, deal }: { catalog: Catalog; deal: Spin }) {
   const [ids, setIds] = useState(["exhaustive", "minimal"]);
   const [a, b] = ids;
   const clash = findClash(clashes, a, b);
@@ -81,4 +81,4 @@ export function Clash({ catalog, deal }: { catalog: Catalog; deal: Spin }) {
       </div>
     </section>
   );
-}
+});

@@ -33,11 +33,15 @@ Open [localhost:3000](http://localhost:3000) or the URL printed by Next.js. The 
 
 Press **Space** or **Enter** in the spinner area to spin. Select the landed word for its reusable instruction and alternatives. **Esc** closes a dialog. Sound starts off, and the wheel follows your reduced-motion preference.
 
+Links like `/#today`, `/#guess`, `/#recipes` and `/#lexicon` open a section directly. Scrolling back to the spinner clears the section from the URL.
+
 ![Guess the word reveals dialogue and highlights the clue in a short exchange](docs/guess.png)
 
 ## Enable live features
 
 Copy [`.env.example`](.env.example) to `.env.local`, set `GROQ_API_KEY` there and restart Next.js. Keep the key on the server. The settings menu lets you switch live features off for local spins.
+
+If live requests are limited, the browser waits for the server’s retry window before sending more. Spins keep their saved definitions. A word from the collection fills in for the daily feature. If a comparison is unavailable, you can copy the full instruction and retry later.
 
 - **Word of the day** rotates through official [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering), [Claude](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [Gemini](https://aistudio.google.com/docs/prompting-strategies), [Cursor](https://cursor.com/blog/agent-best-practices) and [GitHub Copilot](https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering) guides.
 - **Spinner discovery** checks OpenAI and Claude on the first live visit each UTC day. It can add up to three words. Some days produce none. Source links identify where a word appeared. The explanations and examples are generated and can be wrong.

@@ -1,6 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { validGuideWord } from "@/lib/guide-word";
+import { play } from "./play";
+import { useSection } from "./use-section";
 import { createSound, soundKey } from "@/lib/sound";
 import { useGroq, useAnswers, useMeaning } from "@/components/use-groq";
 import { Icon } from "@/components/icon";
@@ -33,6 +36,7 @@ const first: Spin = {
 };
 
 export function Playground({ initialWords, checked }: { initialWords: Anchor[]; checked: string }) {
+  useSection();
   const editions = useEditions();
   const [current, setCurrent] = useState(first);
   const [motion, setMotion] = useState<string[] | "reading">();
@@ -55,18 +59,18 @@ export function Playground({ initialWords, checked }: { initialWords: Anchor[]; 
   useEffect(() => {
     if (!date || !live || refreshed.current === date) return;
     const controller = new AbortController();
-    fetch("/api/play", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "discover" }),
-      signal: AbortSignal.any([controller.signal, AbortSignal.timeout(21000)]),
-    }).then(async response => {
-      if (!response.ok) return;
-      const { words } = await response.json();
+    const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(21000)]);
+    play({ action: "discover" }, signal).then(({ words }) => {
       if (!controller.signal.aborted && Array.isArray(words)) {
         refreshed.current = date;
         setDiscovered(old => {
           const known = new Set(old.map(a => a.id));
-          const fresh = words.filter(a => !known.has(a.id));
+          const fresh: Anchor[] = [];
+          for (const item of words) {
+            if (!item || known.has(item.id) || !validGuideWord(item)) continue;
+            known.add(item.id);
+            fresh.push(item);
+          }
           return fresh.length ? [...fresh, ...old] : old;
         });
       }
@@ -276,7 +280,12 @@ export function Playground({ initialWords, checked }: { initialWords: Anchor[]; 
               </div>
             )}
             {open && (spinning || !pair && !error ? <small>{spinning ? "Waiting for the prompt…" : "Writing both answers…"}</small>
-              : error ? <p>{error} <button onClick={retry}>Retry</button></p>
+              : error ? <div className="answer-fallback">
+                <p role="status">{error} <button onClick={retry}>Retry</button></p>
+                <small>Try the full instruction in your chat</small>
+                <p>{current.task} {anchor.clause}</p>
+                <Copy label="copy full instruction" context={anchor.word} text={current.task + " " + anchor.clause} />
+              </div>
               : pair && <>
                 <div className="answer-grid">
                   <article><h3>Original prompt</h3><p>{pair.before}</p></article>

@@ -5,9 +5,15 @@ export const key = "prompting-ground:lexicon:v2";
 type Move = { n: number; first: number; last: number; seen: string[]; applied: number; appliedAt: number; recalledAt: number };
 export type Book = Map<string, Move>;
 
+// Keep reads and writes within the same budget. Never save a book we can't load.
+const maxBytes = 1024 * 1024;
+function fits(raw: string) {
+  return raw.length <= maxBytes && new TextEncoder().encode(raw).length <= maxBytes;
+}
+
 export function parse(raw: string | null): Book {
   const book: Book = new Map();
-  if (!raw || raw.length > 204800 || new TextEncoder().encode(raw).length > 204800) return book;
+  if (!raw || !fits(raw)) return book;
   try {
     const value = JSON.parse(raw);
     if (value?.v !== 2 || !value.moves || typeof value.moves !== "object") return book;
@@ -66,7 +72,8 @@ export function save(book: Book) {
   const next = merge(book, read());
   const value = JSON.stringify({ v: 2, moves: Object.fromEntries([...next].sort(([a], [b]) => a.localeCompare(b))) });
   try {
-    if (localStorage.getItem(key) !== value) localStorage.setItem(key, value);
+    const stored = localStorage.getItem(key);
+    if (stored !== value && (!stored || fits(stored)) && fits(value)) localStorage.setItem(key, value);
   } catch {}
   return next;
 }

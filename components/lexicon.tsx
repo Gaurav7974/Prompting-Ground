@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { aliasesByAnchor, type Catalog } from "@/lib/words";
 import { key, merge, parse, read, record, recordRecalled, save, type Book } from "@/lib/lexicon";
 import type { Spin } from "@/lib/types";
@@ -56,13 +56,14 @@ export function useLexicon(deal: Spin, complete: boolean, catalog: Catalog) {
     setBook(memory.current);
   }
 
-  const visible = new Map([...book].filter(([id]) => catalog.byId.has(id)));
+  const visible = useMemo(() => new Map([...book].filter(([id]) => catalog.byId.has(id))), [book, catalog]);
   return { book: visible, fresh: stamp.fresh, isNew: stamp.id === deal.id, recall };
 }
 
 export function Lexicon({ catalog, book, task, recall, deal, saved }: { catalog: Catalog; deal: Spin; saved: Edition[]; book: Book; task: string; recall?: (id: string) => void }) {
   const anchors = catalog.words;
   const groups = [["all", anchors], ...catalog.groups] as const;
+  const [showClash, setShowClash] = useState(false);
   const [hiddenId, setHiddenId] = useState("");
   const [role, setRole] = useState("all");
   const [order, setOrder] = useState("recent");
@@ -73,15 +74,17 @@ export function Lexicon({ catalog, book, task, recall, deal, saved }: { catalog:
     select(id);
   }
   const search = query.trim().toLowerCase();
-  const words = anchors.filter(a => book.has(a.id) && (role === "all" || a.role === role) &&
-    (!search || [a.word, ...aliasesByAnchor.get(a.id) ?? []].some(name => name.toLowerCase().includes(search))));
-  words.sort((a, b) => {
-    const left = book.get(a.id)!;
-    const right = book.get(b.id)!;
-    if (order === "recent") return right.last - left.last;
-    if (order === "frequent") return right.n - left.n;
-    return a.word.localeCompare(b.word);
-  });
+  const words = useMemo(() => {
+    return anchors.filter(a => book.has(a.id) && (role === "all" || a.role === role) &&
+      (!search || [a.word, ...aliasesByAnchor.get(a.id) ?? []].some(name => name.toLowerCase().includes(search))))
+      .sort((a, b) => {
+        const left = book.get(a.id)!;
+        const right = book.get(b.id)!;
+        if (order === "recent") return right.last - left.last;
+        if (order === "frequent") return right.n - left.n;
+        return a.word.localeCompare(b.word);
+      });
+  }, [anchors, book, order, role, search]);
   const index = Math.max(0, words.findIndex(a => a.id === selected));
   const word = words[index];
   const hidden = word && hiddenId === word.id;
@@ -106,7 +109,7 @@ export function Lexicon({ catalog, book, task, recall, deal, saved }: { catalog:
               setSelected("");
             }}>
               {name}<small>{count}/{entries.length}</small>
-              <span aria-hidden="true">{entries.map(a => <i key={a.id} data-seen={book.has(a.id)} />)}</span>
+              <span aria-hidden="true"><i style={{ width: (count / entries.length * 100) + "%" }} /></span>
             </button>
           );
         })}
@@ -181,7 +184,10 @@ export function Lexicon({ catalog, book, task, recall, deal, saved }: { catalog:
           <a href="#reels">back to spin ↑</a>
         </div>
       )}
-      <details className="extra"><summary>Clash · compare two words</summary><Clash catalog={catalog} deal={deal} /></details>
+      <details className="extra" onToggle={event => { if (event.currentTarget.open) setShowClash(true); }}>
+        <summary>Clash · compare two words</summary>
+        {showClash && <Clash catalog={catalog} deal={deal} />}
+      </details>
       <details className="extra glossary-terms">
         <summary>Glossary</summary>
         <dl>

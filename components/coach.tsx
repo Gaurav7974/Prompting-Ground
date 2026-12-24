@@ -1,3 +1,4 @@
+import { failure, hasText, play } from "./play";
 import { useEffect, useRef, useState } from "react";
 
 type Note = { text: string; detail: string };
@@ -14,28 +15,19 @@ export function useCoach() {
     setStatus("");
   }
 
-  async function ask(body: Record<string, string>) {
+  async function ask(body: { action: string; [key: string]: string }) {
     reset();
     const controller = new AbortController();
     active.current = controller;
     setStatus("writing…");
     try {
-      const response = await fetch("/api/play", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body), signal: AbortSignal.any([controller.signal, AbortSignal.timeout(21000)]),
-      });
+      const note = await play(body, AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]));
       if (controller.signal.aborted) return;
-      if (!response.ok) {
-        setStatus(response.status === 429 ? "busy right now. try again shortly." :
-          response.status === 503 ? "AI is off on this server." : "no reply. try again.");
-        return;
-      }
-      const note = await response.json();
-      if (controller.signal.aborted) return;
+      if (!hasText(note?.text, 1100) || !hasText(note?.detail, 1100)) throw new Error();
       setResult(note);
       setStatus("");
-    } catch {
-      if (!controller.signal.aborted) setStatus("couldn’t connect. try again.");
+    } catch (error) {
+      if (!controller.signal.aborted) setStatus(failure(error));
     }
   }
   return { result, status, ask, reset, busy: status === "writing…" };

@@ -303,10 +303,8 @@ a:hover { text-decoration: underline; text-underline-offset: 4px; }
 }
 .roles button { flex-wrap: wrap; padding: 0.6rem 0; border-bottom: 2px solid transparent; }
 .roles button[aria-pressed="true"] { border-color: var(--ink); }
-.roles span { display: flex; width: 100%; gap: 2px; margin-block: 0.4rem; }
-.roles i { flex: 1; height: 1rem; background: var(--line); }
-.roles i[data-seen="true"] { background: var(--accent); }
-.roles button:first-child span { gap: 0; }
+.roles span { width: 100%; margin-block: 0.4rem; background: var(--line); }
+.roles i { display: block; height: 0.45rem; background: var(--accent); }
 .collection {
   display: grid;
   grid-template-columns: minmax(0, 37%) minmax(0, 1fr);
@@ -365,8 +363,7 @@ a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .word-list button[aria-pressed="true"]::before { content: none; }
   .word-list button[aria-pressed="true"] { border-top-color: var(--accent); }
   .roles { margin-block: 0.75rem; }
-  .roles span { margin: 0; gap: 1px; }
-  .roles i { height: 0.6rem; }
+  .roles span { margin: 0; }
   .roles button, .roles small, .word-list small { font-size: 0.66rem; }
 }
 @media (max-width: 480px) {
@@ -669,7 +666,6 @@ details[open] > summary::before { transform: rotate(45deg); }
 .lexicon header p { font: 0.86rem var(--font-mono), monospace; }
 .roles button { font: 600 1.03rem var(--font-display), sans-serif; }
 .roles button[aria-pressed=true] { color: var(--accent); border-color: currentColor; }
-.roles span { gap: min(3px, 0.5%); }
 .word-search input { background: transparent; font-size: 1.32rem; }
 .lexicon .entry h3 { font: italic 430 clamp(2.4rem, 5vw, 5rem)/1 var(--font-serif), serif; letter-spacing: -0.06em; overflow-wrap: anywhere; }
 .lexicon .entry { border-left-style: dashed; }

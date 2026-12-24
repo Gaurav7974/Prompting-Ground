@@ -91,7 +91,18 @@ assert.equal(recalled.get("precise")?.applied, 1);
 const stamped = parse(data({ precise: { ...payload, applied: 2, appliedAt: 9, recalledAt: 10 } }));
 assert.equal(stamped.get("precise")?.applied, 2);
 assert.equal(merge(stamped, book).get("precise")?.applied, 2);
-console.log("storage checks passed");
+// A full collection must survive a reload, even beyond the old 200 KiB cutoff.
+const large = {};
+for (let i = 0; i < 1500; i++) {
+  const word = "sample" + [676, 26, 1].map(n => String.fromCharCode(97 + Math.floor(i / n) % 26)).join("");
+  large["guide:" + word] = { ...payload, seen: [word], first: 1700000000000, last: 1700000000000 + i,
+    applied: 2, appliedAt: 1700000000000, recalledAt: 1700000000000 };
+}
+assert(data(large).length > 204800);
+const collection = parse(data(large));
+assert.equal(collection.size, 1500);
+assert.deepEqual(parse(data(Object.fromEntries(collection))), collection);
+console.log("storage checks passed including 1500 collected words");
 
 const { candidates, pile, swap } = load("./lib/variations");
 const { recipeText } = load("./lib/compose");

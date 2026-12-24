@@ -4,7 +4,7 @@
     "role": "method",
     "word": "swarm",
     "complexity": "complex",
-    "meaning": "Several imagined specialists compare notes in one reply.",
+    "meaning": "Several imagined experts weigh in on the same question and compare notes.",
     "clause": "Simulate a panel of three specialists in one answer. Merge their findings and report disagreements only if they arise.",
     "why": "The panel is one model playing several parts, with no separate agents.",
     "tech": true,
@@ -20,7 +20,7 @@
     "role": "method",
     "word": "adversarial",
     "complexity": "complex",
-    "meaning": "A strong objection puts the main idea under pressure.",
+    "meaning": "A strong objection tests an idea. Could your plan still work if the budget fell?",
     "clause": "Make the strongest fair case against your main conclusion and answer the objection.",
     "tech": true,
     "conflicts": [
@@ -32,7 +32,7 @@
     "role": "method",
     "word": "modular",
     "complexity": "intermediate",
-    "meaning": "Separate parts get their own jobs.",
+    "meaning": "Each part has one job. You can change the menu without redoing the guest list.",
     "clause": "Split the work into parts with clear responsibilities and show how the parts fit together.",
     "tech": true,
     "conflicts": [
@@ -44,7 +44,7 @@
     "role": "method",
     "word": "stepwise",
     "complexity": "simple",
-    "meaning": "Each step leaves something the next step can use.",
+    "meaning": "Each step shows what to do and what you should have when you finish it.",
     "clause": "Work through the task in order and name the result of each step.",
     "tech": true,
     "conflicts": [
@@ -56,7 +56,7 @@
     "role": "method",
     "word": "least-to-most",
     "complexity": "complex",
-    "meaning": "An easy case becomes a starting point for a harder one.",
+    "meaning": "Start with an easy case. The cost of one meal helps you price a whole week.",
     "clause": "Solve the simplest useful case first, then reuse its result to tackle a harder case.",
     "tech": true,
     "conflicts": [
@@ -70,7 +70,7 @@
     "role": "method",
     "word": "recursive",
     "complexity": "complex",
-    "meaning": "Each large question breaks into smaller questions again.",
+    "meaning": "A big question breaks into smaller ones until each piece is easy to answer.",
     "clause": "Divide the main question into two parts, split one part again and fold the smaller answers back into the whole.",
     "tech": true,
     "conflicts": [
@@ -83,7 +83,7 @@
     "role": "method",
     "word": "self-critical",
     "complexity": "intermediate",
-    "meaning": "A draft gets a visible edit after a review.",
+    "meaning": "A draft gets a second look. You see the weak spot and the fix.",
     "clause": "Give a draft, identify its weakest point and revise the draft to address it.",
     "tech": true,
     "conflicts": [
@@ -98,7 +98,7 @@
     "role": "method",
     "word": "self-consistent",
     "complexity": "complex",
-    "meaning": "Different routes to an answer get compared for agreement.",
+    "meaning": "Two ways of solving the same problem should lead to the same result.",
     "clause": "Try two different ways to answer in one reply. Report where the results agree and explain any difference.",
     "tech": true,
     "conflicts": [
@@ -110,7 +110,7 @@
     "role": "method",
     "word": "step-back",
     "complexity": "complex",
-    "meaning": "A broader rule frames the specific task.",
+    "meaning": "Look at the bigger rule first, then see how it applies to your situation.",
     "clause": "State a general principle behind the task and apply it to the particular case.",
     "tech": true,
     "conflicts": [
@@ -123,7 +123,7 @@
     "role": "method",
     "word": "role-based",
     "complexity": "intermediate",
-    "meaning": "One named professional viewpoint guides the work.",
+    "meaning": "One person's point of view shapes the answer, like a chef planning a picnic.",
     "clause": "Choose a relevant professional role, name it and answer from that perspective without claiming real credentials.",
     "tech": true,
     "conflicts": [
@@ -135,7 +135,7 @@
     "role": "method",
     "word": "few-shot",
     "complexity": "complex",
-    "meaning": "Examples set a pattern for the answer.",
+    "meaning": "A few examples show the pattern you want the next answer to follow.",
     "clause": "Follow the pattern of the examples I supply. If none are given, ask for an example before you answer.",
     "why": "Two input and output pairs you supply show the format to follow for a new input.",
     "tech": true,
@@ -150,7 +150,7 @@
     "role": "method",
     "word": "verified",
     "complexity": "intermediate",
-    "meaning": "A question tests the most important claim.",
+    "meaning": "A follow-up question checks the main claim and can reveal a mistake.",
     "clause": "Turn the main claim into a check question, answer it separately and correct or qualify the claim if needed.",
     "tech": true,
     "conflicts": [
@@ -162,7 +162,7 @@
     "role": "method",
     "word": "backward",
     "complexity": "intermediate",
-    "meaning": "The desired result determines the earlier steps.",
+    "meaning": "Start at the finish. If your train leaves at nine, when must you leave home?",
     "clause": "Start with the desired result and work backward to identify what must happen just before it.",
     "tech": true,
     "conflicts": [
@@ -176,7 +176,7 @@
     "role": "method",
     "word": "causal",
     "complexity": "intermediate",
-    "meaning": "A chain links a cause to a visible effect.",
+    "meaning": "One thing leads to another. Rain slows traffic, so the bus arrives late.",
     "clause": "Trace a plausible cause through an intermediate change to an observable effect and label uncertain links.",
     "tech": true,
     "conflicts": []
@@ -186,7 +186,7 @@
     "role": "method",
     "word": "comparative",
     "complexity": "simple",
-    "meaning": "Two alternatives face the same tests.",
+    "meaning": "Two choices are judged on the same things, like price and comfort.",
     "clause": "Compare two viable approaches against the same two criteria and say when to choose each.",
     "tech": false,
     "conflicts": [
@@ -200,7 +200,7 @@
     "role": "method",
     "word": "constraint-led",
     "complexity": "intermediate",
-    "meaning": "The tightest limit sets the direction.",
+    "meaning": "Your biggest limit shapes the plan. With ten minutes to cook, what can you make?",
     "clause": "Identify the tightest constraint, labeling any assumption, and shape the solution around that limit.",
     "tech": true,
     "conflicts": [
@@ -212,7 +212,7 @@
     "role": "method",
     "word": "risk-first",
     "complexity": "simple",
-    "meaning": "The most serious risk gets attention first.",
+    "meaning": "The problem that could cause the most harm gets attention first.",
     "clause": "Rank two possible failures by impact and address the more damaging one first.",
     "tech": true,
     "conflicts": [
@@ -224,7 +224,7 @@
     "role": "method",
     "word": "iterative",
     "complexity": "intermediate",
-    "meaning": "A second pass improves one property of the first.",
+    "meaning": "A first draft improves a little at a time, like trimming a long email.",
     "clause": "Build a basic version, then show one refinement that reduces the effort needed to use it.",
     "tech": true,
     "conflicts": [
@@ -237,7 +237,7 @@
     "role": "method",
     "word": "counterfactual",
     "complexity": "complex",
-    "meaning": "Changing one condition reveals what depends on it.",
+    "meaning": "Change one fact and see what else changes. What if the bus arrived on time?",
     "clause": "Change one key assumption in a hypothetical case and describe which conclusions would change.",
     "tech": true,
     "conflicts": []
@@ -247,7 +247,7 @@
     "role": "method",
     "word": "bottom-up",
     "complexity": "intermediate",
-    "meaning": "Small pieces build a bigger picture.",
+    "meaning": "Small details add up to a bigger picture, like receipts revealing spending habits.",
     "clause": "Start with two concrete details and combine them into a larger explanation.",
     "tech": true,
     "conflicts": [
@@ -260,7 +260,7 @@
     "role": "method",
     "word": "analogical",
     "complexity": "intermediate",
-    "meaning": "A familiar comparison makes the unfamiliar easier to picture.",
+    "meaning": "A familiar thing explains a new one. Think of a password as a key.",
     "clause": "Compare the central idea to a familiar everyday system and point out where the comparison breaks down.",
     "tech": false,
     "conflicts": [
@@ -273,7 +273,7 @@
     "role": "method",
     "word": "diagnostic",
     "complexity": "intermediate",
-    "meaning": "A possible problem gets narrowed to a likely cause.",
+    "meaning": "One simple check helps tell two possible causes apart.",
     "clause": "Describe a plausible symptom and distinguish two possible causes with one telling observation.",
     "tech": true,
     "conflicts": [
@@ -285,7 +285,7 @@
     "role": "method",
     "word": "priority-first",
     "complexity": "simple",
-    "meaning": "The greatest benefit gets the first share of effort.",
+    "meaning": "The most helpful task comes first, with a reason to start there.",
     "clause": "Order the work by expected benefit and explain why the first item deserves attention.",
     "tech": false,
     "conflicts": [
@@ -297,7 +297,7 @@
     "role": "method",
     "word": "experimental",
     "complexity": "intermediate",
-    "meaning": "A small trial tests an idea before a larger commitment.",
+    "meaning": "A small test shows what works. Grow one plant in sun and another in shade.",
     "clause": "Propose a small trial with a control case and a result to watch for, without claiming to have run it.",
     "tech": true,
     "conflicts": [
@@ -310,7 +310,7 @@
     "role": "method",
     "word": "scenario-based",
     "complexity": "intermediate",
-    "meaning": "Different situations call for different responses.",
+    "meaning": "Different situations get different plans, like a picnic on a dry day or a wet one.",
     "clause": "Describe how to handle a typical situation and an unusual one, labeling both as hypothetical.",
     "tech": true,
     "conflicts": [
@@ -323,7 +323,7 @@
     "role": "method",
     "word": "dependency-led",
     "complexity": "complex",
-    "meaning": "Requirements determine what can happen independently.",
+    "meaning": "Some jobs have to wait for others. Paint needs to dry before the next coat.",
     "clause": "Identify what depends on what and mark which parts could proceed independently.",
     "tech": true,
     "conflicts": [
@@ -335,7 +335,7 @@
     "role": "method",
     "word": "trade-off",
     "complexity": "intermediate",
-    "meaning": "A gain is weighed against what it costs.",
+    "meaning": "You gain one thing but give up another. A cheaper flight might mean a longer wait.",
     "clause": "Identify two competing goals and choose a compromise that states what gets sacrificed.",
     "tech": false,
     "conflicts": [
@@ -347,7 +347,7 @@
     "role": "method",
     "word": "pre-mortem",
     "complexity": "complex",
-    "meaning": "An imagined failure reveals an early warning.",
+    "meaning": "Imagine the plan failed. What went wrong, and what early sign did you miss?",
     "clause": "Imagine the result has failed. Name a likely reason and an early warning sign that could have exposed it.",
     "tech": true,
     "conflicts": [
@@ -359,7 +359,7 @@
     "role": "method",
     "word": "reversible",
     "complexity": "intermediate",
-    "meaning": "An exit route accompanies a proposed change.",
+    "meaning": "You get a way to undo a choice, like saving a copy before editing a photo.",
     "clause": "Favor a choice that can be undone and describe how to return to the starting point.",
     "tech": true,
     "conflicts": [
@@ -371,7 +371,7 @@
     "role": "method",
     "word": "user-first",
     "complexity": "simple",
-    "meaning": "A person's goal directs the work.",
+    "meaning": "The plan starts with who will use it and what they need to do.",
     "clause": "Identify a likely user and their goal as assumptions, then check the result against that goal.",
     "tech": true,
     "conflicts": [
@@ -383,7 +383,7 @@
     "role": "method",
     "word": "systems-level",
     "complexity": "complex",
-    "meaning": "Parts of a system influence each other over time.",
+    "meaning": "A change can circle back. More buses may attract riders who need even more buses.",
     "clause": "Show how a change in one part affects another and how the effect could feed back into the first part.",
     "tech": true,
     "conflicts": []
@@ -393,7 +393,7 @@
     "role": "method",
     "word": "decision-led",
     "complexity": "intermediate",
-    "meaning": "A decision gives the answer a practical focus.",
+    "meaning": "One choice guides the discussion, including what might change your mind.",
     "clause": "Frame the work around one decision and give the condition that would make you switch choices.",
     "tech": false,
     "conflicts": [
@@ -405,7 +405,7 @@
     "role": "grounding",
     "word": "grounded",
     "complexity": "intermediate",
-    "meaning": "Only the information in the request counts as evidence.",
+    "meaning": "Only the facts you provide count. Missing details stay unknown.",
     "clause": "Use only facts I provide. Mark missing facts as unknown and say what information would fill each gap.",
     "tech": true,
     "conflicts": [
@@ -436,7 +436,7 @@
     "role": "grounding",
     "word": "cited",
     "complexity": "simple",
-    "meaning": "Claims are paired with sources where possible.",
+    "meaning": "Sources appear next to the facts they support, so you can check them.",
     "clause": "Name a source for each factual claim you can support. Flag unsourced claims and do not invent sources or links.",
     "tech": false,
     "conflicts": [
@@ -448,7 +448,7 @@
     "role": "grounding",
     "word": "assumption-led",
     "complexity": "intermediate",
-    "meaning": "Guesses about the starting conditions are visible.",
+    "meaning": "You see what's taken for granted, like assuming every guest eats meat.",
     "clause": "List the assumptions you need and explain how each affects the result.",
     "tech": true,
     "conflicts": [
@@ -460,7 +460,7 @@
     "role": "grounding",
     "word": "calibrated",
     "complexity": "complex",
-    "meaning": "Certainty is stated alongside a reason.",
+    "meaning": "You see how much trust to put in a claim and why.",
     "clause": "Give a high, medium or low confidence rating for the main conclusion and explain the rating.",
     "tech": true,
     "conflicts": []
@@ -470,7 +470,7 @@
     "role": "grounding",
     "word": "traceable",
     "complexity": "intermediate",
-    "meaning": "Each conclusion points back to a detail in the request.",
+    "meaning": "Each conclusion points back to the clue in your question that led to it.",
     "clause": "Connect each conclusion to a specific detail in my request and mark any conclusion without a direct link as inferred.",
     "tech": true,
     "conflicts": [
@@ -482,7 +482,7 @@
     "role": "grounding",
     "word": "bounded",
     "complexity": "intermediate",
-    "meaning": "The answer draws a clear boundary around the work.",
+    "meaning": "Clear limits tell you what the answer covers and what it leaves out.",
     "clause": "Define what the work covers and name one related issue that falls outside its scope.",
     "tech": true,
     "conflicts": []
@@ -492,7 +492,7 @@
     "role": "grounding",
     "word": "time-aware",
     "complexity": "simple",
-    "meaning": "Time limits on the answer are explicit.",
+    "meaning": "Dates show when advice applies and which parts could change later.",
     "clause": "State the time period assumed and flag any point that may change over time.",
     "tech": true,
     "conflicts": []
@@ -502,7 +502,7 @@
     "role": "grounding",
     "word": "unit-aware",
     "complexity": "intermediate",
-    "meaning": "The same quantities use comparable units.",
+    "meaning": "Numbers use matching units, so you can compare two distances at a glance.",
     "clause": "Use one consistent system of units and explain any conversions. If no quantities apply, name a useful unit for a future comparison.",
     "tech": true,
     "conflicts": [
@@ -514,7 +514,7 @@
     "role": "grounding",
     "word": "contextual",
     "complexity": "intermediate",
-    "meaning": "The answer adapts to the circumstances given.",
+    "meaning": "Details about your situation shape the advice, like planning a trip with a dog.",
     "clause": "Use one detail from my request to tailor the result and identify a missing detail that could change it.",
     "tech": false,
     "conflicts": []
@@ -524,7 +524,7 @@
     "role": "grounding",
     "word": "baseline-based",
     "complexity": "complex",
-    "meaning": "A stated starting point makes a change easier to judge.",
+    "meaning": "A starting point makes change clear. A trip took 40 minutes before and 30 now.",
     "clause": "Describe a baseline for comparison, labeling it hypothetical if needed, and explain what would differ from it.",
     "tech": true,
     "conflicts": []
@@ -534,7 +534,7 @@
     "role": "grounding",
     "word": "evidence-led",
     "complexity": "intermediate",
-    "meaning": "The strongest available support gets the most weight.",
+    "meaning": "The strongest proof comes first. You can see which claims still need support.",
     "clause": "Rank the support for your conclusion by strength and identify what remains unsupported without inventing evidence.",
     "tech": true,
     "conflicts": []
@@ -544,7 +544,7 @@
     "role": "grounding",
     "word": "definition-first",
     "complexity": "intermediate",
-    "meaning": "Key terms get a clear meaning before use.",
+    "meaning": "Unfamiliar words get a plain explanation before they appear in the answer.",
     "clause": "Define the key terms in everyday words before using them in your answer.",
     "tech": false,
     "conflicts": [
@@ -558,7 +558,7 @@
     "role": "grounding",
     "word": "uncertainty-led",
     "complexity": "intermediate",
-    "meaning": "The biggest unknown is singled out.",
+    "meaning": "The biggest unanswered question comes first, along with a way to settle it.",
     "clause": "Identify the largest uncertainty and explain what information would reduce it most.",
     "tech": true,
     "conflicts": []
@@ -568,7 +568,7 @@
     "role": "grounding",
     "word": "observable",
     "complexity": "intermediate",
-    "meaning": "Visible signs are kept separate from interpretations.",
+    "meaning": "Seeing a yawn is a fact. Thinking someone is bored is a guess.",
     "clause": "Separate what a person could directly observe from what they might infer from those observations.",
     "tech": true,
     "conflicts": [
@@ -580,7 +580,7 @@
     "role": "grounding",
     "word": "local",
     "complexity": "simple",
-    "meaning": "Advice that changes by location gets a clear label.",
+    "meaning": "Advice that depends on where you live comes with a note about location.",
     "clause": "Point out which parts depend on location and keep those parts conditional if no location is given.",
     "tech": false,
     "conflicts": [
@@ -592,7 +592,7 @@
     "role": "grounding",
     "word": "resource-aware",
     "complexity": "intermediate",
-    "meaning": "Available time and materials shape the recommendation.",
+    "meaning": "A list of what you need includes a backup if something is missing.",
     "clause": "Name the resources the work needs and give a substitute for one resource that may be unavailable.",
     "tech": true,
     "conflicts": []
@@ -602,7 +602,7 @@
     "role": "grounding",
     "word": "data-driven",
     "complexity": "intermediate",
-    "meaning": "A measurable quantity anchors the answer.",
+    "meaning": "Numbers back up the point, like sales figures showing which day was busiest.",
     "clause": "Name a useful measurement, its unit and how it would inform the result. Mark unavailable values as unknown.",
     "tech": true,
     "conflicts": [
@@ -614,7 +614,7 @@
     "role": "grounding",
     "word": "assumption-free",
     "complexity": "intermediate",
-    "meaning": "Ambiguous wording stays open instead of becoming a hidden guess.",
+    "meaning": "Unclear details stay open instead of turning into guesses.",
     "clause": "Keep ambiguous parts of my request unresolved and give a conditional answer for each plausible reading.",
     "tech": false,
     "conflicts": [
@@ -626,7 +626,7 @@
     "role": "grounding",
     "word": "historical",
     "complexity": "simple",
-    "meaning": "The origin of an idea helps explain its present form.",
+    "meaning": "The story of how something began helps explain why it works that way today.",
     "clause": "Explain a relevant origin or earlier practice if known. Mark uncertain history as unknown rather than inventing a story.",
     "tech": false,
     "conflicts": []
@@ -636,7 +636,7 @@
     "role": "grounding",
     "word": "requirements-led",
     "complexity": "intermediate",
-    "meaning": "The request becomes a list of conditions to meet.",
+    "meaning": "Your request becomes a list of things the finished result must do.",
     "clause": "Extract the explicit requirements from my request and check the result against each one.",
     "tech": true,
     "conflicts": [
@@ -648,7 +648,7 @@
     "role": "quality",
     "word": "precise",
     "complexity": "intermediate",
-    "meaning": "Every quantity has clear units and estimates are visible.",
+    "meaning": "Numbers come with units, and you can tell which ones are estimates.",
     "clause": "Use exact figures with units where known, mark every estimate as an estimate and flag unknown values.",
     "tech": true,
     "conflicts": [
@@ -660,7 +660,7 @@
     "role": "quality",
     "word": "minimal",
     "complexity": "simple",
-    "meaning": "Only the smallest working answer remains.",
+    "meaning": "You get just enough to do the job.",
     "clause": "Keep only what is needed for a usable result and omit optional additions.",
     "tech": true,
     "conflicts": [
@@ -683,7 +683,7 @@
     "role": "quality",
     "word": "exhaustive",
     "complexity": "intermediate",
-    "meaning": "Every relevant case within scope gets a place.",
+    "meaning": "Every case within the limits you set gets covered.",
     "clause": "Cover the main case, exceptions and boundary cases, then identify any remaining gaps in coverage.",
     "tech": true,
     "conflicts": [
@@ -697,7 +697,7 @@
     "role": "quality",
     "word": "falsifiable",
     "complexity": "complex",
-    "meaning": "A clear observation could prove the main claim wrong.",
+    "meaning": "A single black swan would prove the claim \"all swans are white\" wrong.",
     "clause": "State a prediction and name a specific observation that would show it is wrong.",
     "tech": true,
     "conflicts": [
@@ -709,7 +709,7 @@
     "role": "quality",
     "word": "atomic",
     "complexity": "intermediate",
-    "meaning": "Each item contains one independently usable idea.",
+    "meaning": "Each point makes sense on its own, so you can use it separately.",
     "clause": "Break combined instructions or claims into separate items with exactly one action or claim per item.",
     "tech": true,
     "conflicts": []
@@ -719,7 +719,7 @@
     "role": "quality",
     "word": "auditable",
     "complexity": "intermediate",
-    "meaning": "A reader can check a decision against a stated rule.",
+    "meaning": "You can check a decision by following it back to the rule behind it.",
     "clause": "Give the rule behind each major decision and record how the chosen result meets or misses it.",
     "tech": true,
     "conflicts": [
@@ -732,7 +732,7 @@
     "role": "quality",
     "word": "defensive",
     "complexity": "intermediate",
-    "meaning": "A bad input has a safe response.",
+    "meaning": "Mistakes get a safe response, like asking again if someone enters February 31.",
     "clause": "Describe a safe response to missing or invalid input and explain how normal work can resume.",
     "tech": true,
     "conflicts": [
@@ -744,7 +744,7 @@
     "role": "quality",
     "word": "orthogonal",
     "complexity": "complex",
-    "meaning": "Categories cover different ground.",
+    "meaning": "Each group covers a different idea. A trip expense goes in only one category.",
     "clause": "Give each point a distinct purpose and assign any shared detail to just one point.",
     "tech": true,
     "conflicts": []
@@ -754,7 +754,7 @@
     "role": "quality",
     "word": "canonical",
     "complexity": "complex",
-    "meaning": "Each concept has one consistent name.",
+    "meaning": "One thing keeps one name. A customer stays a customer throughout the report.",
     "clause": "Choose one name for each concept and replace competing labels with that name throughout your answer.",
     "tech": true,
     "conflicts": []
@@ -764,7 +764,7 @@
     "role": "quality",
     "word": "actionable",
     "complexity": "simple",
-    "meaning": "The next action is concrete enough to start.",
+    "meaning": "A clear next step tells you exactly where to start.",
     "clause": "End with a specific action, who could take it and a visible sign that it is done.",
     "tech": false,
     "conflicts": []
@@ -774,7 +774,7 @@
     "role": "quality",
     "word": "accessible",
     "complexity": "intermediate",
-    "meaning": "The result accounts for a person facing a specific barrier.",
+    "meaning": "The answer fits a specific need, like large print for someone with low vision.",
     "clause": "Identify a possible access barrier and include an alternative that does not depend on sight or hearing.",
     "tech": true,
     "conflicts": []
@@ -784,7 +784,7 @@
     "role": "quality",
     "word": "portable",
     "complexity": "intermediate",
-    "meaning": "A change of setting leaves the core intact.",
+    "meaning": "You can see what to reuse and what to change when you move to a new setting.",
     "clause": "Separate the reusable core from details that must change in a different setting.",
     "tech": true,
     "conflicts": []
@@ -794,7 +794,7 @@
     "role": "quality",
     "word": "maintainable",
     "complexity": "intermediate",
-    "meaning": "A future edit has a clear place to start.",
+    "meaning": "One part can be updated later without having to redo the rest.",
     "clause": "Identify the part most likely to need updating and explain how to change it without disturbing the rest.",
     "tech": true,
     "conflicts": []
@@ -804,7 +804,7 @@
     "role": "quality",
     "word": "scalable",
     "complexity": "intermediate",
-    "meaning": "Growth reveals a specific limit and response.",
+    "meaning": "What happens if ten times as many people show up? You see where trouble starts.",
     "clause": "Describe what would become difficult at ten times the scale and suggest one adjustment for that limit.",
     "tech": true,
     "conflicts": [
@@ -816,7 +816,7 @@
     "role": "quality",
     "word": "consistent",
     "complexity": "simple",
-    "meaning": "The final statements agree with each other.",
+    "meaning": "The different parts agree. A budget total matches the costs listed below it.",
     "clause": "Check for contradictions between parts of your answer and explicitly resolve any you find.",
     "tech": true,
     "conflicts": []
@@ -826,7 +826,7 @@
     "role": "quality",
     "word": "safe",
     "complexity": "simple",
-    "meaning": "A foreseeable harm has a prevention step.",
+    "meaning": "Possible dangers come with a precaution and a clear point to stop.",
     "clause": "Flag a plausible harm, give a precaution and state when to stop rather than proceed.",
     "tech": false,
     "conflicts": []
@@ -836,7 +836,7 @@
     "role": "quality",
     "word": "efficient",
     "complexity": "simple",
-    "meaning": "A needless step is removed.",
+    "meaning": "You find a step you can skip and still get the same result.",
     "clause": "Identify a redundant step or expense and show how to remove it while preserving the result.",
     "tech": true,
     "conflicts": []
@@ -846,7 +846,7 @@
     "role": "quality",
     "word": "realistic",
     "complexity": "simple",
-    "meaning": "A proposed result respects a real limit.",
+    "meaning": "The plan fits the time, money or help you actually have.",
     "clause": "Test the result against a practical limit and scale back any part that would be hard to carry out.",
     "tech": false,
     "conflicts": [
@@ -858,7 +858,7 @@
     "role": "quality",
     "word": "transparent",
     "complexity": "intermediate",
-    "meaning": "Value judgments are labeled as judgments.",
+    "meaning": "Facts and opinions stay separate, and the reasons for each choice are clear.",
     "clause": "Separate factual statements from preferences and name the value behind each recommendation.",
     "tech": false,
     "conflicts": [
@@ -871,7 +871,7 @@
     "role": "quality",
     "word": "concise",
     "complexity": "simple",
-    "meaning": "The answer fits into a small word budget.",
+    "meaning": "Only the main points stay, in fewer than 80 words.",
     "clause": "Keep your entire answer under eighty words, including any headings.",
     "tech": false,
     "conflicts": [
@@ -887,7 +887,7 @@
     "role": "quality",
     "word": "concrete",
     "complexity": "simple",
-    "meaning": "An abstract point gets a recognizable example.",
+    "meaning": "An everyday example makes a big idea easier to picture.",
     "clause": "Pair the central idea with a specific everyday example labeled as an illustration.",
     "tech": false,
     "conflicts": [
@@ -901,7 +901,7 @@
     "role": "quality",
     "word": "neutral",
     "complexity": "simple",
-    "meaning": "Different positions receive equal consideration.",
+    "meaning": "Both sides get the same care, even when they disagree.",
     "clause": "Describe two viewpoints in equally neutral language and avoid loaded descriptions of either side.",
     "tech": false,
     "conflicts": [
@@ -913,7 +913,7 @@
     "role": "quality",
     "word": "ranked",
     "complexity": "simple",
-    "meaning": "The best option is easy to find.",
+    "meaning": "Three options appear in order, with a reason the first one wins.",
     "clause": "Give three possible results in order of merit and justify the winner with a clear criterion.",
     "tech": false,
     "conflicts": [
@@ -927,7 +927,7 @@
     "role": "quality",
     "word": "measurable",
     "complexity": "intermediate",
-    "meaning": "Success can be checked against a stated target.",
+    "meaning": "A clear target makes success easy to check, like walking a mile in 20 minutes.",
     "clause": "Propose a measurable success threshold and explain how to tell whether the result reaches it.",
     "tech": true,
     "conflicts": [
@@ -941,7 +941,7 @@
     "role": "quality",
     "word": "privacy-first",
     "complexity": "intermediate",
-    "meaning": "The answer avoids exposing identifying details.",
+    "meaning": "Personal details give way to labels like \"guest\" or \"customer\".",
     "clause": "Replace identifying details with generic labels and flag any personal data the work can do without.",
     "tech": true,
     "conflicts": []
@@ -951,7 +951,7 @@
     "role": "quality",
     "word": "low-cost",
     "complexity": "intermediate",
-    "meaning": "An affordable option comes with its limits.",
+    "meaning": "A cheaper option comes with a reminder of what you give up.",
     "clause": "Offer a low-cost way to use the result and name one limitation of that choice.",
     "tech": false,
     "conflicts": []
@@ -961,7 +961,7 @@
     "role": "quality",
     "word": "durable",
     "complexity": "intermediate",
-    "meaning": "The answer distinguishes lasting advice from temporary choices.",
+    "meaning": "You see what should stay useful and what to check again later.",
     "clause": "Mark which parts should remain useful over time and suggest a trigger for revisiting the rest.",
     "tech": false,
     "conflicts": [
@@ -973,7 +973,7 @@
     "role": "quality",
     "word": "edge-aware",
     "complexity": "complex",
-    "meaning": "A limit gets checked on both sides.",
+    "meaning": "Try both sides of a limit. Does free shipping start at $50 or just above it?",
     "clause": "Choose a meaningful boundary and describe what happens just inside and just outside it.",
     "tech": true,
     "conflicts": [
@@ -985,7 +985,7 @@
     "role": "quality",
     "word": "repeatable",
     "complexity": "intermediate",
-    "meaning": "Someone else can recreate the result.",
+    "meaning": "Someone else can follow the same steps and check if they get the same result.",
     "clause": "List the starting conditions and settings another person would need to reproduce the result.",
     "tech": true,
     "conflicts": []
@@ -995,7 +995,7 @@
     "role": "quality",
     "word": "unambiguous",
     "complexity": "intermediate",
-    "meaning": "Vague qualifiers become explicit conditions.",
+    "meaning": "Clear limits replace fuzzy words. \"By Friday\" is easier to follow than \"soon\".",
     "clause": "Replace vague qualifiers with clear conditions and state what counts as meeting each condition.",
     "tech": true,
     "conflicts": []
@@ -1005,7 +1005,7 @@
     "role": "shape",
     "word": "tabular",
     "complexity": "simple",
-    "meaning": "A table lines up related details.",
+    "meaning": "Rows and columns line up the details for easy comparison.",
     "clause": "Put the answer in a table with one row per main point and headings for the point and its significance.",
     "tech": true,
     "conflicts": [
@@ -1017,7 +1017,7 @@
     "role": "shape",
     "word": "checklist",
     "complexity": "simple",
-    "meaning": "Each line is an action a reader can tick off.",
+    "meaning": "Each line is one task you can tick off when you're done.",
     "clause": "Write a checklist with one verb-led action per line and an observable completion condition.",
     "tech": false,
     "conflicts": []
@@ -1027,7 +1027,7 @@
     "role": "shape",
     "word": "schema-first",
     "complexity": "complex",
-    "meaning": "Repeated entries share the same named fields.",
+    "meaning": "Pick the labels first, like name and price. Every item uses the same labels.",
     "clause": "Define a short set of named fields first and use those fields in the same order for each entry.",
     "tech": true,
     "conflicts": [
@@ -1043,7 +1043,7 @@
     "role": "shape",
     "word": "chronological",
     "complexity": "simple",
-    "meaning": "Events have a place in time.",
+    "meaning": "Events appear in the order they happened, from first to last.",
     "clause": "Arrange the result on a timeline with relative time labels and no invented dates.",
     "tech": false,
     "conflicts": [
@@ -1056,7 +1056,7 @@
     "role": "shape",
     "word": "branching",
     "complexity": "intermediate",
-    "meaning": "Questions divide the answer into paths.",
+    "meaning": "Each yes or no answer leads to a different next step.",
     "clause": "Present a decision tree with yes or no branches that lead to distinct outcomes.",
     "tech": true,
     "conflicts": [
@@ -1068,7 +1068,7 @@
     "role": "shape",
     "word": "dialogue",
     "complexity": "simple",
-    "meaning": "Two voices build the answer together.",
+    "meaning": "Two people talk back and forth, like friends planning a picnic.",
     "clause": "Write a short exchange between two speakers who build on each other's points.",
     "tech": false,
     "conflicts": [
@@ -1081,7 +1081,7 @@
     "role": "shape",
     "word": "faq",
     "complexity": "simple",
-    "meaning": "Common questions divide up the answer.",
+    "meaning": "Three common questions come with short, direct answers.",
     "clause": "Organize the answer as three frequently asked questions with a direct response to each.",
     "tech": false,
     "conflicts": []
@@ -1091,7 +1091,7 @@
     "role": "shape",
     "word": "outline",
     "complexity": "simple",
-    "meaning": "Supporting points sit under larger headings.",
+    "meaning": "Headings group the main ideas, with details tucked under each one.",
     "clause": "Use a two-level outline with main headings and supporting details indented under each.",
     "tech": true,
     "conflicts": []
@@ -1101,7 +1101,7 @@
     "role": "shape",
     "word": "summary-first",
     "complexity": "simple",
-    "meaning": "The main point appears before the detail.",
+    "meaning": "The main point comes first. Details follow for anyone who wants them.",
     "clause": "Lead with a single sentence stating the main result and put supporting details in a separate paragraph.",
     "tech": false,
     "conflicts": [
@@ -1117,7 +1117,7 @@
     "role": "shape",
     "word": "before-after",
     "complexity": "simple",
-    "meaning": "A pair of snapshots shows a change.",
+    "meaning": "Two snapshots show what changed, like a messy desk before and after tidying.",
     "clause": "Present the result in two sections labeled Before and After, marking any imagined starting state as hypothetical.",
     "tech": false,
     "conflicts": [
@@ -1131,7 +1131,7 @@
     "role": "shape",
     "word": "pros-cons",
     "complexity": "simple",
-    "meaning": "Benefits and drawbacks sit in separate lists.",
+    "meaning": "The good and bad sides of one choice sit next to each other.",
     "clause": "Use two matched lists labeled Benefits and Drawbacks for the same proposal.",
     "tech": false,
     "conflicts": [
@@ -1143,7 +1143,7 @@
     "role": "shape",
     "word": "template",
     "complexity": "simple",
-    "meaning": "The answer becomes a reusable form.",
+    "meaning": "A reusable form has blanks to fill in and an example to get you started.",
     "clause": "Write a reusable template with named blanks, then fill one blank with a clearly labeled example.",
     "tech": true,
     "conflicts": [
@@ -1156,7 +1156,7 @@
     "role": "shape",
     "word": "narrative",
     "complexity": "simple",
-    "meaning": "A short story connects the details.",
+    "meaning": "A short story carries the idea from a problem to its ending.",
     "clause": "Tell a clearly fictional story with a starting situation, a turning point and a resolution that conveys the result.",
     "tech": false,
     "conflicts": [
@@ -1173,7 +1173,7 @@
     "role": "shape",
     "word": "annotated",
     "complexity": "intermediate",
-    "meaning": "Small notes explain individual choices.",
+    "meaning": "A note beside each point explains why it matters.",
     "clause": "Attach a short note in parentheses to each main point explaining why it belongs.",
     "tech": true,
     "conflicts": []
@@ -1183,7 +1183,7 @@
     "role": "shape",
     "word": "numbered",
     "complexity": "simple",
-    "meaning": "Numbers make individual points easy to reference.",
+    "meaning": "Every point gets a number and a short title so you can refer back to it.",
     "clause": "Present the result as a numbered list with a short title for each item.",
     "tech": false,
     "conflicts": []
@@ -1193,7 +1193,7 @@
     "role": "shape",
     "word": "matrix",
     "complexity": "intermediate",
-    "meaning": "Two sets of categories meet in a grid.",
+    "meaning": "A grid compares two choices on two things, like phones by price and battery life.",
     "clause": "Make a matrix with two options as rows and two criteria as columns. Fill every intersection with a short assessment.",
     "tech": true,
     "conflicts": [
@@ -1206,7 +1206,7 @@
     "role": "shape",
     "word": "memo",
     "complexity": "simple",
-    "meaning": "A short note ties a topic to a request.",
+    "meaning": "A short note explains what happened and what the reader needs to do next.",
     "clause": "Format your answer as a memo with a subject, background and a specific request for the reader.",
     "tech": false,
     "conflicts": []
@@ -1216,7 +1216,7 @@
     "role": "shape",
     "word": "recipe",
     "complexity": "simple",
-    "meaning": "What is needed comes before how to use it.",
+    "meaning": "First comes a list of what you need, then the steps to put it together.",
     "clause": "Use a recipe format with an ingredients section for what is needed and a method section for how to combine it.",
     "tech": false,
     "conflicts": []
@@ -1226,7 +1226,7 @@
     "role": "shape",
     "word": "roadmap",
     "complexity": "intermediate",
-    "meaning": "A path to the result is marked by milestones.",
+    "meaning": "A plan shows where to start, what to aim for along the way and where to finish.",
     "clause": "Include the requested result and a roadmap to put it to use, with a near goal, a later milestone and a final destination.",
     "tech": true,
     "conflicts": [
@@ -1238,7 +1238,7 @@
     "role": "shape",
     "word": "visual",
     "complexity": "intermediate",
-    "meaning": "A plain text diagram connects the parts.",
+    "meaning": "A simple drawing made of words and lines shows how the parts connect.",
     "clause": "Draw a small text diagram using labels and connecting lines, then explain what each connection means.",
     "tech": true,
     "conflicts": [
@@ -1250,7 +1250,7 @@
     "role": "shape",
     "word": "rubric",
     "complexity": "intermediate",
-    "meaning": "A rating guide spells out different levels of quality.",
+    "meaning": "A scoring guide shows the difference between weak, fair and strong work.",
     "clause": "Write a scoring guide with two criteria and describe what poor, fair and strong results look like for each.",
     "tech": true,
     "conflicts": [
@@ -1262,7 +1262,7 @@
     "role": "shape",
     "word": "paired",
     "complexity": "simple",
-    "meaning": "Each problem is followed by its remedy.",
+    "meaning": "Each problem sits right next to a possible fix.",
     "clause": "Arrange the answer in pairs, each containing a potential problem followed by a matching remedy.",
     "tech": false,
     "conflicts": [
@@ -1274,7 +1274,7 @@
     "role": "shape",
     "word": "flashcard",
     "complexity": "simple",
-    "meaning": "Short prompts and answers appear on opposite sides.",
+    "meaning": "A question goes on one side of a card and its answer goes on the other.",
     "clause": "Write three flashcards with a short cue on each front and its matching answer on the back.",
     "tech": false,
     "conflicts": [
@@ -1286,7 +1286,7 @@
     "role": "shape",
     "word": "one-page",
     "complexity": "intermediate",
-    "meaning": "One page holds a short overview and a reference section.",
+    "meaning": "A short summary and the key facts fit on a single page.",
     "clause": "Fit the result on one page with a short overview and a reference section of key facts.",
     "tech": false,
     "conflicts": [
@@ -1298,7 +1298,7 @@
     "role": "audience",
     "word": "novice-safe",
     "complexity": "intermediate",
-    "meaning": "A newcomer gets a starting point without assumed knowledge.",
+    "meaning": "Even a first-time reader can follow along, starting with a familiar example.",
     "clause": "Write for someone encountering the topic for the first time. Use a familiar object as an example and avoid unexplained terms.",
     "tech": false,
     "conflicts": [
@@ -1311,7 +1311,7 @@
     "role": "audience",
     "word": "executive-brief",
     "complexity": "intermediate",
-    "meaning": "A busy leader sees the decision and its impact.",
+    "meaning": "A busy manager sees what to approve and what difference it could make.",
     "clause": "Address a busy decision maker with a recommendation, its likely impact and the approval it would need.",
     "tech": false,
     "conflicts": []
@@ -1321,7 +1321,7 @@
     "role": "audience",
     "word": "expert",
     "complexity": "intermediate",
-    "meaning": "A specialist gets the details that matter most.",
+    "meaning": "The basics are skipped so experienced readers can focus on the tricky details.",
     "clause": "Write for an experienced practitioner, skipping basics and naming a subtle technical distinction that affects the answer.",
     "tech": true,
     "conflicts": [
@@ -1333,7 +1333,7 @@
     "role": "audience",
     "word": "child-friendly",
     "complexity": "simple",
-    "meaning": "A child gets short sentences and familiar words.",
+    "meaning": "Short sentences and an example from play make the idea clear to a child.",
     "clause": "Explain the answer to an eight-year-old using short sentences and an example from play.",
     "tech": false,
     "conflicts": [
@@ -1345,7 +1345,7 @@
     "role": "audience",
     "word": "developer",
     "complexity": "intermediate",
-    "meaning": "A programmer sees the inputs and expected outputs.",
+    "meaning": "A programmer sees what goes in, what comes out and what can go wrong.",
     "clause": "Address a developer with example inputs, expected output and one invalid case. Use labeled placeholders for missing details.",
     "tech": true,
     "conflicts": [
@@ -1357,7 +1357,7 @@
     "role": "audience",
     "word": "tester-friendly",
     "complexity": "intermediate",
-    "meaning": "A tester gets a concrete way to check behavior.",
+    "meaning": "A sample test shows what to try and what should happen next.",
     "clause": "Give a tester a sample starting state, one action and the expected outcome, marking the case as hypothetical.",
     "tech": true,
     "conflicts": [
@@ -1369,7 +1369,7 @@
     "role": "audience",
     "word": "operator-ready",
     "complexity": "intermediate",
-    "meaning": "The person running the work knows when to intervene.",
+    "meaning": "The person in charge knows what to watch, when to step in and who can help.",
     "clause": "Tell the person overseeing the work what to monitor, when to intervene and who could help.",
     "tech": true,
     "conflicts": []
@@ -1379,7 +1379,7 @@
     "role": "audience",
     "word": "peer-review",
     "complexity": "intermediate",
-    "meaning": "A colleague gets specific points to review.",
+    "meaning": "A teammate gets two specific choices to question when checking the work.",
     "clause": "Write to a colleague reviewing your work and highlight two choices you want them to challenge.",
     "tech": true,
     "conflicts": []
@@ -1389,7 +1389,7 @@
     "role": "audience",
     "word": "customer-facing",
     "complexity": "intermediate",
-    "meaning": "The recipient sees what the result means for them.",
+    "meaning": "Customers hear what changes for them and what stays the same.",
     "clause": "Address the person receiving the result directly and explain what changes for them and what stays the same.",
     "tech": false,
     "conflicts": [
@@ -1401,7 +1401,7 @@
     "role": "audience",
     "word": "teacher-ready",
     "complexity": "intermediate",
-    "meaning": "A teacher gets a short demonstration to share.",
+    "meaning": "A classroom demo comes with a question to ask afterward and an expected answer.",
     "clause": "Give a teacher a classroom demonstration and one question to ask afterward with an expected answer.",
     "tech": false,
     "conflicts": [
@@ -1413,7 +1413,7 @@
     "role": "audience",
     "word": "team-ready",
     "complexity": "simple",
-    "meaning": "A group gets a clear division of work.",
+    "meaning": "Teammates see who does what and when to pass the work along.",
     "clause": "Address a small team and assign distinct responsibilities to two roles, including a handoff between them.",
     "tech": false,
     "conflicts": [
@@ -1425,7 +1425,7 @@
     "role": "audience",
     "word": "international",
     "complexity": "intermediate",
-    "meaning": "Readers from different places can follow the same wording.",
+    "meaning": "Spelling out dates and units avoids mix-ups between countries.",
     "clause": "Write for readers in different countries. Avoid local idioms and spell out any dates or units that could be misread.",
     "tech": false,
     "conflicts": [
@@ -1437,7 +1437,7 @@
     "role": "audience",
     "word": "audio-friendly",
     "complexity": "simple",
-    "meaning": "A listener can follow without seeing the page.",
+    "meaning": "The words sound natural aloud, with the main idea repeated at the end.",
     "clause": "Write for someone listening aloud, using spoken transitions and repeating the main point at the end.",
     "tech": false,
     "conflicts": [
@@ -1451,7 +1451,7 @@
     "role": "audience",
     "word": "time-pressed",
     "complexity": "simple",
-    "meaning": "A hurried reader can find the main points at a glance.",
+    "meaning": "Key words come first so a busy reader can skim the page.",
     "clause": "Write for a reader in a hurry. Give each paragraph a short descriptive heading and put its key phrase first.",
     "tech": false,
     "conflicts": []
@@ -1461,7 +1461,7 @@
     "role": "method",
     "word": "chain-of-thought",
     "complexity": "complex",
-    "meaning": "Intermediate steps come before the final answer.",
+    "meaning": "A worked example can show the main steps that lead to a result.",
     "clause": "Work through the problem step by step, then give the final answer. Skip those steps when the model already reasons internally.",
     "why": "For models without internal reasoning; reasoning models do better answering directly.",
     "tech": true,
@@ -1472,7 +1472,7 @@
     "role": "method",
     "word": "delimited",
     "complexity": "complex",
-    "meaning": "Separated parts are easy to find.",
+    "meaning": "Labels keep your instructions, examples and source material apart.",
     "clause": "Separate the instructions, source text, and examples with clear headings or tags. Keep one format throughout the prompt.",
     "why": "All four major vendors recommend visible boundaries between prompt parts.",
     "tech": true,
@@ -1483,7 +1483,7 @@
     "role": "method",
     "word": "chained",
     "complexity": "complex",
-    "meaning": "Each prompt hands its output to the next prompt.",
+    "meaning": "One reply feeds the next request. Notes become an outline, then a draft.",
     "clause": "Split the work into a chain of prompts, naming each prompt and the output it passes to the next.",
     "why": "A real chain runs across separate calls; this clause designs it in one reply.",
     "tech": true,
@@ -1494,7 +1494,7 @@
     "role": "method",
     "word": "aggregation",
     "complexity": "complex",
-    "meaning": "Separate parts are worked on apart, then merged.",
+    "meaning": "Separate results come together in one answer, with disagreements marked.",
     "clause": "Split the material into separate parts, work on each part, then merge the results and note any disagreement.",
     "why": "Real aggregation merges parallel calls; here it only designs the split and merge.",
     "tech": true,

@@ -196,6 +196,9 @@ h1 { font: 590 clamp(1.25rem, 1.75vw, 1.6rem)/1 var(--font-display), sans-serif;
 }
 .definition-line button { font: 500 0.86rem var(--font-display), sans-serif; padding: 0; color: var(--muted); margin-right: 1rem; }
 #answers { min-height: 13rem; border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1.5rem; }
+.answer-fallback { max-width: 42rem; overflow-wrap: anywhere; }
+.answer-fallback [role=status] { font: 0.84rem var(--font-mono), monospace; color: var(--muted); margin-bottom: 1rem; }
+.answer-fallback > p:last-of-type { margin-block: 0.4rem; font-size: 1.3rem; }
 .answer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6%; margin-bottom: 1rem; animation: settle-row 400ms var(--ease-out); }
 .answer-grid h3 { font: 530 1rem var(--font-display), sans-serif; margin-bottom: 0.9rem; }
 .answer-grid em { color: var(--accent); }
