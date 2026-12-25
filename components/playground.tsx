@@ -14,6 +14,7 @@ import { Reel } from "@/components/reel";
 import { Panel, Copy, WordNote } from "@/components/panel";
 import { Lexicon, useLexicon } from "@/components/lexicon";
 import { GuessWord } from "@/components/guess-word";
+import { Radar } from "@/components/radar";
 import { opening, catalogWith, tasks, anchorInTrack, inTrack } from "@/lib/words";
 import { taskText, wordPrompt } from "@/lib/compose";
 import type { Anchor, Spin, Track } from "@/lib/types";
@@ -271,6 +272,7 @@ export function Playground({ initialWords, checked }: { initialWords: Anchor[]; 
               <a href="#today" onClick={() => setMore(false)}>Word of the day ↓</a>
               <a href="#guess" onClick={() => setMore(false)}>Guess the word ↓</a>
               <a href="#recipes" onClick={() => setMore(false)}>Recipes ↓</a>
+              <a href="#radar" onClick={() => setMore(false)}>Live radar ↓</a>
             </div>
           </div>
           <span className="sr-only" aria-live="polite" aria-atomic="true">lexicon {book.size} of {anchors.length}</span>
@@ -343,6 +345,7 @@ export function Playground({ initialWords, checked }: { initialWords: Anchor[]; 
       <GuessWord key={editions.yesterday?.date} onCorrect={recall} yesterday={editions.yesterday} save={editions.save} />
       <Recipes taskId={current.taskId} task={current.task} />
       <Lexicon catalog={catalog} deal={current} saved={editions.saved} book={book} task={current.task} recall={recall} />
+      <Radar task={current.task} />
       {panel === "history" && (
         <Panel title="History" close={closePanel}>
           <div className="history">

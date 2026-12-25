@@ -711,3 +711,23 @@ dialog header { border-color: var(--line); }
 @media (max-width: 640px) {
   .folio { font-size: 0.65rem; padding-top: 0.15rem; }
 }
+
+/* Live Radar */
+.radar-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.75rem; }
+.radar-bar .primary { min-height: 46px; }
+.radar-bar .primary:hover:enabled { background: var(--ink); text-decoration: none; }
+.radar-sources { display: flex; flex-direction: column; gap: 0.25rem; margin-top: 1.25rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.radar-sources a { min-height: 44px; white-space: normal; font-size: 0.78rem; color: var(--ink); }
+.radar-sources a[data-ok="false"] { color: var(--muted); text-decoration: line-through; }
+.radar-sources a span { color: var(--muted); }
+.radar-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+.radar-card { border-top: 1px solid var(--ink); padding-top: 1rem; display: flex; flex-direction: column; gap: 0.55rem; }
+.radar-card small { text-transform: uppercase; letter-spacing: 0.055em; font-size: 0.72rem; }
+.radar-card h3 { font: italic 430 clamp(1.8rem, 3vw, 2.5rem)/1.08 var(--font-serif), serif; color: var(--accent); letter-spacing: -0.04em; }
+.radar-card p { font-size: 1.08rem; line-height: 1.38; }
+.radar-why { color: var(--muted); font-size: 0.96rem; }
+.radar-actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: 0.4rem; }
+.radar-empty { margin-top: 1.5rem; color: var(--muted); font-size: 1.05rem; }
+@media (max-width: 760px) {
+  .radar-grid { grid-template-columns: minmax(0, 1fr); }
+}

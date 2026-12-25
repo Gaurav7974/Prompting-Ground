@@ -84,8 +84,7 @@ async function refresh(charge: (cost: number) => boolean) {
   for (let i = 0; i < sources.length && !deadline.aborted; i++) {
     if (!charge(1)) throw new Limited();
     const source = sources[(day + i) % sources.length];
-    const sections = (await readGuide(source, deadline)).filter(section =>
-      !/\b(tool|tools|models?|subagent|agentic|migrating|thinking|vision|version|state tracking|gpt)\b/i.test(section.split("\n")[0]));
+    const sections = await readGuide(source, deadline);
     if (!sections.length) continue;
     const start = Math.floor(day / sources.length) % sections.length;
     const sample = [...sections.slice(start), ...sections.slice(0, start)].slice(0, 4).map(section => {
