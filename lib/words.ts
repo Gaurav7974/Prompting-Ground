@@ -1,11 +1,21 @@
 import raw from "../data/anchors.json";
 import aliases from "../data/aliases.json";
-import tasks from "../data/tasks.json";
+import rawTasks from "../data/tasks.json";
 import first from "../data/opening.json";
-import type { Anchor, Deal, Role } from "./types";
+import type { Anchor, Deal, Role, Task, Track } from "./types";
 
-export { tasks };
+export const tasks = rawTasks as Task[];
 export const anchors = raw as Anchor[];
+export function inTrack(item: { track?: "coding" }, track: Track) {
+  if (track === "all") return true;
+  if (track === "coding") return item.track === "coding";
+  return item.track !== "coding";
+}
+export function anchorInTrack(anchor: Anchor, track: Track) {
+  if (track === "all") return true;
+  if (track === "coding") return anchor.track === "coding" || anchor.tech;
+  return anchor.track !== "coding";
+}
 export const anchorById = new Map(anchors.map(a => [a.id, a]));
 export const surfaceToAnchor = new Map(anchors.map(a => [a.word, a]));
 export const aliasesByAnchor = new Map(anchors.map(a => [a.id, [] as string[]]));

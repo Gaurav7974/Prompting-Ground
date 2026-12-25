@@ -90,6 +90,7 @@ export function WordNote({ anchor, meaning, options, replace }: {
     <div className="note">
       <div className="definition">
         <p>{meaning ?? anchor.meaning}</p>
+        {anchor.track === "coding" && <small className="track-note">Coding agent workflow — strongest when tools can inspect files and run checks.</small>}
         <div className="note-links">
           <Explain id={anchor.id} />
           {options.length > 0 && <button onClick={event => {

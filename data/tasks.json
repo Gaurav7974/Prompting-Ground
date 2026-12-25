@@ -1,119 +1,148 @@
 [
   {
     "id": "plan-a-pull-request-review",
-    "text": "plan a pull request review"
+    "text": "plan a pull request review",
+    "track": "coding"
   },
   {
     "id": "plan-a-database-migration",
-    "text": "plan a database migration"
+    "text": "plan a database migration",
+    "track": "coding"
   },
   {
     "id": "explain-how-dns-works",
-    "text": "explain how DNS works"
+    "text": "explain how DNS works",
+    "track": "coding"
   },
   {
     "id": "plan-a-login-flow-audit",
-    "text": "plan a login flow audit"
+    "text": "plan a login flow audit",
+    "track": "coding"
   },
   {
     "id": "design-a-search-index",
-    "text": "design a search index"
+    "text": "design a search index",
+    "track": "coding"
   },
   {
     "id": "outline-a-backup-plan",
-    "text": "outline a backup plan"
+    "text": "outline a backup plan",
+    "track": "coding"
   },
   {
     "id": "compare-two-cache-designs",
-    "text": "compare two cache designs"
+    "text": "compare two cache designs",
+    "track": "coding"
   },
   {
     "id": "map-an-api-lifecycle",
-    "text": "map an API lifecycle"
+    "text": "map an API lifecycle",
+    "track": "coding"
   },
   {
     "id": "explain-event-queues",
-    "text": "explain event queues"
+    "text": "explain event queues",
+    "track": "coding"
   },
   {
     "id": "design-a-data-dashboard",
-    "text": "design a data dashboard"
+    "text": "design a data dashboard",
+    "track": "coding"
   },
   {
     "id": "design-a-retry-policy",
-    "text": "design a retry policy"
+    "text": "design a retry policy",
+    "track": "coding"
   },
   {
     "id": "explain-model-drift",
-    "text": "explain model drift"
+    "text": "explain model drift",
+    "track": "coding"
   },
   {
     "id": "outline-a-test-suite",
-    "text": "outline a test suite"
+    "text": "outline a test suite",
+    "track": "coding"
   },
   {
     "id": "plan-a-feature-rollout",
-    "text": "plan a feature rollout"
+    "text": "plan a feature rollout",
+    "track": "coding"
   },
   {
     "id": "describe-a-browser-cache",
-    "text": "describe a browser cache"
+    "text": "describe a browser cache",
+    "track": "coding"
   },
   {
     "id": "design-a-logging-system",
-    "text": "design a logging system"
+    "text": "design a logging system",
+    "track": "coding"
   },
   {
     "id": "explain-vector-search",
-    "text": "explain vector search"
+    "text": "explain vector search",
+    "track": "coding"
   },
   {
     "id": "plan-a-schema-change",
-    "text": "plan a schema change"
+    "text": "plan a schema change",
+    "track": "coding"
   },
   {
     "id": "model-a-checkout-flow",
-    "text": "model a checkout flow"
+    "text": "model a checkout flow",
+    "track": "coding"
   },
   {
     "id": "design-a-file-uploader",
-    "text": "design a file uploader"
+    "text": "design a file uploader",
+    "track": "coding"
   },
   {
     "id": "explain-token-limits",
-    "text": "explain token limits"
+    "text": "explain token limits",
+    "track": "coding"
   },
   {
     "id": "plan-a-server-upgrade",
-    "text": "plan a server upgrade"
+    "text": "plan a server upgrade",
+    "track": "coding"
   },
   {
     "id": "outline-a-chatbot-demo",
-    "text": "outline a chatbot demo"
+    "text": "outline a chatbot demo",
+    "track": "coding"
   },
   {
     "id": "explain-a-race-condition",
-    "text": "explain a race condition"
+    "text": "explain a race condition",
+    "track": "coding"
   },
   {
     "id": "design-a-bug-report-form",
-    "text": "design a bug report form"
+    "text": "design a bug report form",
+    "track": "coding"
   },
   {
     "id": "design-a-settings-page",
-    "text": "design a settings page"
+    "text": "design a settings page",
+    "track": "coding"
   },
   {
     "id": "plan-a-release-checklist",
-    "text": "plan a release checklist"
+    "text": "plan a release checklist",
+    "track": "coding"
   },
   {
     "id": "explain-load-balancing",
-    "text": "explain load balancing"
+    "text": "explain load balancing",
+    "track": "coding"
   },
   {
     "id": "map-a-data-pipeline",
-    "text": "map a data pipeline"
+    "text": "map a data pipeline",
+    "track": "coding"
   },
   {
     "id": "plan-a-weekend-trip",
@@ -190,5 +219,25 @@
   {
     "id": "plan-a-museum-visit",
     "text": "plan a museum visit"
+  },
+  {
+    "id": "fix-a-flaky-checkout-test",
+    "text": "fix a flaky checkout test",
+    "track": "coding"
+  },
+  {
+    "id": "debug-a-memory-leak-bug",
+    "text": "debug a memory leak bug",
+    "track": "coding"
+  },
+  {
+    "id": "refactor-an-auth-module",
+    "text": "refactor an auth module",
+    "track": "coding"
+  },
+  {
+    "id": "stop-duplicate-api-writes",
+    "text": "stop duplicate API writes",
+    "track": "coding"
   }
 ]

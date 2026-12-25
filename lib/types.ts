@@ -1,4 +1,10 @@
 export type Role = "method" | "grounding" | "quality" | "shape" | "audience";
+export type Track = "all" | "everyday" | "coding";
+export type Task = {
+  id: string;
+  text: string;
+  track?: "coding";
+};
 export type Anchor = {
   id: string;
   word: string;
@@ -8,6 +14,7 @@ export type Anchor = {
   clause: string;
   why?: string;
   tech: boolean;
+  track?: "coding";
   conflicts: string[];
   guide?: {
     source: keyof typeof import("./daily").guides;

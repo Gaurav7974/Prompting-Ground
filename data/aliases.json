@@ -1990,5 +1990,133 @@
   {
     "word": "edge-cases",
     "anchorId": "exhaustive"
+  },
+  {
+    "word": "fail-early",
+    "anchorId": "shift-left"
+  },
+  {
+    "word": "early-checks",
+    "anchorId": "shift-left"
+  },
+  {
+    "word": "left-shifted",
+    "anchorId": "shift-left"
+  },
+  {
+    "word": "prevent-first",
+    "anchorId": "shift-left"
+  },
+  {
+    "word": "impact-scope",
+    "anchorId": "blast-radius"
+  },
+  {
+    "word": "affected-area",
+    "anchorId": "blast-radius"
+  },
+  {
+    "word": "change-radius",
+    "anchorId": "blast-radius"
+  },
+  {
+    "word": "ripple-check",
+    "anchorId": "blast-radius"
+  },
+  {
+    "word": "safe-to-retry",
+    "anchorId": "idempotent"
+  },
+  {
+    "word": "retry-safe",
+    "anchorId": "idempotent"
+  },
+  {
+    "word": "repeat-safe",
+    "anchorId": "idempotent"
+  },
+  {
+    "word": "always-true",
+    "anchorId": "invariants"
+  },
+  {
+    "word": "hard-guarantees",
+    "anchorId": "invariants"
+  },
+  {
+    "word": "core-invariants",
+    "anchorId": "invariants"
+  },
+  {
+    "word": "trimmed-context",
+    "anchorId": "context-budget"
+  },
+  {
+    "word": "minimal-context",
+    "anchorId": "context-budget"
+  },
+  {
+    "word": "focused-context",
+    "anchorId": "context-budget"
+  },
+  {
+    "word": "downstream-effects",
+    "anchorId": "second-order"
+  },
+  {
+    "word": "consequence-chain",
+    "anchorId": "second-order"
+  },
+  {
+    "word": "ripple-effects",
+    "anchorId": "second-order"
+  },
+  {
+    "word": "preview-only",
+    "anchorId": "dry-run"
+  },
+  {
+    "word": "simulate-first",
+    "anchorId": "dry-run"
+  },
+  {
+    "word": "no-apply",
+    "anchorId": "dry-run"
+  },
+  {
+    "word": "eighty-twenty",
+    "anchorId": "pareto"
+  },
+  {
+    "word": "high-leverage",
+    "anchorId": "pareto"
+  },
+  {
+    "word": "vital-few",
+    "anchorId": "pareto"
+  },
+  {
+    "word": "bug-lock",
+    "anchorId": "regression-test"
+  },
+  {
+    "word": "regression-check",
+    "anchorId": "regression-test"
+  },
+  {
+    "word": "non-regression",
+    "anchorId": "regression-test"
+  },
+  {
+    "word": "surgical-patch",
+    "anchorId": "minimal-diff"
+  },
+  {
+    "word": "smallest-change",
+    "anchorId": "minimal-diff"
+  },
+  {
+    "word": "tight-diff",
+    "anchorId": "minimal-diff"
   }
 ]

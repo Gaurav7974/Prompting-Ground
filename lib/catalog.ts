@@ -7,7 +7,7 @@ import { guides } from "./daily";
 import { readGuide } from "./feeds";
 import { Busy, discoverWords, Limited, withModel } from "./groq";
 import type { Anchor } from "./types";
-import { tokens, validGuideWord } from "./guide-word";
+import { slugifyTerm, tokens, validGuideWord } from "./guide-word";
 import { anchorById, surfaceToAnchor } from "./words";
 
 type Source = keyof typeof guides;
@@ -43,7 +43,7 @@ function decode(entry: unknown) {
 
 export function lookup(id: unknown) {
   if (typeof id !== "string") return;
-  if (!/^guide:[a-z-]{3,20}$/.test(id)) return anchorById.get(id);
+  if (!/^guide:[a-z-]{3,28}$/.test(id)) return anchorById.get(id);
   const word = decode(store().prepare("SELECT entry FROM words WHERE id = ?").get(id)?.entry);
   if (word?.id === id) return word;
 }
@@ -112,7 +112,7 @@ async function refresh(charge: (cost: number) => boolean) {
       const index = sample.findIndex(text => tokens(text).includes(key));
       if (index < 0 || duplicate(key, excluded)) continue;
       const section = sections[(start + index) % sections.length].split("\n")[0].trim();
-      const entry = { id: "guide:" + key, word, role, complexity, meaning, clause, why, tech: true, conflicts: [],
+      const entry = { id: "guide:" + slugifyTerm(word), word, role, complexity, meaning, clause, why, tech: true, conflicts: [],
         guide: { source, date, section, when, example } };
       if (!validGuideWord(entry)) continue;
       // Valid stored IDs are excluded above. A new draft can repair an unreadable row.

@@ -19,13 +19,14 @@ const approach = a => ["method", "grounding"].includes(a.role);
 const ids = new Map(anchors.map(a => [a.id, a]));
 const surfaces = new Map();
 const token = /^[a-z]+(-[a-z0-9]+)*$/;
+const phrase = /^[a-z]+(?:-[a-z0-9]+)*(?: [a-z]+(?:-[a-z0-9]+)*){0,2}$/;
 const pick = items => items[Math.floor(Math.random() * items.length)];
 const frames = read("frames");
 assert(Array.isArray(frames) && frames.length === 4 && new Set(frames).size === 4);
 for (const frame of frames) assert.match(frame, /^[A-Z][a-z ]+ @ [a-z ]+\.$/);
 
 function surface(word, id) {
-  assert.match(word, token);
+  assert.match(word, phrase);
   assert(!surfaces.has(word) && ids.has(id), word);
   surfaces.set(word, ids.get(id));
 }
@@ -42,10 +43,11 @@ for (const rows of [anchors, tasks]) {
   assert.equal(new Set(rows.map(r => r.id)).size, rows.length);
   for (const row of rows) assert.match(row.id, token);
 }
-for (const { text } of tasks) {
+for (const { text, track } of tasks) {
   line(text, 12, 28);
   assert.match(text, /^[a-z].*[a-zA-Z0-9]$/);
   assert.doesNotMatch(text, /\bthis\b|\?/i);
+  if (track !== undefined) assert.equal(track, "coding", text);
 }
 assert(new Set(anchors.map(a => a.meaning.toLowerCase())).size === anchors.length);
 assert(anchors.filter(a => a.tech).length >= anchors.length / 2);
@@ -56,9 +58,10 @@ const sets = [];
 for (const a of anchors) {
   const { id, word, clause, conflicts } = a;
   line(id, 1, 24);
-  line(word, 3, 16);
+  line(word, 3, 24);
   surface(word, id);
   assert(Object.hasOwn(minima, a.role) && typeof a.tech === "boolean");
+  if (a.track !== undefined) assert.equal(a.track, "coding", id);
   line(a.meaning, 1, 90);
   assert.doesNotMatch(a.meaning, /\bthe (AI|assistant|chatbot|model)\b/i, id);
   if (a.why !== undefined) line(a.why, 1, 110);

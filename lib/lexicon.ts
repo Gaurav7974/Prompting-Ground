@@ -19,14 +19,14 @@ export function parse(raw: string | null): Book {
     if (value?.v !== 2 || !value.moves || typeof value.moves !== "object") return book;
     for (const id of Object.keys(value.moves)) {
       // A second tab may have collected a new word before this tab refreshes its catalog.
-      const guide = /^guide:[a-z]+(?:-[a-z]+)*$/.test(id) && id.length >= 9 && id.length <= 26;
+      const guide = /^guide:[a-z]+(?:-[a-z]+)*$/.test(id) && id.length >= 9 && id.length <= 32;
       if (!guide && !anchorById.has(id)) continue;
       const move = value.moves[id];
       if (!move || !Number.isFinite(move.n) || !Number.isFinite(move.first) ||
           !Number.isFinite(move.last) || !Array.isArray(move.seen)) continue;
       const seen = new Set<string>();
       for (const word of move.seen) {
-        if (surfaceToAnchor.get(word)?.id === id || (guide && typeof word === "string" && "guide:" + word.toLowerCase() === id)) seen.add(word);
+        if (surfaceToAnchor.get(word)?.id === id || (guide && typeof word === "string" && "guide:" + word.toLowerCase().replace(/\s+/g, "-") === id)) seen.add(word);
         if (seen.size === 12) break;
       }
       book.set(id, {

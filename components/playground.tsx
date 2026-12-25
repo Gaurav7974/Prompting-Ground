@@ -14,9 +14,9 @@ import { Reel } from "@/components/reel";
 import { Panel, Copy, WordNote } from "@/components/panel";
 import { Lexicon, useLexicon } from "@/components/lexicon";
 import { GuessWord } from "@/components/guess-word";
-import { opening, catalogWith, tasks } from "@/lib/words";
+import { opening, catalogWith, tasks, anchorInTrack, inTrack } from "@/lib/words";
 import { taskText, wordPrompt } from "@/lib/compose";
-import type { Anchor, Spin } from "@/lib/types";
+import type { Anchor, Spin, Track } from "@/lib/types";
 
 function pick<T>(items: T[]) {
   return items[Math.floor(Math.random() * items.length)];
@@ -51,10 +51,13 @@ export function Playground({ initialWords, checked }: { initialWords: Anchor[]; 
   const reduced = useRef(false);
   const groq = useGroq();
   const [live, setLive] = useState(true);
+  const [track, setTrack] = useState<Track>("all");
   const [discovered, setDiscovered] = useState(initialWords);
   const refreshed = useRef(checked);
   const catalog = useMemo(() => catalogWith(discovered), [discovered]);
   const { words: anchors, byId: anchorById, groups: byRole } = catalog;
+  const trackAnchors = useMemo(() => anchors.filter(a => anchorInTrack(a, track)), [anchors, track]);
+  const trackTasks = useMemo(() => tasks.filter(t => inTrack(t, track)), [track]);
   const date = editions.date;
   useEffect(() => {
     if (!date || !live || refreshed.current === date) return;
@@ -131,27 +134,60 @@ export function Playground({ initialWords, checked }: { initialWords: Anchor[]; 
     };
   }, [sound]);
 
-  function spin(replacement?: Anchor) {
+  function spin(replacement?: Anchor, nextTrack = track) {
     if (spinning) return;
     groq.cancel();
-    const unseen = discovered.filter(a => a !== anchor && !book.has(a.id));
+    const pool = nextTrack === track ? trackAnchors : anchors.filter(a => anchorInTrack(a, nextTrack));
+    const usable = pool.length ? pool : anchors;
+    const unseen = discovered.filter(a => a !== anchor && !book.has(a.id) && anchorInTrack(a, nextTrack));
     const feature = unseen.length && (current === first || Math.random() < 0.25);
-    const target = replacement ?? pick(feature ? unseen.slice(0, 3) : anchors.filter(a => a !== anchor));
-    const wheel = newWheel(target, anchors);
+    const candidates = feature ? unseen.slice(0, 3) : usable.filter(a => a !== anchor);
+    const target = replacement ?? pick(candidates.length ? candidates : usable);
+    const wheel = newWheel(target, usable.length >= 5 ? usable : anchors);
     setPanel(null);
     setUndo(replacement ? current : undefined);
     setCurrent({ ...current, id: Math.random().toString(36), wheel,
       reels: [{ surface: target.word, anchorId: target.id }] });
     if (!reduced.current && !document.hidden && !replacement) {
-      const between = newWheel(pick(anchors), anchors);
+      const between = newWheel(pick(usable.length >= 5 ? usable : anchors), usable.length >= 5 ? usable : anchors);
       setMotion([...current.wheel, ...between, ...wheel]);
       if (enabled) sound.start();
     } else setMotion(undefined);
   }
 
+  function changeTrack(nextTrack: Track) {
+    if (spinning || nextTrack === track) return;
+    setTrack(nextTrack);
+    groq.cancel();
+    const pool = anchors.filter(a => anchorInTrack(a, nextTrack));
+    const tPool = tasks.filter(t => inTrack(t, nextTrack));
+    const needAnchor = nextTrack === "coding" ? anchor.track !== "coding" : !anchorInTrack(anchor, nextTrack);
+    const currentTask = tasks.find(t => t.id === current.taskId);
+    const needTask = currentTask ? !inTrack(currentTask, nextTrack) : false;
+    if (!needAnchor && !needTask) return;
+    const nextAnchor = needAnchor
+      ? pick(nextTrack === "coding" ? pool.filter(a => a.track === "coding") : pool)
+      : anchor;
+    const targetAnchor = nextAnchor ?? anchor;
+    const nextTaskId = needTask && tPool.length ? pick(tPool).id : current.taskId;
+    const wheel = newWheel(targetAnchor, pool.length >= 5 ? pool : anchors);
+    setPanel(null);
+    setUndo(undefined);
+    setMotion(undefined);
+    setCurrent({
+      id: Math.random().toString(36),
+      taskId: nextTaskId,
+      task: needTask ? taskText(nextTaskId) : current.task,
+      ticket: needTask ? undefined : current.ticket,
+      wheel,
+      reels: [{ surface: targetAnchor.word, anchorId: targetAnchor.id }],
+    });
+  }
+
   async function newTask() {
     if (spinning) return;
-    const taskId = pick(tasks.filter(t => t.id !== current.taskId && taskText(t.id) !== current.task)).id;
+    const tPool = trackTasks.length > 1 ? trackTasks : tasks;
+    const taskId = pick(tPool.filter(t => t.id !== current.taskId && taskText(t.id) !== current.task)).id;
     const local = { ...current, id: Math.random().toString(36), taskId, task: taskText(taskId), ticket: undefined };
     setUndo(undefined);
     groq.cancel();
@@ -254,6 +290,13 @@ export function Playground({ initialWords, checked }: { initialWords: Anchor[]; 
                   {open ? "Hide comparison" : live ? "See the difference" : "Enable AI"}
                   <span aria-hidden="true">{open ? "↑" : "↓"}</span>
                 </button>
+              </div>
+              <div className="tracks" role="group" aria-label="focus track">
+                {(["all", "everyday", "coding"] as const).map(item => (
+                  <button key={item} type="button" disabled={spinning} aria-pressed={track === item} onClick={() => changeTrack(item)}>
+                    {item === "all" ? "All" : item === "everyday" ? "Everyday" : "Coding"}
+                  </button>
+                ))}
               </div>
             </div>
             <div className="selection">

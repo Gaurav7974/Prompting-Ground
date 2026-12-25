@@ -154,7 +154,7 @@ export function Lexicon({ catalog, book, task, recall, deal, saved }: { catalog:
           </div>
           <div className="entry">
             <div aria-live="polite">
-              <small>{word.role} · seen {move.n} {move.n === 1 ? "time" : "times"}{move.applied > 0 && ` · applied ${move.applied}×`}</small>
+              <small>{word.role}{word.track === "coding" && " · coding"} · seen {move.n} {move.n === 1 ? "time" : "times"}{move.applied > 0 && ` · applied ${move.applied}×`}</small>
               {hidden ? <>
                 <p>What word fits this meaning?</p>
                 <p>{word.meaning}</p><Explain key={word.id} id={word.id} />
