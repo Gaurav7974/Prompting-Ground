@@ -3,7 +3,7 @@ import { today } from "@/lib/edition";
 import { discover, lookup } from "@/lib/catalog";
 import { isIP } from "node:net";
 import { structuredText, taskText, wordPrompt } from "@/lib/compose";
-import { Busy, InvalidDraft, Limited, coach, compare, generateTask, freshTask, meaningFor, withModel } from "@/lib/groq";
+import { Busy, InvalidDraft, Limited, coach, compare, generateTask, freshTask, withModel } from "@/lib/groq";
 import { anchorById, pools, tasks } from "@/lib/words";
 
 type Draft = { task: string; steps: string[]; ids: string[] };
@@ -39,11 +39,6 @@ async function parse(req: Request) {
   const body = JSON.parse(Buffer.concat(chunks).toString());
   if (body.action === "discover" && Object.keys(body).length === 1) return { kind: "discover" as const, action: "discover" };
   if (body.action === "daily" && Object.keys(body).length === 1) return { kind: "daily" as const, action: "daily" };
-  if (body.action === "meaning") {
-    const anchor = lookup(body.id);
-    if (!anchor || Object.keys(body).length !== 2) throw new Error();
-    return { kind: "meaning" as const, action: "meaning", anchor };
-  }
   if (body.action === "improve") {
     if (Object.keys(body).length !== 2 || typeof body.prompt !== "string" ||
       !body.prompt.trim() || body.prompt.length > 600 || /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(body.prompt)) throw new Error();
@@ -129,7 +124,6 @@ export async function POST(req: Request) {
   const signal = AbortSignal.any([controller.signal, req.signal, AbortSignal.timeout(12000)]);
   try {
     if (input.kind === "discover") return Response.json({ words: await discover(charge) });
-    if (input.kind === "meaning") return Response.json(await meaningFor(input.anchor, charge));
     if (input.kind === "word") {
       return Response.json(await withModel(model => compare(model, input.task, input.prompt, signal, charge)));
     }

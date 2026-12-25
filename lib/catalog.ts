@@ -1,5 +1,6 @@
 import "server-only";
 import { mkdirSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import glossary from "../data/glossary.json";
@@ -15,7 +16,8 @@ let database: DatabaseSync | undefined;
 
 function store() {
   if (database) return database;
-  const directory = process.env.PROMPTING_DATA_DIR || ".prompting-ground";
+  const directory = process.env.PROMPTING_DATA_DIR ||
+    (process.env.VERCEL ? join(tmpdir(), "prompting-ground") : ".prompting-ground");
   mkdirSync(directory, { recursive: true });
   const db = new DatabaseSync(join(directory, "words.sqlite"));
   try {

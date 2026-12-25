@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { failure, hasText, play } from "./play";
-import type { Anchor, Spin } from "@/lib/types";
+import type { Spin } from "@/lib/types";
 
 type Pair = { before: string; after: string; model: string };
 
@@ -38,40 +38,6 @@ export function useGroq() {
   }
 
   return { preparing, message, prepare, cancel, useLocal: () => request.current?.abort() };
-}
-
-export function useMeaning(anchor: Anchor, live: boolean) {
-  const cache = useRef(new Map<string, string>());
-  const [note, setNote] = useState<{ id: string; text: string }>();
-  useEffect(() => {
-    if (!live) {
-      setNote(undefined);
-      return;
-    }
-    const { id, meaning } = anchor;
-    const cached = cache.current.get(id);
-    if (cached) {
-      setNote({ id, text: cached });
-      return;
-    }
-    const controller = new AbortController();
-    // The normal spin and reading pause take 5.2s. Never replace a sentence mid-read.
-    const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(5000)]);
-    play({ action: "meaning", id }, signal)
-      .then(({ text }) => {
-        if (!hasText(text, 340)) throw new Error();
-        if (controller.signal.aborted) return;
-        cache.current.set(id, text);
-        if (cache.current.size > 128) cache.current.delete(cache.current.keys().next().value!);
-        setNote({ id, text });
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setNote({ id, text: meaning });
-      });
-    return () => controller.abort();
-  }, [anchor, live]);
-  if (!live) return anchor.meaning;
-  return note?.id === anchor.id ? note.text : undefined;
 }
 
 export function useAnswers(spin: Spin, active: boolean) {

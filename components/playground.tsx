@@ -5,7 +5,7 @@ import { validGuideWord } from "@/lib/guide-word";
 import { play } from "./play";
 import { useSection } from "./use-section";
 import { createSound, soundKey } from "@/lib/sound";
-import { useGroq, useAnswers, useMeaning } from "@/components/use-groq";
+import { useGroq, useAnswers } from "@/components/use-groq";
 import { Icon } from "@/components/icon";
 import { Recipes } from "@/components/recipes";
 import { Daily, useEditions } from "@/components/daily";
@@ -101,7 +101,7 @@ export function Playground({ initialWords, checked }: { initialWords: Anchor[]; 
   const spinning = !!strip || groq.preparing;
   const { book, fresh, isNew, recall } = useLexicon(current, !spinning, catalog);
   const anchor = anchorById.get(current.reels[0].anchorId)!;
-  const meaning = useMeaning(anchor, live);
+  const meaning = anchor.meaning;
   const prompt = wordPrompt(current.task, anchor.word);
   const { pair, error, retry } = useAnswers(current, open && live && !spinning);
   const answers = useRef<HTMLDivElement>(null);
@@ -287,7 +287,7 @@ export function Playground({ initialWords, checked }: { initialWords: Anchor[]; 
               <button className="sound" aria-label="sound" aria-pressed={enabled} onClick={toggleSound}>
                 <Icon name={enabled ? "audio" : "muted"} />Sound {enabled ? "on" : "off"}
               </button>
-              <button className="live-toggle" title="use AI for meanings, examples and answers" disabled={spinning} aria-pressed={live} onClick={() => { setLive(!live); setOpen(false); }}>
+              <button className="live-toggle" title="use AI for examples and answers" disabled={spinning} aria-pressed={live} onClick={() => { setLive(!live); setOpen(false); }}>
                 live {live ? "on" : "off"}
               </button>
               <a href="#today" onClick={() => setMore(false)}>Word of the day ↓</a>
@@ -364,7 +364,7 @@ export function Playground({ initialWords, checked }: { initialWords: Anchor[]; 
                   <article><h3>Original prompt</h3><p>{pair.before}</p></article>
                   <article><h3>With <em>{anchor.word}</em></h3><p>{pair.after}</p></article>
                 </div>
-                {pair.before === pair.after && <small>Same answer this time.</small>}
+                <small>{pair.before === pair.after ? "Same answer this time." : "One reply each, so some differences may be chance."}</small>
               </>)}
           </div>
         </section>

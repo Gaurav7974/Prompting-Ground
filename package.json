@@ -7,8 +7,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "tsc --noEmit --incremental false --noUnusedLocals --noUnusedParameters && node --check scripts/validate-data.mjs && node --check scripts/verify-deals.mjs && node --check scripts/verify-play.mjs && node --check scripts/verify-discovery.mjs && node --check scripts/discover-candidates.mjs && node --check scripts/promote-candidate.mjs",
-    "test": "npm run validate:data && node scripts/verify-deals.mjs && npm run build && node scripts/verify-play.mjs && node scripts/verify-discovery.mjs",
+    "lint": "tsc --noEmit --incremental false --noUnusedLocals --noUnusedParameters && node --check scripts/validate-data.mjs && node --check scripts/verify-deals.mjs && node --check scripts/verify-play.mjs && node --check scripts/verify-discovery.mjs && node --check scripts/verify-radar.mjs && node --check scripts/discover-candidates.mjs && node --check scripts/promote-candidate.mjs",
+    "test": "npm run validate:data && node scripts/verify-deals.mjs && npm run build && node scripts/verify-play.mjs && node scripts/verify-discovery.mjs && node scripts/verify-radar.mjs",
     "validate:data": "node scripts/validate-data.mjs",
     "discover:candidates": "node scripts/discover-candidates.mjs",
     "promote:candidate": "node scripts/promote-candidate.mjs"

@@ -49,7 +49,7 @@ If live requests are limited, the browser waits for the server’s retry window 
 
 ## How it fits together
 
-The Next.js App Router serves a React playground and a single server endpoint, `POST /api/play`. The base catalog lives in [data](data). A browser stores personal progress and saved daily entries. Node's built-in SQLite stores shared discoveries in `.prompting-ground/words.sqlite`.
+The Next.js App Router serves a React playground and two server endpoints, `POST /api/play` and `GET /api/radar`. The base catalog lives in [data](data). A browser stores personal progress and saved daily entries. Node's built-in SQLite stores shared discoveries in `.prompting-ground/words.sqlite`.
 
 ## Test and run the production build
 

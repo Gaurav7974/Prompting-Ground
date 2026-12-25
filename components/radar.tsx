@@ -11,14 +11,13 @@ export function Radar({ task }: { task: string }) {
   const [error, setError] = useState("");
   const [slot, setSlot] = useState<number>();
 
-  async function load(nextRefresh = false, rotate = false) {
+  async function load(rotate = false) {
     if (loading) return;
     setLoading(true);
     setError("");
     const targetSlot = rotate && slot !== undefined ? slot + 1 : slot;
     const params = new URLSearchParams();
     if (targetSlot !== undefined) params.set("slot", String(targetSlot));
-    if (nextRefresh && !rotate) params.set("refresh", "1");
     try {
       const res = await fetch("/api/radar" + (params.toString() ? "?" + params.toString() : ""), {
         cache: "no-store",
@@ -39,18 +38,13 @@ export function Radar({ task }: { task: string }) {
     <section className="chapter radar" id="radar" tabIndex={-1} aria-labelledby="radar-title">
       <header>
         <h2 id="radar-title"><span className="folio" aria-hidden="true">05</span>Live Radar</h2>
-        <p>Fresh terms pulled in real time from {sources.length} labs, tools, and AI engineer feeds.</p>
+        <p>Draft terms from {sources.length} listed labs, tools and feeds, cached for up to 6 hours.</p>
         <a href="#reels">back to spin ↑</a>
       </header>
       <div className="radar-bar">
-        <button type="button" className="primary" disabled={loading} onClick={() => load(!!data, false)}>
-          {loading ? "Scanning live sources..." : data ? "Refresh batch" : "Scan live sources"}
+        <button type="button" className="primary" disabled={loading} onClick={() => load(!!data)}>
+          {loading ? "Scanning sources..." : data ? "Next 3 sources →" : "Scan sources"}
         </button>
-        {data && (
-          <button type="button" disabled={loading} onClick={() => load(false, true)}>
-            Next 3 sources →
-          </button>
-        )}
         <small role="status">
           {error || (data ? `${data.checkedSources.filter(s => s.ok).length}/${data.checkedSources.length} reachable · ${data.live ? "live AI draft" : "headlines only"}` : "On-demand · unreviewed drafts stay separate from the curated spinner.")}
         </small>

@@ -31,7 +31,8 @@ export type RadarSnapshot = {
 const ROLES = new Set<Role>(["method", "grounding", "quality", "shape", "audience"]);
 const PHRASE_RE = /^[a-z]+(?:-[a-z0-9]+)*(?: [a-z]+(?:-[a-z0-9]+)*){0,2}$/;
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
-const REFRESH_COOLDOWN_MS = 5 * 60 * 1000;
+const RETRY_MS = 5 * 60 * 1000;
+const SLOT_COUNT = 8;
 
 const cache = new Map<number, { at: number; data: RadarSnapshot }>();
 const inFlight = new Map<number, Promise<RadarSnapshot>>();
@@ -216,7 +217,7 @@ async function scan(slot: number): Promise<RadarSnapshot> {
   const clauseSets = anchors.map(a => wordSet(a.clause));
   let signals: LiveSignal[] = [];
   let live = false;
-  if (process.env.GROQ_API_KEY && items.length) {
+  if (process.env.RADAR_AI === "1" && process.env.GROQ_API_KEY && items.length) {
     try {
       signals = await withModel(model => extractFromBatch(model, items, known, clauseSets, deadline));
       live = true;
@@ -238,13 +239,13 @@ export function currentSlot() {
   return Math.floor(Date.now() / CACHE_TTL_MS);
 }
 
-export async function getRadar(requestedSlot?: number, refresh = false): Promise<RadarSnapshot> {
-  const slot = Number.isInteger(requestedSlot) && requestedSlot! >= 0 ? requestedSlot! : currentSlot();
+export async function getRadar(requestedSlot?: number): Promise<RadarSnapshot> {
+  const wanted = Number.isInteger(requestedSlot) && requestedSlot! >= 0 ? requestedSlot! : currentSlot();
+  // The slot comes from the URL, so cap it: each new value costs a model call.
+  const slot = wanted % SLOT_COUNT;
   const cached = cache.get(slot);
-  const age = cached ? Date.now() - cached.at : Infinity;
-  if (cached && (!refresh ? age < CACHE_TTL_MS : age < REFRESH_COOLDOWN_MS)) {
-    return cached.data;
-  }
+  const ttl = cached?.data.live ? CACHE_TTL_MS : RETRY_MS;
+  if (cached && Date.now() - cached.at < ttl) return cached.data;
   const existing = inFlight.get(slot);
   if (existing) return existing;
   const work = scan(slot).then(data => {
