@@ -68,7 +68,7 @@ export function Reel({ words, moving, land, sync }: {
       <span ref={track}>
         {words.map((word, i) => (
           <span className="wheel-row" data-selected={i === end} key={i} style={position(i - end)}>
-            <span style={{ fontSize: Math.min(1, 12 / word.length) + "em" }}>{word}</span>
+            <span>{word}</span>
           </span>
         ))}
       </span>

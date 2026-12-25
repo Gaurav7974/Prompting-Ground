@@ -124,6 +124,55 @@ function LocalWord({ date, error, retry }: { date: string; error: string; retry:
   );
 }
 
+function isCodeLine(line: string) {
+  const trimmed = line.trim();
+  if (!trimmed) return false;
+  return /^(?:(?:export|async|default)\s+)*(?:def|import|from|function|const|let|var|class|type|interface|return|throw|try|catch|public|private|fn|pub|SELECT|CREATE|INSERT|UPDATE|DELETE)\b/.test(trimmed)
+    || /^(?:\/\*\*|\*\/|\*(?:\s|$)|\/\/)/.test(trimmed)
+    || /=>|[{};]$/.test(trimmed)
+    || /^ {2,}\S/.test(line);
+}
+
+function splitReply(reply: string): { kind: "prose" | "code"; text: string }[] {
+  const lines = reply.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim().split("\n");
+  const blocks: { kind: "prose" | "code"; lines: string[] }[] = [];
+  let inBlockComment = false;
+  for (const line of lines) {
+    const trimmed = line.trim();
+    const startsComment = trimmed.startsWith("/**") || trimmed.startsWith("/*");
+    const endsComment = trimmed.includes("*/");
+    const code = inBlockComment || startsComment || isCodeLine(line);
+    if (startsComment && !endsComment) inBlockComment = true;
+    else if (endsComment) inBlockComment = false;
+    if (!trimmed) {
+      const prev = blocks[blocks.length - 1];
+      if (prev && prev.lines[prev.lines.length - 1] !== "") prev.lines.push("");
+      continue;
+    }
+    const kind: "prose" | "code" = code ? "code" : "prose";
+    const last = blocks[blocks.length - 1];
+    if (last && last.kind === kind) last.lines.push(line);
+    else blocks.push({ kind, lines: [line] });
+  }
+  return blocks
+    .map(block => ({ kind: block.kind, text: block.lines.join("\n").trim() }))
+    .filter(block => block.text);
+}
+
+function Reply({ text }: { text: string }) {
+  const blocks = splitReply(text);
+  if (!blocks.some(block => block.kind === "code")) {
+    return <p className="reply-prose">{blocks.map(block => block.text).join("\n\n")}</p>;
+  }
+  return (
+    <div className="reply-mixed">
+      {blocks.map((block, i) => block.kind === "code"
+        ? <pre key={i} className="code-block"><code>{block.text}</code></pre>
+        : <p key={i} className="reply-prose">{block.text}</p>)}
+    </div>
+  );
+}
+
 function Article({ entry, saved, save }: { entry: Edition; saved: boolean; save: () => void }) {
   const [topic, setTopic] = useState("");
   const { result, ask, status, reset } = useCoach();
@@ -145,7 +194,7 @@ function Article({ entry, saved, save }: { entry: Edition; saved: boolean; save:
         <div aria-live="polite"><div key={result ? topic : "original"} className="sample">
           <small>try saying</small><p>{result?.text ?? entry.prompt}</p>
           <small>{result ? topic + " · AI reply" : "sample reply"}</small>
-          <p className={/^(def |import |function |const |class | {2,}\S)|[{}]$/m.test(reply) ? "code-reply" : undefined}>{reply}</p>
+          <Reply text={reply} />
         </div></div>
         <Copy label="copy prompt" context={entry.word} text={result?.text ?? entry.prompt} />
         <div className="topics" role="group" aria-label="example topic">

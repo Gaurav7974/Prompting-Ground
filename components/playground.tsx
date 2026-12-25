@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { validGuideWord } from "@/lib/guide-word";
 import { play } from "./play";
 import { useSection } from "./use-section";
@@ -53,6 +53,22 @@ export function Playground({ initialWords, checked }: { initialWords: Anchor[]; 
   const groq = useGroq();
   const [live, setLive] = useState(true);
   const [track, setTrack] = useState<Track>("all");
+  const [trackSwap, setTrackSwap] = useState({ n: 0, dir: 1 });
+  const tracksRef = useRef<HTMLDivElement>(null);
+  const [indicator, setIndicator] = useState({ x: 0, w: 0, ready: false });
+  useLayoutEffect(() => {
+    const group = tracksRef.current;
+    if (!group) return;
+    function measure() {
+      const active = group!.querySelector<HTMLButtonElement>('button[aria-pressed="true"]');
+      if (!active) return;
+      setIndicator(prev => ({ x: active.offsetLeft, w: active.offsetWidth, ready: prev.ready || active.offsetWidth > 0 }));
+    }
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(group);
+    return () => ro.disconnect();
+  }, [track]);
   const [discovered, setDiscovered] = useState(initialWords);
   const refreshed = useRef(checked);
   const catalog = useMemo(() => catalogWith(discovered), [discovered]);
@@ -158,6 +174,8 @@ export function Playground({ initialWords, checked }: { initialWords: Anchor[]; 
 
   function changeTrack(nextTrack: Track) {
     if (spinning || nextTrack === track) return;
+    const order: Track[] = ["all", "everyday", "coding"];
+    const dir = order.indexOf(nextTrack) > order.indexOf(track) ? 1 : -1;
     setTrack(nextTrack);
     groq.cancel();
     const pool = anchors.filter(a => anchorInTrack(a, nextTrack));
@@ -175,6 +193,7 @@ export function Playground({ initialWords, checked }: { initialWords: Anchor[]; 
     setPanel(null);
     setUndo(undefined);
     setMotion(undefined);
+    setTrackSwap(old => ({ n: old.n + 1, dir }));
     setCurrent({
       id: Math.random().toString(36),
       taskId: nextTaskId,
@@ -252,7 +271,9 @@ export function Playground({ initialWords, checked }: { initialWords: Anchor[]; 
     }}>
       <div className="page" id="reels" tabIndex={-1}>
         <header className="top">
-          <h1>Prompting Ground</h1>
+          <h1 className="wordmark" aria-label="Prompting Ground">
+            <span>Prompting</span> <em>Ground</em><i className="wordmark-mark" aria-hidden="true">.</i>
+          </h1>
           <button className="recent" aria-label="History" aria-haspopup="dialog" onClick={() => setPanel("history")}>
             <Icon name="history" /><span>History</span>
           </button>
@@ -293,23 +314,30 @@ export function Playground({ initialWords, checked }: { initialWords: Anchor[]; 
                   <span aria-hidden="true">{open ? "↑" : "↓"}</span>
                 </button>
               </div>
-              <div className="tracks" role="group" aria-label="focus track">
+              <div className="tracks" ref={tracksRef} role="group" aria-label="focus track">
                 {(["all", "everyday", "coding"] as const).map(item => (
                   <button key={item} type="button" disabled={spinning} aria-pressed={track === item} onClick={() => changeTrack(item)}>
                     {item === "all" ? "All" : item === "everyday" ? "Everyday" : "Coding"}
                   </button>
                 ))}
+                <span className="track-indicator" data-ready={indicator.ready} aria-hidden="true"
+                  style={{ transform: `translateX(${indicator.x}px) scaleX(${indicator.w})` }} />
               </div>
             </div>
             <div className="selection">
               <button className="word" data-landed={motion === "reading"} aria-haspopup="dialog" title="Explore or replace this word" disabled={spinning}
                 onClick={event => { event.currentTarget.focus(); setPanel("word"); }}>
                 <span className="sr-only">{strip ? "Spinning" : anchor.word}</span>
-                <Reel words={strip ?? current.wheel} moving={!!strip} land={land} sync={sound.sync} />
+                <span key={trackSwap.n} className={trackSwap.n > 0 ? "track-reel-swap" : undefined}
+                  style={{ "--swap-dir": trackSwap.dir } as CSSProperties}>
+                  <Reel words={strip ?? current.wheel} moving={!!strip} land={land} sync={sound.sync} />
+                </span>
               </button>
-              <Meaning word={anchor.word} text={meaning} visible={!motion}>
-                {undo && <button disabled={spinning} onClick={() => restore(undo)}>Undo swap</button>}
-              </Meaning>
+              <div key={"def-" + trackSwap.n} className={trackSwap.n > 0 ? "track-def-swap" : undefined}>
+                <Meaning word={anchor.word} text={meaning} visible={!motion}>
+                  {undo && <button disabled={spinning} onClick={() => restore(undo)}>Undo swap</button>}
+                </Meaning>
+              </div>
             </div>
           </div>
           <div id="answers" ref={answers} hidden={!open} aria-live="polite">

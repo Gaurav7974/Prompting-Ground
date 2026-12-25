@@ -146,7 +146,12 @@ export async function dailyText(model: string, excerpt: string, signal: AbortSig
 }
 
 function cleanExample(text: string) {
-  return text.replace(/^ *\x60{3}[^\n]*$/gm, "").replace(/\x60{3}/g, "").trim();
+  return text
+    .replace(/^ *\x60{3}[^\n]*$/gm, "")
+    .replace(/\x60{3}/g, "")
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
 }
 
 async function sampleReply(model: string, prompt: string, signal: AbortSignal) {
