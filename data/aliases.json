@@ -2118,5 +2118,1565 @@
   {
     "word": "tight-diff",
     "anchorId": "minimal-diff"
+  },
+  {
+    "word": "tracer-bullet",
+    "anchorId": "vertical-slice"
+  },
+  {
+    "word": "walking-skeleton",
+    "anchorId": "vertical-slice"
+  },
+  {
+    "word": "thin-slice",
+    "anchorId": "vertical-slice"
+  },
+  {
+    "word": "end-to-end-slice",
+    "anchorId": "vertical-slice"
+  },
+  {
+    "word": "interview-me",
+    "anchorId": "grill-me"
+  },
+  {
+    "word": "design-interview",
+    "anchorId": "grill-me"
+  },
+  {
+    "word": "probe-first",
+    "anchorId": "grill-me"
+  },
+  {
+    "word": "decision-grill",
+    "anchorId": "grill-me"
+  },
+  {
+    "word": "clean-slate",
+    "anchorId": "fresh-context"
+  },
+  {
+    "word": "context-reset",
+    "anchorId": "fresh-context"
+  },
+  {
+    "word": "fresh-session",
+    "anchorId": "fresh-context"
+  },
+  {
+    "word": "new-thread",
+    "anchorId": "fresh-context"
+  },
+  {
+    "word": "context-summary",
+    "anchorId": "compaction"
+  },
+  {
+    "word": "distill-thread",
+    "anchorId": "compaction"
+  },
+  {
+    "word": "compact-history",
+    "anchorId": "compaction"
+  },
+  {
+    "word": "state-compaction",
+    "anchorId": "compaction"
+  },
+  {
+    "word": "test-first",
+    "anchorId": "red-green-tdd"
+  },
+  {
+    "word": "tdd-loop",
+    "anchorId": "red-green-tdd"
+  },
+  {
+    "word": "failing-test-first",
+    "anchorId": "red-green-tdd"
+  },
+  {
+    "word": "red-green-refactor",
+    "anchorId": "red-green-tdd"
+  },
+  {
+    "word": "run-tests-first",
+    "anchorId": "first-run-tests"
+  },
+  {
+    "word": "test-baseline",
+    "anchorId": "first-run-tests"
+  },
+  {
+    "word": "baseline-tests",
+    "anchorId": "first-run-tests"
+  },
+  {
+    "word": "warm-up-tests",
+    "anchorId": "first-run-tests"
+  },
+  {
+    "word": "repro-first",
+    "anchorId": "minimal-repro"
+  },
+  {
+    "word": "mre",
+    "anchorId": "minimal-repro"
+  },
+  {
+    "word": "smallest-repro",
+    "anchorId": "minimal-repro"
+  },
+  {
+    "word": "repro-case",
+    "anchorId": "minimal-repro"
+  },
+  {
+    "word": "binary-search-debug",
+    "anchorId": "bisect"
+  },
+  {
+    "word": "git-bisect",
+    "anchorId": "bisect"
+  },
+  {
+    "word": "halve-search",
+    "anchorId": "bisect"
+  },
+  {
+    "word": "competing-hypotheses",
+    "anchorId": "hypothesis-driven"
+  },
+  {
+    "word": "attack-the-premise",
+    "anchorId": "hypothesis-driven"
+  },
+  {
+    "word": "evidence-debug",
+    "anchorId": "hypothesis-driven"
+  },
+  {
+    "word": "instrument-first",
+    "anchorId": "hypothesis-driven"
+  },
+  {
+    "word": "repair-loop",
+    "anchorId": "verify-loop"
+  },
+  {
+    "word": "check-and-fix",
+    "anchorId": "verify-loop"
+  },
+  {
+    "word": "until-green",
+    "anchorId": "verify-loop"
+  },
+  {
+    "word": "closed-loop",
+    "anchorId": "verify-loop"
+  },
+  {
+    "word": "plan-mode",
+    "anchorId": "plan-then-approve"
+  },
+  {
+    "word": "propose-first",
+    "anchorId": "plan-then-approve"
+  },
+  {
+    "word": "plan-before-edit",
+    "anchorId": "plan-then-approve"
+  },
+  {
+    "word": "approve-plan",
+    "anchorId": "plan-then-approve"
+  },
+  {
+    "word": "plan-only",
+    "anchorId": "read-only"
+  },
+  {
+    "word": "no-edits",
+    "anchorId": "read-only"
+  },
+  {
+    "word": "inspect-only",
+    "anchorId": "read-only"
+  },
+  {
+    "word": "survey-only",
+    "anchorId": "read-only"
+  },
+  {
+    "word": "structure-first",
+    "anchorId": "tidy-first"
+  },
+  {
+    "word": "separate-refactor",
+    "anchorId": "tidy-first"
+  },
+  {
+    "word": "prep-refactor",
+    "anchorId": "tidy-first"
+  },
+  {
+    "word": "beck-tidy",
+    "anchorId": "tidy-first"
+  },
+  {
+    "word": "delete-first",
+    "anchorId": "subtract-first"
+  },
+  {
+    "word": "prune-before-add",
+    "anchorId": "subtract-first"
+  },
+  {
+    "word": "remove-dead-weight",
+    "anchorId": "subtract-first"
+  },
+  {
+    "word": "strangler-pattern",
+    "anchorId": "strangler-fig"
+  },
+  {
+    "word": "gradual-replace",
+    "anchorId": "strangler-fig"
+  },
+  {
+    "word": "no-big-bang",
+    "anchorId": "strangler-fig"
+  },
+  {
+    "word": "piecewise-replace",
+    "anchorId": "strangler-fig"
+  },
+  {
+    "word": "parallel-change",
+    "anchorId": "expand-contract"
+  },
+  {
+    "word": "three-phase-migration",
+    "anchorId": "expand-contract"
+  },
+  {
+    "word": "expand-migrate-contract",
+    "anchorId": "expand-contract"
+  },
+  {
+    "word": "feature-toggle",
+    "anchorId": "feature-flag"
+  },
+  {
+    "word": "dark-launch",
+    "anchorId": "feature-flag"
+  },
+  {
+    "word": "kill-switch",
+    "anchorId": "feature-flag"
+  },
+  {
+    "word": "toggle-gated",
+    "anchorId": "feature-flag"
+  },
+  {
+    "word": "mistake-to-rule",
+    "anchorId": "harness-ratchet"
+  },
+  {
+    "word": "rule-ratchet",
+    "anchorId": "harness-ratchet"
+  },
+  {
+    "word": "encode-in-structure",
+    "anchorId": "harness-ratchet"
+  },
+  {
+    "word": "harness-fix",
+    "anchorId": "harness-ratchet"
+  },
+  {
+    "word": "fresh-eyes",
+    "anchorId": "blind-review"
+  },
+  {
+    "word": "independent-review",
+    "anchorId": "blind-review"
+  },
+  {
+    "word": "cold-review",
+    "anchorId": "blind-review"
+  },
+  {
+    "word": "separate-judge",
+    "anchorId": "blind-review"
+  },
+  {
+    "word": "multi-model-review",
+    "anchorId": "cross-model-review"
+  },
+  {
+    "word": "second-model",
+    "anchorId": "cross-model-review"
+  },
+  {
+    "word": "heterogeneous-review",
+    "anchorId": "cross-model-review"
+  },
+  {
+    "word": "model-bakeoff",
+    "anchorId": "cross-model-review"
+  },
+  {
+    "word": "subagent-isolation",
+    "anchorId": "context-firewall"
+  },
+  {
+    "word": "context-shield",
+    "anchorId": "context-firewall"
+  },
+  {
+    "word": "delegated-search",
+    "anchorId": "context-firewall"
+  },
+  {
+    "word": "isolated-worker",
+    "anchorId": "context-firewall"
+  },
+  {
+    "word": "batch-reads",
+    "anchorId": "parallel-calls"
+  },
+  {
+    "word": "concurrent-tools",
+    "anchorId": "parallel-calls"
+  },
+  {
+    "word": "parallel-batch",
+    "anchorId": "parallel-calls"
+  },
+  {
+    "word": "fan-out-reads",
+    "anchorId": "parallel-calls"
+  },
+  {
+    "word": "rewind-context",
+    "anchorId": "context-forking"
+  },
+  {
+    "word": "branch-session",
+    "anchorId": "context-forking"
+  },
+  {
+    "word": "session-fork",
+    "anchorId": "context-forking"
+  },
+  {
+    "word": "turn-rewind",
+    "anchorId": "context-forking"
+  },
+  {
+    "word": "triage-first",
+    "anchorId": "routing"
+  },
+  {
+    "word": "classify-and-route",
+    "anchorId": "routing"
+  },
+  {
+    "word": "tiered-routing",
+    "anchorId": "routing"
+  },
+  {
+    "word": "dispatch",
+    "anchorId": "routing"
+  },
+  {
+    "word": "program-of-thoughts",
+    "anchorId": "program-aided"
+  },
+  {
+    "word": "pal",
+    "anchorId": "program-aided"
+  },
+  {
+    "word": "code-offload",
+    "anchorId": "program-aided"
+  },
+  {
+    "word": "compute-in-code",
+    "anchorId": "program-aided"
+  },
+  {
+    "word": "attacker-view",
+    "anchorId": "red-team"
+  },
+  {
+    "word": "threat-model",
+    "anchorId": "red-team"
+  },
+  {
+    "word": "exploit-hunt",
+    "anchorId": "red-team"
+  },
+  {
+    "word": "security-audit",
+    "anchorId": "red-team"
+  },
+  {
+    "word": "pbt",
+    "anchorId": "property-based"
+  },
+  {
+    "word": "quickcheck",
+    "anchorId": "property-based"
+  },
+  {
+    "word": "generative-tests",
+    "anchorId": "property-based"
+  },
+  {
+    "word": "fuzz-invariants",
+    "anchorId": "property-based"
+  },
+  {
+    "word": "pinning-test",
+    "anchorId": "characterization"
+  },
+  {
+    "word": "golden-master",
+    "anchorId": "characterization"
+  },
+  {
+    "word": "approval-test",
+    "anchorId": "characterization"
+  },
+  {
+    "word": "lock-behavior",
+    "anchorId": "characterization"
+  },
+  {
+    "word": "failure-taxonomy",
+    "anchorId": "error-analysis"
+  },
+  {
+    "word": "open-coding",
+    "anchorId": "error-analysis"
+  },
+  {
+    "word": "axial-coding",
+    "anchorId": "error-analysis"
+  },
+  {
+    "word": "trace-review",
+    "anchorId": "error-analysis"
+  },
+  {
+    "word": "steel-man",
+    "anchorId": "steelman"
+  },
+  {
+    "word": "strongest-case",
+    "anchorId": "steelman"
+  },
+  {
+    "word": "charitable-reading",
+    "anchorId": "steelman"
+  },
+  {
+    "word": "best-case-for",
+    "anchorId": "steelman"
+  },
+  {
+    "word": "rephrase-and-respond",
+    "anchorId": "rephrase-first"
+  },
+  {
+    "word": "rar",
+    "anchorId": "rephrase-first"
+  },
+  {
+    "word": "restate-first",
+    "anchorId": "rephrase-first"
+  },
+  {
+    "word": "paraphrase-first",
+    "anchorId": "rephrase-first"
+  },
+  {
+    "word": "system-2-attention",
+    "anchorId": "noise-filter"
+  },
+  {
+    "word": "de-bias-input",
+    "anchorId": "noise-filter"
+  },
+  {
+    "word": "strip-distractors",
+    "anchorId": "noise-filter"
+  },
+  {
+    "word": "sunk-cost-check",
+    "anchorId": "sunk-cost"
+  },
+  {
+    "word": "forward-looking",
+    "anchorId": "sunk-cost"
+  },
+  {
+    "word": "ignore-past-spend",
+    "anchorId": "sunk-cost"
+  },
+  {
+    "word": "say-what-to-do",
+    "anchorId": "positive-framing"
+  },
+  {
+    "word": "affirmative",
+    "anchorId": "positive-framing"
+  },
+  {
+    "word": "target-behavior",
+    "anchorId": "positive-framing"
+  },
+  {
+    "word": "do-not-dont",
+    "anchorId": "positive-framing"
+  },
+  {
+    "word": "scenario-pressure",
+    "anchorId": "pressure-test"
+  },
+  {
+    "word": "compliance-test",
+    "anchorId": "pressure-test"
+  },
+  {
+    "word": "stress-scenario",
+    "anchorId": "pressure-test"
+  },
+  {
+    "word": "sunk-cost-test",
+    "anchorId": "pressure-test"
+  },
+  {
+    "word": "inspect-first",
+    "anchorId": "read-before-edit"
+  },
+  {
+    "word": "open-first",
+    "anchorId": "read-before-edit"
+  },
+  {
+    "word": "read-first",
+    "anchorId": "read-before-edit"
+  },
+  {
+    "word": "no-speculation",
+    "anchorId": "read-before-edit"
+  },
+  {
+    "word": "layered-context",
+    "anchorId": "progressive-disclosure"
+  },
+  {
+    "word": "on-demand-docs",
+    "anchorId": "progressive-disclosure"
+  },
+  {
+    "word": "map-first",
+    "anchorId": "progressive-disclosure"
+  },
+  {
+    "word": "gradual-context",
+    "anchorId": "progressive-disclosure"
+  },
+  {
+    "word": "just-in-time",
+    "anchorId": "pointers-not-copies"
+  },
+  {
+    "word": "lazy-load",
+    "anchorId": "pointers-not-copies"
+  },
+  {
+    "word": "file-pointers",
+    "anchorId": "pointers-not-copies"
+  },
+  {
+    "word": "path-references",
+    "anchorId": "pointers-not-copies"
+  },
+  {
+    "word": "memory-bank",
+    "anchorId": "state-tracked"
+  },
+  {
+    "word": "build-log",
+    "anchorId": "state-tracked"
+  },
+  {
+    "word": "logged-state",
+    "anchorId": "state-tracked"
+  },
+  {
+    "word": "progress-file",
+    "anchorId": "state-tracked"
+  },
+  {
+    "word": "out-of-scope",
+    "anchorId": "non-goals"
+  },
+  {
+    "word": "do-not-touch",
+    "anchorId": "non-goals"
+  },
+  {
+    "word": "scope-fence",
+    "anchorId": "non-goals"
+  },
+  {
+    "word": "anti-goals",
+    "anchorId": "non-goals"
+  },
+  {
+    "word": "always-ask-never",
+    "anchorId": "three-tier-rules"
+  },
+  {
+    "word": "permission-tiers",
+    "anchorId": "three-tier-rules"
+  },
+  {
+    "word": "autonomy-tiers",
+    "anchorId": "three-tier-rules"
+  },
+  {
+    "word": "stop-and-ask",
+    "anchorId": "three-tier-rules"
+  },
+  {
+    "word": "identify-seam",
+    "anchorId": "seam-first"
+  },
+  {
+    "word": "test-seam",
+    "anchorId": "seam-first"
+  },
+  {
+    "word": "injection-point",
+    "anchorId": "seam-first"
+  },
+  {
+    "word": "interface-first",
+    "anchorId": "contract-first"
+  },
+  {
+    "word": "api-first",
+    "anchorId": "contract-first"
+  },
+  {
+    "word": "openapi-first",
+    "anchorId": "contract-first"
+  },
+  {
+    "word": "contract-driven",
+    "anchorId": "contract-first"
+  },
+  {
+    "word": "why-it-exists",
+    "anchorId": "chesterton-fence"
+  },
+  {
+    "word": "respect-legacy",
+    "anchorId": "chesterton-fence"
+  },
+  {
+    "word": "fence-check",
+    "anchorId": "chesterton-fence"
+  },
+  {
+    "word": "why-before-delete",
+    "anchorId": "chesterton-fence"
+  },
+  {
+    "word": "repo-style",
+    "anchorId": "idiomatic"
+  },
+  {
+    "word": "match-conventions",
+    "anchorId": "idiomatic"
+  },
+  {
+    "word": "follow-idioms",
+    "anchorId": "idiomatic"
+  },
+  {
+    "word": "local-style",
+    "anchorId": "idiomatic"
+  },
+  {
+    "word": "prove-it-works",
+    "anchorId": "show-your-work"
+  },
+  {
+    "word": "command-evidence",
+    "anchorId": "show-your-work"
+  },
+  {
+    "word": "live-verified",
+    "anchorId": "show-your-work"
+  },
+  {
+    "word": "extract-first",
+    "anchorId": "quote-first"
+  },
+  {
+    "word": "verbatim-first",
+    "anchorId": "quote-first"
+  },
+  {
+    "word": "quote-grounded",
+    "anchorId": "quote-first"
+  },
+  {
+    "word": "quotes-then-answer",
+    "anchorId": "quote-first"
+  },
+  {
+    "word": "negative-example",
+    "anchorId": "anti-example"
+  },
+  {
+    "word": "contrastive-cot",
+    "anchorId": "anti-example"
+  },
+  {
+    "word": "non-example",
+    "anchorId": "anti-example"
+  },
+  {
+    "word": "what-to-avoid",
+    "anchorId": "anti-example"
+  },
+  {
+    "word": "simtom",
+    "anchorId": "perspective-lock"
+  },
+  {
+    "word": "knowledge-filter",
+    "anchorId": "perspective-lock"
+  },
+  {
+    "word": "actor-view",
+    "anchorId": "perspective-lock"
+  },
+  {
+    "word": "pov-bound",
+    "anchorId": "perspective-lock"
+  },
+  {
+    "word": "give-reason",
+    "anchorId": "explain-why"
+  },
+  {
+    "word": "state-intent",
+    "anchorId": "explain-why"
+  },
+  {
+    "word": "rationale-led",
+    "anchorId": "explain-why"
+  },
+  {
+    "word": "motivation-first",
+    "anchorId": "explain-why"
+  },
+  {
+    "word": "automated-backpressure",
+    "anchorId": "backpressure"
+  },
+  {
+    "word": "bounded-queue",
+    "anchorId": "backpressure"
+  },
+  {
+    "word": "tool-feedback",
+    "anchorId": "backpressure"
+  },
+  {
+    "word": "load-shedding",
+    "anchorId": "backpressure"
+  },
+  {
+    "word": "fail-loud",
+    "anchorId": "fail-fast"
+  },
+  {
+    "word": "no-silent-fallback",
+    "anchorId": "fail-fast"
+  },
+  {
+    "word": "crash-loudly",
+    "anchorId": "fail-fast"
+  },
+  {
+    "word": "no-fallbacks",
+    "anchorId": "fail-fast"
+  },
+  {
+    "word": "boundary-parse",
+    "anchorId": "parse-dont-validate"
+  },
+  {
+    "word": "typed-boundary",
+    "anchorId": "parse-dont-validate"
+  },
+  {
+    "word": "boundary-validation",
+    "anchorId": "parse-dont-validate"
+  },
+  {
+    "word": "parse-first",
+    "anchorId": "parse-dont-validate"
+  },
+  {
+    "word": "narrow-interface",
+    "anchorId": "deep-modules"
+  },
+  {
+    "word": "information-hiding",
+    "anchorId": "deep-modules"
+  },
+  {
+    "word": "no-shallow-wrappers",
+    "anchorId": "deep-modules"
+  },
+  {
+    "word": "ousterhout-deep",
+    "anchorId": "deep-modules"
+  },
+  {
+    "word": "unrepresentable",
+    "anchorId": "no-illegal-states"
+  },
+  {
+    "word": "type-enforced",
+    "anchorId": "no-illegal-states"
+  },
+  {
+    "word": "state-types",
+    "anchorId": "no-illegal-states"
+  },
+  {
+    "word": "compile-time-safe",
+    "anchorId": "no-illegal-states"
+  },
+  {
+    "word": "hard-gate",
+    "anchorId": "deterministic-gate"
+  },
+  {
+    "word": "code-enforced",
+    "anchorId": "deterministic-gate"
+  },
+  {
+    "word": "hook-enforced",
+    "anchorId": "deterministic-gate"
+  },
+  {
+    "word": "mechanical-check",
+    "anchorId": "deterministic-gate"
+  },
+  {
+    "word": "data-not-commands",
+    "anchorId": "untrusted-data"
+  },
+  {
+    "word": "passive-data",
+    "anchorId": "untrusted-data"
+  },
+  {
+    "word": "injection-safe",
+    "anchorId": "untrusted-data"
+  },
+  {
+    "word": "data-only",
+    "anchorId": "untrusted-data"
+  },
+  {
+    "word": "no-hardcoding",
+    "anchorId": "general-solution"
+  },
+  {
+    "word": "no-test-gaming",
+    "anchorId": "general-solution"
+  },
+  {
+    "word": "root-cause-only",
+    "anchorId": "general-solution"
+  },
+  {
+    "word": "no-bandaids",
+    "anchorId": "general-solution"
+  },
+  {
+    "word": "observable-tests",
+    "anchorId": "behavior-tests"
+  },
+  {
+    "word": "black-box-tests",
+    "anchorId": "behavior-tests"
+  },
+  {
+    "word": "outcome-tests",
+    "anchorId": "behavior-tests"
+  },
+  {
+    "word": "no-brittle-mocks",
+    "anchorId": "behavior-tests"
+  },
+  {
+    "word": "mutant-check",
+    "anchorId": "mutation-test"
+  },
+  {
+    "word": "fault-seed",
+    "anchorId": "mutation-test"
+  },
+  {
+    "word": "test-the-tests",
+    "anchorId": "mutation-test"
+  },
+  {
+    "word": "kill-mutants",
+    "anchorId": "mutation-test"
+  },
+  {
+    "word": "sanity-check",
+    "anchorId": "smoke-test"
+  },
+  {
+    "word": "boot-check",
+    "anchorId": "smoke-test"
+  },
+  {
+    "word": "happy-path-check",
+    "anchorId": "smoke-test"
+  },
+  {
+    "word": "no-new-deps",
+    "anchorId": "zero-deps"
+  },
+  {
+    "word": "stdlib-only",
+    "anchorId": "zero-deps"
+  },
+  {
+    "word": "native-first",
+    "anchorId": "zero-deps"
+  },
+  {
+    "word": "no-new-packages",
+    "anchorId": "zero-deps"
+  },
+  {
+    "word": "trip-on-failure",
+    "anchorId": "circuit-breaker"
+  },
+  {
+    "word": "breaker-pattern",
+    "anchorId": "circuit-breaker"
+  },
+  {
+    "word": "fail-open-closed",
+    "anchorId": "circuit-breaker"
+  },
+  {
+    "word": "fault-isolation",
+    "anchorId": "bulkhead"
+  },
+  {
+    "word": "pool-isolation",
+    "anchorId": "bulkhead"
+  },
+  {
+    "word": "compartmentalize",
+    "anchorId": "bulkhead"
+  },
+  {
+    "word": "ssot",
+    "anchorId": "single-source"
+  },
+  {
+    "word": "one-authority",
+    "anchorId": "single-source"
+  },
+  {
+    "word": "no-duplication",
+    "anchorId": "single-source"
+  },
+  {
+    "word": "single-source-of-truth",
+    "anchorId": "single-source"
+  },
+  {
+    "word": "mistake-proof",
+    "anchorId": "poka-yoke"
+  },
+  {
+    "word": "error-proof",
+    "anchorId": "poka-yoke"
+  },
+  {
+    "word": "foolproof-api",
+    "anchorId": "poka-yoke"
+  },
+  {
+    "word": "safe-interface",
+    "anchorId": "poka-yoke"
+  },
+  {
+    "word": "correctness-only",
+    "anchorId": "skip-style"
+  },
+  {
+    "word": "no-nitpicks",
+    "anchorId": "skip-style"
+  },
+  {
+    "word": "bugs-only",
+    "anchorId": "skip-style"
+  },
+  {
+    "word": "no-style-nits",
+    "anchorId": "skip-style"
+  },
+  {
+    "word": "remove-temp-files",
+    "anchorId": "cleanup-after"
+  },
+  {
+    "word": "leave-clean",
+    "anchorId": "cleanup-after"
+  },
+  {
+    "word": "tidy-up",
+    "anchorId": "cleanup-after"
+  },
+  {
+    "word": "no-leftovers",
+    "anchorId": "cleanup-after"
+  },
+  {
+    "word": "stopping-rule",
+    "anchorId": "stop-condition"
+  },
+  {
+    "word": "retry-cap",
+    "anchorId": "stop-condition"
+  },
+  {
+    "word": "loop-limit",
+    "anchorId": "stop-condition"
+  },
+  {
+    "word": "halt-condition",
+    "anchorId": "stop-condition"
+  },
+  {
+    "word": "no-sycophancy",
+    "anchorId": "independent-judgment"
+  },
+  {
+    "word": "merit-based-reply",
+    "anchorId": "independent-judgment"
+  },
+  {
+    "word": "hold-ground",
+    "anchorId": "independent-judgment"
+  },
+  {
+    "word": "pushback-ready",
+    "anchorId": "independent-judgment"
+  },
+  {
+    "word": "prune-no-ops",
+    "anchorId": "no-op-test"
+  },
+  {
+    "word": "behavior-delta",
+    "anchorId": "no-op-test"
+  },
+  {
+    "word": "delete-obvious",
+    "anchorId": "no-op-test"
+  },
+  {
+    "word": "instruction-audit",
+    "anchorId": "no-op-test"
+  },
+  {
+    "word": "goldilocks",
+    "anchorId": "right-altitude"
+  },
+  {
+    "word": "balanced-detail",
+    "anchorId": "right-altitude"
+  },
+  {
+    "word": "heuristic-led",
+    "anchorId": "right-altitude"
+  },
+  {
+    "word": "not-brittle",
+    "anchorId": "right-altitude"
+  },
+  {
+    "word": "full-featured",
+    "anchorId": "be-ambitious"
+  },
+  {
+    "word": "complete-build",
+    "anchorId": "be-ambitious"
+  },
+  {
+    "word": "end-to-end-polish",
+    "anchorId": "be-ambitious"
+  },
+  {
+    "word": "go-beyond",
+    "anchorId": "be-ambitious"
+  },
+  {
+    "word": "diff-only",
+    "anchorId": "unified-diff"
+  },
+  {
+    "word": "patch-only",
+    "anchorId": "unified-diff"
+  },
+  {
+    "word": "git-diff",
+    "anchorId": "unified-diff"
+  },
+  {
+    "word": "hunk-diff",
+    "anchorId": "unified-diff"
+  },
+  {
+    "word": "algo-sketch",
+    "anchorId": "pseudocode"
+  },
+  {
+    "word": "logic-outline",
+    "anchorId": "pseudocode"
+  },
+  {
+    "word": "plain-code",
+    "anchorId": "pseudocode"
+  },
+  {
+    "word": "decision-record",
+    "anchorId": "adr"
+  },
+  {
+    "word": "arch-decision",
+    "anchorId": "adr"
+  },
+  {
+    "word": "decision-log",
+    "anchorId": "adr"
+  },
+  {
+    "word": "adr-format",
+    "anchorId": "adr"
+  },
+  {
+    "word": "incident-review",
+    "anchorId": "postmortem"
+  },
+  {
+    "word": "blameless-postmortem",
+    "anchorId": "postmortem"
+  },
+  {
+    "word": "rca-doc",
+    "anchorId": "postmortem"
+  },
+  {
+    "word": "quiet-checks",
+    "anchorId": "silent-pass"
+  },
+  {
+    "word": "success-is-silent",
+    "anchorId": "silent-pass"
+  },
+  {
+    "word": "verbose-on-fail",
+    "anchorId": "silent-pass"
+  },
+  {
+    "word": "compact-logs",
+    "anchorId": "silent-pass"
+  },
+  {
+    "word": "code-walkthrough",
+    "anchorId": "linear-walkthrough"
+  },
+  {
+    "word": "guided-tour",
+    "anchorId": "linear-walkthrough"
+  },
+  {
+    "word": "sequential-tour",
+    "anchorId": "linear-walkthrough"
+  },
+  {
+    "word": "repo-walkthrough",
+    "anchorId": "linear-walkthrough"
+  },
+  {
+    "word": "session-handoff",
+    "anchorId": "handoff"
+  },
+  {
+    "word": "fresh-start-note",
+    "anchorId": "handoff"
+  },
+  {
+    "word": "state-snapshot",
+    "anchorId": "handoff"
+  },
+  {
+    "word": "transfer-brief",
+    "anchorId": "handoff"
+  },
+  {
+    "word": "visual-explainer",
+    "anchorId": "interactive-explainer"
+  },
+  {
+    "word": "animated-explainer",
+    "anchorId": "interactive-explainer"
+  },
+  {
+    "word": "explorable-demo",
+    "anchorId": "interactive-explainer"
+  },
+  {
+    "word": "step-visualizer",
+    "anchorId": "interactive-explainer"
+  },
+  {
+    "word": "query-last",
+    "anchorId": "context-first"
+  },
+  {
+    "word": "data-then-ask",
+    "anchorId": "context-first"
+  },
+  {
+    "word": "docs-first",
+    "anchorId": "context-first"
+  },
+  {
+    "word": "anchor-last",
+    "anchorId": "context-first"
+  },
+  {
+    "word": "no-filler",
+    "anchorId": "no-preamble"
+  },
+  {
+    "word": "zero-fluff",
+    "anchorId": "no-preamble"
+  },
+  {
+    "word": "unslop",
+    "anchorId": "no-preamble"
+  },
+  {
+    "word": "direct-start",
+    "anchorId": "no-preamble"
+  },
+  {
+    "word": "prose-only",
+    "anchorId": "flowing-prose"
+  },
+  {
+    "word": "no-bullets",
+    "anchorId": "flowing-prose"
+  },
+  {
+    "word": "paragraph-style",
+    "anchorId": "flowing-prose"
+  },
+  {
+    "word": "smooth-prose",
+    "anchorId": "flowing-prose"
+  },
+  {
+    "word": "status-notes",
+    "anchorId": "progress-update"
+  },
+  {
+    "word": "milestone-ping",
+    "anchorId": "progress-update"
+  },
+  {
+    "word": "live-updates",
+    "anchorId": "progress-update"
+  },
+  {
+    "word": "gap-labeled",
+    "anchorId": "status-labeled"
+  },
+  {
+    "word": "blocked-marked",
+    "anchorId": "status-labeled"
+  },
+  {
+    "word": "repro-status",
+    "anchorId": "status-labeled"
+  },
+  {
+    "word": "evidence-status",
+    "anchorId": "status-labeled"
+  },
+  {
+    "word": "pass-fail-only",
+    "anchorId": "binary-pass-fail"
+  },
+  {
+    "word": "yes-no-eval",
+    "anchorId": "binary-pass-fail"
+  },
+  {
+    "word": "no-likert",
+    "anchorId": "binary-pass-fail"
+  },
+  {
+    "word": "one-dim-eval",
+    "anchorId": "binary-pass-fail"
+  },
+  {
+    "word": "appsec",
+    "anchorId": "security-reviewer"
+  },
+  {
+    "word": "security-lens",
+    "anchorId": "security-reviewer"
+  },
+  {
+    "word": "threat-focused",
+    "anchorId": "security-reviewer"
+  },
+  {
+    "word": "sec-review",
+    "anchorId": "security-reviewer"
+  },
+  {
+    "word": "llm-spec",
+    "anchorId": "agent-ready"
+  },
+  {
+    "word": "agent-spec",
+    "anchorId": "agent-ready"
+  },
+  {
+    "word": "codex-ready",
+    "anchorId": "agent-ready"
+  },
+  {
+    "word": "day-one",
+    "anchorId": "onboarding-ready"
+  },
+  {
+    "word": "new-hire",
+    "anchorId": "onboarding-ready"
+  },
+  {
+    "word": "ramp-up",
+    "anchorId": "onboarding-ready"
+  },
+  {
+    "word": "starter-guide",
+    "anchorId": "onboarding-ready"
+  },
+  {
+    "word": "external-filter",
+    "anchorId": "audience-filter"
+  },
+  {
+    "word": "reader-ready",
+    "anchorId": "audience-filter"
+  },
+  {
+    "word": "strip-internal",
+    "anchorId": "audience-filter"
+  },
+  {
+    "word": "audience-safe",
+    "anchorId": "audience-filter"
+  },
+  {
+    "word": "surface-assumptions",
+    "anchorId": "assumption-free"
+  },
+  {
+    "word": "think-before-coding",
+    "anchorId": "assumption-free"
+  },
+  {
+    "word": "ask-dont-guess",
+    "anchorId": "assumption-free"
+  },
+  {
+    "word": "context-engineering",
+    "anchorId": "context-budget"
+  },
+  {
+    "word": "attention-budget",
+    "anchorId": "context-budget"
+  },
+  {
+    "word": "context-rot",
+    "anchorId": "context-budget"
+  },
+  {
+    "word": "smart-zone",
+    "anchorId": "context-budget"
+  },
+  {
+    "word": "surgical-changes",
+    "anchorId": "minimal-diff"
+  },
+  {
+    "word": "no-drive-by-refactors",
+    "anchorId": "minimal-diff"
+  },
+  {
+    "word": "preserve-unrelated",
+    "anchorId": "minimal-diff"
+  },
+  {
+    "word": "yagni",
+    "anchorId": "minimal"
+  },
+  {
+    "word": "simplicity-first",
+    "anchorId": "minimal"
+  },
+  {
+    "word": "no-speculative-code",
+    "anchorId": "minimal"
+  },
+  {
+    "word": "canonical-examples",
+    "anchorId": "few-shot"
+  },
+  {
+    "word": "worked-examples",
+    "anchorId": "few-shot"
+  },
+  {
+    "word": "xml-wrapped",
+    "anchorId": "delimited"
+  },
+  {
+    "word": "tagged-sections",
+    "anchorId": "delimited"
+  },
+  {
+    "word": "acceptance-criteria",
+    "anchorId": "measurable"
+  },
+  {
+    "word": "boring-tech",
+    "anchorId": "canonical"
+  },
+  {
+    "word": "existing-patterns",
+    "anchorId": "canonical"
+  },
+  {
+    "word": "subagents",
+    "anchorId": "swarm"
+  },
+  {
+    "word": "parallel-agents",
+    "anchorId": "swarm"
+  },
+  {
+    "word": "orchestrator-workers",
+    "anchorId": "swarm"
+  },
+  {
+    "word": "explore-plan-code",
+    "anchorId": "stepwise"
+  },
+  {
+    "word": "rpi-loop",
+    "anchorId": "stepwise"
+  },
+  {
+    "word": "prd-first",
+    "anchorId": "requirements-led"
+  },
+  {
+    "word": "living-spec",
+    "anchorId": "requirements-led"
+  },
+  {
+    "word": "confidence-check",
+    "anchorId": "calibrated"
+  },
+  {
+    "word": "cutoff-aware",
+    "anchorId": "calibrated"
+  },
+  {
+    "word": "raw-output",
+    "anchorId": "observable"
+  },
+  {
+    "word": "pr-sized",
+    "anchorId": "atomic"
+  },
+  {
+    "word": "small-prs",
+    "anchorId": "atomic"
+  },
+  {
+    "word": "stay-in-lane",
+    "anchorId": "bounded"
+  },
+  {
+    "word": "file-scoped",
+    "anchorId": "bounded"
+  },
+  {
+    "word": "second-opinion",
+    "anchorId": "peer-review"
+  },
+  {
+    "word": "worktree-isolated",
+    "anchorId": "reversible"
+  },
+  {
+    "word": "mermaid-diagram",
+    "anchorId": "visual"
+  },
+  {
+    "word": "evidence-attached",
+    "anchorId": "auditable"
+  },
+  {
+    "word": "versioned-prompts",
+    "anchorId": "repeatable"
+  },
+  {
+    "word": "rubber-duck",
+    "anchorId": "dialogue"
   }
 ]
